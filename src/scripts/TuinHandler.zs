@@ -499,7 +499,11 @@ class TuinRPGHandler : EventHandler
 		string ammoName = String.Format("%s", ammoDefault.GetClassName()).MakeLower();
 		if (ammoName.IndexOf("rocket") >= 0) return 8;
 		if (ammoName.IndexOf("shell") >= 0) return weapon.AmmoUse1 >= 2 ? 4 : 3;
-		if (ammoName.IndexOf("cell") >= 0) return weapon.AmmoUse1 >= 20 ? 7 : 6;
+		if (ammoName.IndexOf("cell") >= 0)
+		{
+			readonly<Weapon> original=GetDefaultByType((class<Weapon>)(weapon.GetClass()));
+			return original.AmmoUse1 >= 20 ? 7 : 6;
+		}
 		if (ammoName.IndexOf("clip") >= 0 || ammoName.IndexOf("bullet") >= 0)
 			return weapon.SelectionOrder < 1000 ? 5 : 1;
 		return 0;
@@ -539,7 +543,7 @@ class TuinRPGHandler : EventHandler
 		case 4: return "PIERCES MONSTERS/ARMOR  |  -25% DAMAGE";
 		case 5: return "x3 DAMAGE/CAPACITY  |  x3 AMMO COST";
 		case 6: return "PROJECTILES GUIDE TOWARD NEARBY ENEMIES";
-		case 7: return "x4 FIRE RATE  |  ONE-QUARTER DAMAGE";
+		case 7: return "x4 FIRE RATE  |  ONE-QUARTER DAMAGE  |  10 CELLS / SHOT";
 		case 8: return "-30% DAMAGE | 25% CRIT | +50% BURN / 5s, STACKS";
 		case 9: return "FIRE SPREADS TO 3 NEARBY FOES | +25% FUEL USE";
 		case 10: return "+50% DAMAGE / WAVE WIDTH | 30% LONGER CHARGE";
@@ -3121,6 +3125,7 @@ class TuinRPGHandler : EventHandler
 
 	void ApplyWeaponPerkAmmoUse(int playerNumber, Actor pawn, TuinPlayerData data)
 	{
+		ApplyBFGPerkAmmo(pawn, data);
 		if (!pawn || !pawn.player || !data || ClassesEnabled() || !HasWeaponPerk(data, 5)) return;
 		Weapon weapon = pawn.player.ReadyWeapon;
 		if (!weapon || WeaponFamily(weapon) != 5 || !weapon.AmmoType1)
@@ -3141,6 +3146,21 @@ class TuinRPGHandler : EventHandler
 		int spent = max(0, WeaponPerkTrackedAmmoAmount[playerNumber] - ammo.Amount);
 		if (spent > 0) ammo.Amount = max(0, ammo.Amount - spent * 2);
 		WeaponPerkTrackedAmmoAmount[playerNumber] = ammo.Amount;
+	}
+
+	void ApplyBFGPerkAmmo(Actor pawn, TuinPlayerData data)
+	{
+		if (!pawn || !data || ClassesEnabled()) return;
+		for (Inventory item=pawn.Inv; item; item=item.Inv)
+		{
+			let weapon=Weapon(item);
+			if (!weapon) continue;
+			readonly<Weapon> def=GetDefaultByType((class<Weapon>)(weapon.GetClass()));
+			// Identify using the original cost too, so changing it to 10 cannot
+			// reclassify custom cell weapons as plasma on the following tick.
+			if (WeaponFamily(weapon)!=7) continue;
+			weapon.AmmoUse1=HasWeaponPerk(data,7)?10:def.AmmoUse1;
+		}
 	}
 
 	void ApplyAmmoCapacity(Actor pawn, TuinPlayerData data)

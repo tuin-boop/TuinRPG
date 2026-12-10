@@ -1,0 +1,25 @@
+version "4.10"
+class TuinBFGAmmoRegression : EventHandler
+{
+    override void WorldTick()
+    {
+        if(level.time!=35)return;
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        let pawn=players[0].mo;
+        let data=h.EnsurePlayerData(0);
+        let gun=Weapon(pawn.GiveInventoryType('BFG9000'));
+        let plasma=Weapon(pawn.GiveInventoryType('PlasmaRifle'));
+        data.WeaponPerkFlags&=~(1<<6);
+        h.ApplyBFGPerkAmmo(pawn,data);
+        Console.Printf("BFG AMMO %s: normal cost 40",gun.AmmoUse1==40?"PASS":"FAIL");
+        data.WeaponPerkFlags|=1<<6;
+        h.ApplyBFGPerkAmmo(pawn,data);
+        Console.Printf("BFG AMMO %s: perk cost 10",gun.AmmoUse1==10?"PASS":"FAIL");
+        Console.Printf("BFG AMMO %s: plasma unchanged",plasma.AmmoUse1==1?"PASS":"FAIL");
+        h.ApplyBFGPerkAmmo(pawn,data);
+        Console.Printf("BFG AMMO %s: remains BFG and costs 10",h.WeaponFamily(gun)==7 && gun.AmmoUse1==10?"PASS":"FAIL");
+        data.WeaponPerkFlags&=~(1<<6);
+        h.ApplyBFGPerkAmmo(pawn,data);
+        Console.Printf("BFG AMMO %s: removing perk restores 40",gun.AmmoUse1==40?"PASS":"FAIL");
+    }
+}

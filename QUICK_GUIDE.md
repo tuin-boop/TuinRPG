@@ -1,4 +1,4 @@
-# TuinRPG v0.8.3 — Quick Guide
+# TuinRPG v0.8.4 — Quick Guide
 
 Build your marine through attributes, perks and powerful weapon loot.
 
@@ -18,6 +18,9 @@ episode selector. Choose your episode to start a fresh campaign without console
 commands or late-start catch-up rewards. Press Escape to return to the mode menu.
 
 ## Ammo-pressure waves
+
+The Rapid BFG weapon perk uses **10 cells per shot**, with four times the firing
+speed and one-quarter damage. Without the perk, the stock BFG uses 40 cells.
 
 The adaptive director also checks full ammunition at 25%, 50% and 75% map
 kills. Each distinct full ammo pool used by an owned weapon adds one wave of about

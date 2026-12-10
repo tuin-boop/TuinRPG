@@ -1,0 +1,12 @@
+TuinRPG v0.8.4 - Rapid BFG ammo fix
+
+The Rapid BFG perk now sets primary-fire ammunition use to 10 cells per shot
+instead of the stock 40. Its four-times firing speed and one-quarter damage remain.
+The perk description now includes the 10-cell cost. Removing the perk restores
+the weapon's original primary ammo cost. Plasma rifle ammunition is unchanged.
+
+Verified in UZDoom: stock cost 40, perk cost 10, stable BFG classification after
+the change, unchanged plasma cost, and restoration to 40 when the perk is removed.
+
+Restart the engine after updating. Load only one TuinRPG package and back up saves
+before updating. Older releases remain available.
