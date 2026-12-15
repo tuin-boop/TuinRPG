@@ -1,0 +1,131 @@
+Sprite TGBOA0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Boots1.png", 0, 0
+}
+Sprite TGBOB0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Boots2.png", 0, 0
+}
+Sprite TGBOC0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Boots3.png", 0, 0
+}
+Sprite TGBOD0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Boots4.png", 0, 0
+}
+Sprite TGBOE0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Boots5.png", 0, 0
+}
+Sprite TGBOF0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Boots6.png", 0, 0
+}
+Sprite TGGLA0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Gloves1.png", 0, 0
+}
+Sprite TGGLB0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Gloves2.png", 0, 0
+}
+Sprite TGGLC0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Gloves3.png", 0, 0
+}
+Sprite TGGLD0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Gloves4.png", 0, 0
+}
+Sprite TGGLE0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Gloves5.png", 0, 0
+}
+Sprite TGGLF0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Gloves6.png", 0, 0
+}
+Sprite TGHEA0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Helmets1.png", 0, 0
+}
+
+Sprite TGHEB0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Helmets2.png", 0, 0
+}
+
+Sprite TGHEC0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Helmets3.png", 0, 0
+}
+
+Sprite TGHED0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Helmets4.png", 0, 0
+}
+
+Sprite TGHEE0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Helmets5.png", 0, 0
+}
+
+Sprite TGHEF0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 58
+ Patch "graphics/Equipment/Helmets6.png", 0, 0
+}

@@ -435,8 +435,18 @@ class TuinMonsterData : Inventory
 
 	override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
 	{
+		if (passive && newdamage > 0 && !TuinRustSupport.AcceptBladeHit(Owner, inflictor, source))
+		{
+			newdamage = 0;
+			return;
+		}
 		if (passive && newdamage > 0)
+		{
+            newdamage=TuinRPGHandler.ApplyRapidBFGDamage(source,inflictor,damageType,newdamage);
+			newdamage=TuinSpherePower.Attack(source,Owner,newdamage,damageType,inflictor);
+			if(damageType!='TuinThorns')newdamage=TuinEquipment.Attack(source,Owner,newdamage);
 			newdamage = TuinWeaponTraits.Attack(self, source, inflictor, damageType, newdamage);
+		}
 		// A stunned execution target is reserved for Doom Guy. Incidental fire,
 		// companions, monsters and damage-over-time cannot steal the brief window;
 		// even the reserving player can only reduce it to one HP without executing.
@@ -678,6 +688,7 @@ class TuinDoomFatalitySkullMarker : Actor
 
 class TuinPlayerData : Inventory
 {
+    TuinBladeVolley BladeVolley;
     bool RunActive, RunEnded, RunLoadoutGiven;
     int RunClearTics;
     int RunStages, RunScore, RunID, RunVisited, RunTicks;
@@ -879,6 +890,7 @@ class TuinPlayerData : Inventory
 	int Agility;
 	int Endurance;
 	string ShopDialogue;
+	TuinJohnShopNPC ShopMerchant;
 	string JohnDialogueMap;
 	int JohnWhatNowPage;
 	int JohnWhatsNextPage;
@@ -1102,6 +1114,8 @@ class TuinPlayerData : Inventory
 		if (passive && Owner && Owner.player && newdamage > 0)
 		{
 			newdamage = TuinWeaponTraits.Defend(self, newdamage, damageType, flags);
+			newdamage = TuinEquipment.Defend(Owner,newdamage,damageType,flags,inflictor,source);
+			newdamage = TuinSpherePower.Defend(Owner,newdamage,damageType,flags,inflictor,source);
 			if (LifeRevivePending || LifeGraceTics > 0)
 			{
 				newdamage = 0;

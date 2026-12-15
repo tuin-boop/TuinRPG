@@ -3,6 +3,12 @@ class TuinRPGHandler : EventHandler
     TuinLocatorHandler Locator;
     TuinRun Run;
     TuinAmmoWaves AmmoWaves;
+    TuinMarinePursuit MarinePursuit;
+    TuinAmmoCacheReceipt AmmoCacheReceipts[64];
+    int AmmoCacheSerial[8];
+    ui TuinAmmoCacheFX AmmoCacheFX;
+    int MarineBannerStart;
+    String MarineBannerDetail;
     int WaveBannerStart;
     string WaveBannerDetail;
     static bool DoomOneCampaign()
@@ -201,6 +207,10 @@ class TuinRPGHandler : EventHandler
 	bool FinaleBossPromoted;
 	Actor FinaleBoss;
 	TuinJohnShopNPC JohnMerchant;
+	clearscope string MerchantName()
+	{
+		return JohnMerchant is 'TuinCarmackShopNPC' ? "JOHN CARMACK" : "JOHN ROMERO";
+	}
 	// Absolute map-tic schedules; +1 distinguishes an event on tic zero.
 	int BossBannerStart;
 	int JohnBannerStart;
@@ -294,6 +304,7 @@ class TuinRPGHandler : EventHandler
 		if (BossArrivalBannerStart > 0) start = max(start, BossArrivalBannerStart + 168);
 		if (PromotionBannerStart > 0) start = max(start, PromotionBannerStart + 168);
 		if (WaveBannerStart > 0) start = max(start, WaveBannerStart + 168);
+		if (MarineBannerStart > 0) start = max(start, MarineBannerStart + 168);
 		for (int i = 0; i < TUIN_MAX_PLAYERS; i++)
 			if (HeavyBannerStart[i] > 0) start = max(start, HeavyBannerStart[i] + 168);
 		return start;
@@ -3459,6 +3470,9 @@ class TuinRPGHandler : EventHandler
 		if (WeaponFamily(activeWeapon) == 8 && HasWeaponPerk(data, 8)) return 25.0;
 		double chance = 2.0 + data.Luck * 0.5 + data.PerkKillerInstinct * 2.0 +
 			RogueCriticalBonus(data, activeWeapon);
+		let sphere=TuinSpherePower.Get(data.Owner);
+		if(sphere && sphere.Active(17))chance+=10;
+		if(sphere && sphere.Active(31))chance+=20;
 		if (variantIndex >= 0 && variantIndex < data.WeaponVariantCount)
 			chance += WeaponCriticalPercent(data.VariantAffixFlags[variantIndex], data.VariantQuality[variantIndex],
 				data.VariantItemLevel[variantIndex]);
@@ -3611,7 +3625,7 @@ class TuinRPGHandler : EventHandler
 
 	clearscope static double NativeBossResistance(Actor victim, Actor inflictor, Actor source, Name damageType)
 	{
-		if(!victim || !(victim is 'Cyberdemon' || victim is 'SpiderMastermind')) return 1.;
+		if(!HasHeavyWeaponResistance(victim))return 1.;
 		if(!ClassesEnabled())
 		{
 			string typeName=String.Format("%s",damageType).MakeLower();
@@ -3629,6 +3643,29 @@ class TuinRPGHandler : EventHandler
 		}
 		return IsBFGDamage(inflictor,source,damageType)?.25:1.;
 	}
+    clearscope static bool HasHeavyWeaponResistance(Actor victim)
+    {
+        if(!victim)return false;
+        if(victim is 'Cyberdemon' || victim is 'SpiderMastermind')return true;
+        let data=GetMonsterData(victim);
+        return !ClassesEnabled() && data && data.MonsterRarity>=6;
+    }
+    static int ApplyRapidBFGDamage(Actor source,Actor inflictor,Name type,int damage)
+    {
+        if(ClassesEnabled() || !source || !source.player || damage<=0)return damage;
+        let handler=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        if(handler && handler.ApplyingBonusDamage)return damage;
+        let data=GetPlayerData(source);if(!data || !HasWeaponPerk(data,7))return damage;
+        String label=String.Format("%s %s",type,inflictor?inflictor.GetClassName():'None').MakeLower();
+        bool actualBFG=label.IndexOf("bfg")>=0 || (inflictor && inflictor is 'BFGBall');
+        let stamp=inflictor?TuinTraitProjectileStamp(inflictor.FindInventory('TuinTraitProjectileStamp')):null;
+        if(stamp && !stamp.Initialized)stamp.Capture();
+        bool knownOther=inflictor && (inflictor is 'Rocket' || inflictor is 'PlasmaBall' ||
+            inflictor is 'ID24IncineratorProjectile' || inflictor is 'ID24IncineratorFlame');
+        if(!knownOther && stamp && stamp.ShotFamily==7 && TuinWeaponTraits.Direct(type))actualBFG=true;
+        // Never infer this from ReadyWeapon: rockets and burns can land after switching.
+        return actualBFG?max(1,int(damage*.25+.5)):damage;
+    }
 	clearscope static bool IsBFGDamage(Actor inflictor, Actor source, Name damageType)
 	{
 		string typeName = String.Format("%s", damageType).MakeLower();
@@ -4525,13 +4562,15 @@ class TuinRPGHandler : EventHandler
 	void SpawnJohnMerchant(Actor anchor)
 	{
 		if (!anchor || !CVInt('tuin_john_shop_enabled', 1) || JohnMerchant) return;
+		// Roll once per merchant encounter; blocked placement retries keep identity.
+		class<Actor> merchantType=Random[TuinRPGMerchant](0,1)?'TuinCarmackShopNPC':'TuinJohnShopNPC';
 		double baseAngle = anchor.Angle + 135.0;
 		for (int attempt = 0; attempt < 24 && !JohnMerchant; attempt++)
 		{
 			double angle = baseAngle + (attempt % 8) * 45.0;
 			double radius = 80.0 + (attempt / 8) * 32.0;
 			Vector3 spawnPosition = (anchor.Pos.x + cos(angle) * radius, anchor.Pos.y + sin(angle) * radius, anchor.FloorZ);
-			let john = TuinJohnShopNPC(Actor.Spawn('TuinJohnShopNPC', spawnPosition, NO_REPLACE));
+			let john = TuinJohnShopNPC(Actor.Spawn(merchantType, spawnPosition, NO_REPLACE));
 			if (!john) continue;
 			john.SetZ(john.FloorZ);
 			bool enoughHeight = john.CeilingZ - john.FloorZ >= john.Height;
@@ -4543,7 +4582,7 @@ class TuinRPGHandler : EventHandler
 			AnnounceMilestone(true);
 			for (int playerNumber = 0; playerNumber < TUIN_MAX_PLAYERS; playerNumber++)
 				if (playerInGame[playerNumber] && players[playerNumber].mo)
-					SetLootNotification(playerNumber, "JOHN HAS ARRIVED - PRESS USE [E] TO TRADE", 0);
+					SetLootNotification(playerNumber, MerchantName().." HAS ARRIVED - PRESS USE [E] TO TRADE", 0);
 		}
 	}
 
@@ -4612,8 +4651,18 @@ class TuinRPGHandler : EventHandler
 		int high = max(low, chosenAmmo.MaxAmount / 10);
 		int oldAmount = chosenAmmo.Amount;
 		chosenAmmo.Amount = min(chosenAmmo.MaxAmount, chosenAmmo.Amount + Random[TuinRPGJohn](low, high));
+        NotifyAmmoCache(pawn,(class<Ammo>)(chosenAmmo.GetClass()),oldAmount,chosenAmmo.Amount);
 		return chosenAmmo.Amount - oldAmount;
 	}
+    void NotifyAmmoCache(Actor pawn,class<Ammo> kind,int before,int after)
+    {
+        if(!pawn || !pawn.player || after<=before)return;
+        int p=pawn.PlayerNumber();if(p<0 || p>=8)return;
+        int serial=++AmmoCacheSerial[p],slot=p*8+(serial%8);
+        let receipt=new('TuinAmmoCacheReceipt');receipt.Kind=kind;receipt.Added=after-before;
+        receipt.Before=before;receipt.After=after;receipt.Serial=serial;AmmoCacheReceipts[slot]=receipt;
+        EventHandler.SendInterfaceEvent(p,"tuin_ammo_cache_fly",slot,serial);
+    }
 
 	int RollJohnGambleQuality()
 	{
@@ -4632,6 +4681,15 @@ class TuinRPGHandler : EventHandler
 		let data = EnsurePlayerData(playerNumber);
 		Actor pawn = playerNumber >= 0 && playerNumber < TUIN_MAX_PLAYERS ? players[playerNumber].mo : null;
 		if (!data || !pawn) return;
+        if(itemNumber==7 || itemNumber==8)
+        {
+            let merchant=data.ShopMerchant?data.ShopMerchant:JohnMerchant;
+            if(!merchant || pawn.Distance3D(merchant)>256 || !pawn.CheckSight(merchant))return;
+            merchant.PrepareStock(pawn);
+            let offer=merchant.Offers[itemNumber-7];
+            if(offer)offer.Buy(pawn,merchant);
+            return;
+        }
 		int cost;
 		switch (itemNumber)
 		{
@@ -4684,15 +4742,13 @@ class TuinRPGHandler : EventHandler
 		else if (itemNumber == 4)
 		{
 			let armor = BasicArmor(pawn.FindInventory('BasicArmor'));
-			if (armor && armor.Amount >= 200) data.ShopDialogue = "John: That armor cannot take another plate.";
+            let gear=TuinEquipment.Get(pawn);
+            int cap=gear && gear.Kind[0]>0 && armor && armor.ArmorType=='TuinGearArmor'?gear.Maximum[0]:200;
+			if (armor && armor.Amount >= cap) data.ShopDialogue = "John: That armor cannot take another plate.";
 			else
 			{
-				if (!armor)
-				{
-					pawn.GiveInventory('GreenArmor', 1);
-					armor = BasicArmor(pawn.FindInventory('BasicArmor'));
-				}
-				if (armor) armor.Amount = min(200, armor.Amount + 25);
+                if(!armor || armor.Amount<=0)pawn.GiveInventory('TuinShopArmorPlate',1);
+                else armor.Amount=min(cap,armor.Amount+25);
 				data.ShopDialogue = "John: Twenty-five points of armor. Fitted while you wait.";
 				success = true;
 			}
@@ -5253,11 +5309,15 @@ class TuinRPGHandler : EventHandler
 			nearestDistance = distance;
 		}
 		if (!nearestJohn) return false;
+		// Face the customer before the conversation menu pauses the world.
+		nearestJohn.Angle = nearestJohn.AngleTo(pawn, true);
+		nearestJohn.PrepareStock(pawn);
 		JohnMerchant = nearestJohn;
 		let data = EnsurePlayerData(playerNumber);
 		if (data)
 		{
 			PrepareJohnDialogueSequence(data);
+			data.ShopMerchant=nearestJohn;
 			data.ShopDialogue = CanOfferJohnTravel()
 				? "John: The way forward is open.\nAsk me what happened, ask what comes next, or finish your shopping.\nWhen you are ready to leave, take my hand."
 				: RandomJohnGreeting();
@@ -5512,7 +5572,7 @@ class TuinRPGHandler : EventHandler
 			result.AppendFormat("%s%s", result.Length() ? "  |  " : "", ClassesEnabled() ? "HEALER" : "SUPPORT");
 		if (data.AffixFlags & TuinMonsterData.AFFIX_WARDING) result.AppendFormat("%sWARDING", result.Length() ? "  |  " : "");
 		else if (data.WardTics > 0) result.AppendFormat("%sWARDED", result.Length() ? "  |  " : "");
-		if (data.Owner && (data.Owner is 'Cyberdemon' || data.Owner is 'SpiderMastermind'))
+		if (HasHeavyWeaponResistance(data.Owner))
 			result.AppendFormat("%s%s", result.Length() ? "  |  " : "", ClassesEnabled() ? "BFG RESIST 75%" :
 				"BFG 75% | ROCKET 50% | CALAMITY 75% | FIRE 35% RESIST");
 		if (data.BleedPulsesRemaining > 0) result.AppendFormat("%sBLEEDING", result.Length() ? "  |  " : "");
@@ -6389,6 +6449,7 @@ class TuinRPGHandler : EventHandler
         {
             FullHealthCheckTime=0;FullHealthCheckDone=false;FullHealthReinforcement=null;
             AmmoWaves=null;WaveBannerStart=0;WaveBannerDetail="";
+            if(!e.IsReopen){MarinePursuit=null;MarineBannerStart=0;MarineBannerDetail="";}
         }
         ScheduleFullHealthCheck();
         EnsureLocator();
@@ -6526,6 +6587,15 @@ class TuinRPGHandler : EventHandler
 
 	override void CheckReplacement(ReplaceEvent e)
 	{
+        if(!ClassesEnabled() && e.Replacee=='BlurSphere' && !e.IsFinal)
+        {e.Replacement='TuinSphereDrop';e.IsFinal=true;return;}
+        if(!ClassesEnabled() && (e.Replacee is 'Berserk') && !e.IsFinal)
+        {e.Replacement='TuinBerserkDrop';e.IsFinal=true;return;}
+        if(!ClassesEnabled() && (e.Replacee=='GreenArmor' || e.Replacee=='BlueArmor') && !e.IsFinal)
+        {
+            e.Replacement=e.Replacee=='BlueArmor'?'TuinGearBlueDrop':'TuinGearDrop';
+            e.IsFinal=true;return;
+        }
         EnsureRun();
         if(Run)Run.Replace(e);
         if(e.IsFinal)return;
@@ -6903,6 +6973,12 @@ class TuinRPGHandler : EventHandler
 	override void WorldThingDamaged(WorldEvent e)
 	{
 		if (!CVInt('tuin_enabled', 1) || !e.Thing || e.Damage <= 0) return;
+		if(e.Thing.player)
+		{
+			let gear=TuinEquipment.Get(e.Thing);if(gear)gear.Hurt(e.Damage);
+			let power=TuinSpherePower.Get(e.Thing);
+			if(power && power.Active(33) && e.Damage>0)power.RageTics=175;
+		}
 		if (!ClassesEnabled() && e.Thing.player && e.DamageType == 'Poison')
 		{
 			int poisoned = e.Thing.PlayerNumber();
@@ -7050,7 +7126,8 @@ class TuinRPGHandler : EventHandler
 					else if (weaponPerkFamily == 3) playerBaseDamageFactor *= 0.85;
 					else if (weaponPerkFamily == 4) playerBaseDamageFactor *= 0.75;
 					else if (weaponPerkFamily == 5) multiplier *= 3.0;
-					else if (weaponPerkFamily == 7) playerBaseDamageFactor *= 0.25;
+					// Rapid BFG damage is reduced by the passive inventory hook before
+					// health is lost; WorldThingDamaged cannot change the original hit.
 				}
 				if (playerData.PlayerClass == 1) playerBaseDamageFactor = 1.0;
 				else if (playerData.PlayerClass == 2) playerBaseDamageFactor = 0.75;
@@ -7207,7 +7284,9 @@ class TuinRPGHandler : EventHandler
 		}
 		if (victimData && attacker >= 0)
 		{
-			int baseDamage = max(1, int(e.Damage * playerBaseDamageFactor * targetBaseDamageFactor + 0.5));
+			// The original hit already passed through the victim's resistance hook.
+			// Only the separately applied bonus hit needs that factor again here.
+			int baseDamage = max(1, int(e.Damage * playerBaseDamageFactor + 0.5));
 			int effectiveBonusDamage = int(max(0, bonusDamage) * targetBaseDamageFactor + 0.5);
 			int totalDamage = baseDamage + effectiveBonusDamage;
 			SpawnDamageNumber(attacker, e.Thing, totalDamage, wasCritical);
@@ -7288,6 +7367,8 @@ class TuinRPGHandler : EventHandler
 			// to zero. This makes bullets, pellets, and special weapons leech just
 			// as reliably as rockets without granting one full HP per rapid hit.
 			int leechPercent = attackData ? attackData.PerkBloodDrinker : 0;
+			let berserkPower=TuinSpherePower.Get(players[attacker].mo);
+			if(berserkPower && berserkPower.Active(24))leechPercent+=10;
 			if (attackData && attackVariant >= 0)
 				leechPercent += attackData.VariantLeechPercent[attackVariant];
 			Actor leechPlayer = players[attacker].mo;
@@ -7442,6 +7523,8 @@ class TuinRPGHandler : EventHandler
 		e.Thing.A_RemoveLight('TuinSignatureTell');
 		int killer = PlayerNumberFromSource(e.DamageSource, e.Inflictor);
 		if (killer < 0) killer = data.LastPlayerNumber;
+        if(killer>=0 && killer<TUIN_MAX_PLAYERS)
+        {TuinEquipment.Kill(players[killer].mo);TuinSpherePower.Kill(players[killer].mo);}
         if(TuinRun.Active() && killer>=0 && killer<TUIN_MAX_PLAYERS && e.Thing.bCOUNTKILL)
         {
             let runData=GetPlayerData(players[killer].mo);
@@ -7777,6 +7860,8 @@ class TuinRPGHandler : EventHandler
 		}
 
 		double speedBonus = data.Agility * 0.02 + traitHaste;
+		let berserkSpeed=TuinSpherePower.Get(players[playerNumber].mo);
+		if(berserkSpeed && berserkSpeed.Active(27) && weaponFamily>0 && weaponFamily!=2)speedBonus+=.35;
 		int variantIndex = data.FindEquippedVariant((class<Weapon>)(weapon.GetClass()));
 		if (variantIndex >= 0) speedBonus += data.VariantHastePercent[variantIndex] * 0.01;
 		bool rogueKnife = data.PlayerClass == 5 && weapon.GetClassName() == 'TuinRogueKnife';
@@ -8143,7 +8228,16 @@ class TuinRPGHandler : EventHandler
 			bool otherUse = false;
 			if (useDown && !UseHeld[i])
 				otherUse = TryOpenBossChest(i) || TryOpenJohnShop(i);
-			if (!ClassesEnabled()) UpdateWeaponPickupHold(i, useDown, otherUse);
+			if (!ClassesEnabled())
+			{
+				let equipment=TuinEquipment.Ensure(players[i].mo);
+				if(equipment)equipment.PollUse(useDown,otherUse || WeaponPickupConsumed[i]);
+				let sphere=TuinSpherePower.Ensure(players[i].mo);
+				if(sphere)sphere.PollUse(useDown,otherUse || WeaponPickupConsumed[i] || (equipment && (equipment.Focus || equipment.Consumed)));
+				if((equipment && (equipment.Focus || equipment.Consumed)) || (sphere && (sphere.Focus || sphere.Consumed)))
+				{WeaponPickupHold[i]=0;WeaponPickupTarget[i]=null;}
+				else UpdateWeaponPickupHold(i,useDown,otherUse);
+			}
 			else if (useDown && !UseHeld[i] && !otherUse) TryCollectWeaponDrop(i);
 			UseHeld[i] = useDown;
 			UpdateTarget(i);
@@ -8223,15 +8317,29 @@ class TuinRPGHandler : EventHandler
         {
             if(!AmmoWaves)AmmoWaves=new('TuinAmmoWaves');
             AmmoWaves.Tick(self);
+            if(!MarinePursuit)MarinePursuit=new('TuinMarinePursuit');
+            MarinePursuit.Tick(self);
         }
         UpdateFullHealthDirector();
 		UpdateCompletionMilestones();
 	}
 
+    override void WorldLinePreActivated(WorldEvent e)
+    {
+        if(ClassesEnabled() || !e.Thing || !e.Thing.player)return;
+        if(!MarinePursuit)MarinePursuit=new('TuinMarinePursuit');
+        MarinePursuit.BeforeTeleport(e.Thing,e.ActivatedLine,e.ActivationType);
+    }
     override void WorldLineActivated(WorldEvent e)
     {
         EnsureLocator();
         if(Locator) Locator.RecordActivatedLine(e.ActivatedLine);
+        if(!ClassesEnabled())
+        {
+            if(!MarinePursuit)MarinePursuit=new('TuinMarinePursuit');
+            MarinePursuit.AfterTeleport(e.Thing,e.ActivatedLine);
+            MarinePursuit.RecordUse(e.Thing,e.ActivatedLine,e.ActivationType);
+        }
     }
 
     override void NetworkProcess(ConsoleEvent e)
@@ -8239,6 +8347,18 @@ class TuinRPGHandler : EventHandler
         EnsureLocator();
         if (Locator) Locator.ProcessRequest(e.Name,e.Args[0],e.Player);
 		if (e.Player < 0 || e.Player >= TUIN_MAX_PLAYERS) return;
+        if(e.Name ~== "tuin_test_marines")
+        {
+            if(netgame || ClassesEnabled() || e.Player!=consoleplayer)return;
+            Actor pawn=players[e.Player].mo;if(!pawn || pawn.Health<=0)return;
+            if(!MarinePursuit)MarinePursuit=new('TuinMarinePursuit');
+            MarinePursuit.Record(pawn,true);
+            int count=e.Args[0]==0?3:clamp(e.Args[0],1,3);
+            if(MarinePursuit.QueueAmbush(self,count,true))
+                pawn.A_Log(String.Format("Marine test: %d requested. Explore a few rooms first so they have routes and safe visited spawn points.",count));
+            else pawn.A_Log("Marine test: three evil marines are already alive. Defeat them before requesting another squad.");
+            return;
+        }
 		if (e.Name ~== "tuin_inspect_weapon" && !ClassesEnabled())
 		{
 			InspectWeapon[e.Player] = !InspectWeapon[e.Player];
@@ -8616,6 +8736,14 @@ class TuinRPGHandler : EventHandler
 			BuyJohnItem(e.Player, e.Args[0]);
 			return;
 		}
+        if(e.Name ~== "tuin_shop_reserve")
+        {
+            int slot=e.Args[0];Actor pawn=players[e.Player].mo;
+            let d=EnsurePlayerData(e.Player);
+            let merchant=d && d.ShopMerchant?d.ShopMerchant:JohnMerchant;
+            TuinShopOffer.ReserveOne(pawn,merchant,slot);
+            return;
+        }
 		if (e.Name ~== "tuin_shop_talk")
 		{
 			let shopData = EnsurePlayerData(e.Player);
@@ -8787,6 +8915,12 @@ class TuinRPGHandler : EventHandler
 
 	override void InterfaceProcess(ConsoleEvent e)
 	{
+        if(e.Name=="tuin_ammo_cache_fly")
+        {
+            int slot=e.Args[0];if(slot<0 || slot>=64)return;
+            let receipt=AmmoCacheReceipts[slot];if(!receipt || receipt.Serial!=e.Args[1])return;
+            if(!AmmoCacheFX)AmmoCacheFX=new('TuinAmmoCacheFX');AmmoCacheFX.Start(receipt);return;
+        }
         if(e.Name=="tuin_run_finished") {Menu.SetMenu('TuinRunScores');return;}
         if(e.Name=="tuin_run_score")
         {
@@ -9429,6 +9563,9 @@ class TuinRPGHandler : EventHandler
         if (Locator) Locator.DrawLocator(e);
 		int pnum = consoleplayer;
 		if (pnum < 0 || pnum >= TUIN_MAX_PLAYERS || !playerInGame[pnum]) return;
+		if(!menuactive)TuinEquipment.DrawPickup(players[pnum].mo,e.FracTic);
+		if(!menuactive)TuinSpherePower.Draw(players[pnum].mo,e.FracTic);
+        if(!menuactive && AmmoCacheFX)AmmoCacheFX.Draw();
 		int sw = Screen.GetWidth();
 		int sh = Screen.GetHeight();
 		Font font = SmallFont;

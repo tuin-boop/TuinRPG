@@ -1,6 +1,30 @@
+// All overlapping heatwave rippers from one discharge share their hit list.
+// They still pierce crowds, but cannot repeatedly damage the same monster.
+class TuinBladeVolley : Object play
+{
+    int SpawnTick;
+    Array<Actor> HitTargets;
+    bool Accept(Actor victim)
+    {
+        for(int i=0;i<int(HitTargets.Size());i++)if(HitTargets[i]==victim)return false;
+        HitTargets.Push(victim);return true;
+    }
+}
+
 // Optional native ID24 integration; never embeds commercial weapon resources.
 class TuinRustSupport : Object play
 {
+    static bool AcceptBladeHit(Actor victim,Actor inflictor,Actor source)
+    {
+        if(TuinRPGHandler.ClassesEnabled() || !victim || !inflictor ||
+            !(inflictor is 'ID24IncineratorProjectile') || !source || !source.player)return true;
+        let handler=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        if(handler && handler.ApplyingBonusDamage)return true;
+        let stamp=TuinTraitProjectileStamp(inflictor.FindInventory('TuinTraitProjectileStamp'));
+        if(!stamp){TuinWeaponTraits.Stamp(inflictor);stamp=TuinTraitProjectileStamp(inflictor.FindInventory('TuinTraitProjectileStamp'));}
+        if(stamp && !stamp.Initialized)stamp.Capture();
+        return !stamp || !stamp.BladeVolley || stamp.BladeVolley.Accept(victim);
+    }
     clearscope static class<Weapon> Resolve(class<Weapon> type)
     {
         if (TuinRPGHandler.ClassesEnabled() ||

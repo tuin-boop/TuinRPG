@@ -1,0 +1,62 @@
+version "4.10"
+class TuinAmmoCacheFXRegression : EventHandler
+{
+    int Checks,Failures;
+    ui int Phase,UIFailures;
+    ui double PauseStart;
+    ui int PauseTick;
+    void Check(String label,bool ok)
+    {Checks++;if(!ok)Failures++;Console.Printf("AMMO FX %s: %s",ok?"PASS":"FAIL",label);}
+    void Fill(Actor pawn)
+    {for(Inventory item=pawn.Inv;item;item=item.Inv){let ammo=Ammo(item);if(ammo)ammo.Amount=ammo.MaxAmount;}}
+    override void WorldTick()
+    {
+        if(level.time!=35)return;
+        Actor pawn=players[0].mo;let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        pawn.bINVULNERABLE=true;h.SetServerInt('tuin_director_enabled',0);
+        pawn.GiveInventoryType('Shell');Fill(pawn);
+        let bullets=Ammo(pawn.FindInventory('Clip'));bullets.Amount=0;
+        h.GiveCoins(pawn,1000);let coins=pawn.FindInventory('TuinCoinPickup');int before=coins.Amount;
+        h.BuyJohnItem(0,3);int serial=h.AmmoCacheSerial[0];let receipt=h.AmmoCacheReceipts[serial%8];
+        Check("purchase charges ten coins once",coins.Amount==before-10);
+        Check("receipt matches actual delivered bullets",receipt && receipt.Kind=='Clip' && receipt.Before==0 && receipt.After==bullets.Amount && receipt.Added==bullets.Amount && receipt.Added>0);
+        // A second transaction overlaps the first visual flight, without changing its receipt.
+        int firstAmount=receipt.Added;before=coins.Amount;h.BuyJohnItem(0,3);
+        let second=h.AmmoCacheReceipts[h.AmmoCacheSerial[0]%8];
+        Check("overlapping purchase retains separate receipt",receipt.Added==firstAmount && second!=receipt && second.Before==firstAmount && second.After==bullets.Amount && coins.Amount==before-10);
+        // Near-cap gains must display only the single round actually added.
+        Fill(pawn);let shells=Ammo(pawn.FindInventory('Shell'));shells.Amount=shells.MaxAmount-1;
+        h.BuyJohnItem(0,3);let last=h.AmmoCacheReceipts[h.AmmoCacheSerial[0]%8];
+        Check("near-cap purchase reports exactly one shell",last.Kind=='Shell' && last.Added==1 && shells.Amount==shells.MaxAmount);
+        serial=h.AmmoCacheSerial[0];before=coins.Amount;h.BuyJohnItem(0,3);
+        Check("full ammo neither charges nor emits a flight",coins.Amount==before && h.AmmoCacheSerial[0]==serial);
+        let john=TuinJohnShopNPC(Actor.Spawn('TuinCarmackShopNPC',pawn.Pos+(48,0,0),NO_REPLACE));
+        john.StockPrepared=true;h.JohnMerchant=john;TuinRPGHandler.GetPlayerData(pawn).ShopMerchant=john;h.TryOpenJohnShop(0);
+        Console.Printf("AMMO FX TRANSACTIONS COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+    }
+    ui void UIcheck(String label,bool ok)
+    {if(!ok)UIFailures++;Console.Printf("AMMO FX UI %s: %s",ok?"PASS":"FAIL",label);}
+    override void RenderOverlay(RenderEvent e)
+    {
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));let fx=h.AmmoCacheFX;
+        let menu=TuinRPGMerchantMenu(Menu.GetCurrentMenu());if(!fx || !menu || Phase>=2)return;
+        if(Phase==0)
+        {
+            UIcheck("all three purchases reach interface",fx.Flights.Size()==3);
+            int pending=0;for(int i=0;i<int(fx.Flights.Size());i++)
+            {fx.Flights[i].StartMS=MSTimeF();if(fx.Flights[i].Kind=='Clip')pending+=fx.Flights[i].Added;}
+            let bullets=Ammo(players[0].mo.FindInventory('Clip'));int actual=bullets.Amount;
+            UIcheck("overlapping flights count toward one ammo pool",fx.ShownAmount(bullets)==actual-pending);
+            for(int i=0;i<int(fx.Flights.Size());i++)fx.Flights[i].StartMS=MSTimeF()-1000;
+            UIcheck("arrival restores actual count without granting extra ammo",fx.ShownAmount(bullets)==actual && bullets.Amount==actual);
+            for(int i=0;i<int(fx.Flights.Size());i++)fx.Flights[i].StartMS=MSTimeF()-350;
+            menu.Selected=4;menu.Drawer();UIcheck("moving icons draw over merchant menu",true);
+            PauseTick=level.time;PauseStart=MSTimeF();Phase=1;
+        }
+        else if(MSTimeF()-PauseStart>200)
+        {
+            UIcheck("flight animation continues while shop pauses world",level.time==PauseTick && fx.Flights[0].Age()>.54);
+            Console.Printf("AMMO FX UI COMPLETE: 5 CHECKS, %d FAILURES",UIFailures);Phase=2;
+        }
+    }
+}

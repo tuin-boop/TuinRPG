@@ -2,11 +2,34 @@
 class TuinAmmoWaves : Object play
 {
     int Baseline,Checkpoint,Wave,WaveCount,Owner,StartAt,Attempts;
-    bool Spawning;
+    bool Spawning,BudgetInitialized;
+    int WavesCommitted;
     Array<int> Pending,PendingOwners;
     Array<Actor> Members;
     Vector3 Trail[64];
     int TrailOwner[64],TrailCount,TrailHead;
+
+    void InitializeBudget()
+    {
+        if(BudgetInitialized)return;
+        BudgetInitialized=true;
+        // Old saves may already hold five waves per checkpoint. Keep the active
+        // fight, but trim future waves to the new map budget when they resume.
+        WavesCommitted=min(3,max(WaveCount,Wave));
+        if(WaveCount>0)WaveCount=max(Wave,min(3,WaveCount));
+        for(int i=0;i<int(Pending.Size());)
+        {
+            int allowed=min(Pending[i],max(0,3-WavesCommitted));
+            if(allowed<=0){Pending.Delete(i);PendingOwners.Delete(i);continue;}
+            Pending[i]=allowed;WavesCommitted+=allowed;i++;
+        }
+    }
+    void QueueWaves(int full,int owner)
+    {
+        InitializeBudget();
+        int allowed=min(full,max(0,3-WavesCommitted));
+        if(allowed>0){Pending.Push(allowed);PendingOwners.Push(owner);WavesCommitted+=allowed;}
+    }
 
     static bool Reached(int checkpoint,int killed,int total)
     {
@@ -72,6 +95,7 @@ class TuinAmmoWaves : Object play
     {
         if(!h.CVInt('tuin_director_enabled',1))return;
         if(level.time<10)return;
+        InitializeBudget();
         if(Baseline==0)
         {
             Baseline=level.total_monsters;
@@ -99,7 +123,9 @@ class TuinAmmoWaves : Object play
                 int pools=FullPools(players[p].mo);
                 if(pools>full){full=pools;owner=p;}
             }
-            if(full>0){Pending.Push(full);PendingOwners.Push(owner);}
+            // A map-wide budget prevents three checkpoints from piling up fifteen waves.
+            // Count queued and completed waves too, so clearing one never refills the budget.
+            QueueWaves(full,owner);
         }
         if(WaveCount==0)
         {

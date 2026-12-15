@@ -1,0 +1,2 @@
+GameInfo { AddEventHandlers = "TuinMarinePursuitRegression" }
+map TPNAV "Marine Pursuit Regression" { levelnum=998 nointermission }

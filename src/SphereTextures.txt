@@ -1,0 +1,159 @@
+Sprite TSPHA0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere1.png", 0, 0
+}
+
+Sprite TSPHB0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere2.png", 0, 0
+}
+
+Sprite TSPHC0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere3.png", 0, 0
+}
+
+Sprite TSPHD0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere4.png", 0, 0
+}
+
+Sprite TSPHE0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere5.png", 0, 0
+}
+
+Sprite TSPHF0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere6.png", 0, 0
+}
+
+Sprite TSPHG0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere7.png", 0, 0
+}
+
+Sprite TSPHH0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere8.png", 0, 0
+}
+
+Sprite TSPHI0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere9.png", 0, 0
+}
+
+Sprite TSPHJ0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere10.png", 0, 0
+}
+
+Sprite TSPHK0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere11.png", 0, 0
+}
+
+Sprite TSPHL0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere12.png", 0, 0
+}
+
+Sprite TSPHM0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere13.png", 0, 0
+}
+
+Sprite TSPHN0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere14.png", 0, 0
+}
+
+Sprite TSPHO0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere15.png", 0, 0
+}
+
+Sprite TSPHP0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere16.png", 0, 0
+}
+
+Sprite TSPHQ0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere17.png", 0, 0
+}
+
+Sprite TSPHR0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere18.png", 0, 0
+}
+
+Sprite TSPHS0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere19.png", 0, 0
+}
+
+Sprite TSPHT0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Spheres/Sphere20.png", 0, 0
+}

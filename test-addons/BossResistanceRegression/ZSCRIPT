@@ -1,0 +1,50 @@
+version "4.10"
+class TuinBossResistanceRegression : EventHandler
+{
+    int Checks,Failures;
+    void Check(string label,bool ok)
+    {
+        Checks++; if(!ok) Failures++;
+        Console.Printf("BOSS RESIST %s: %s",ok?"PASS":"FAIL",label);
+    }
+    void Hit(Actor boss,Actor projectile,Name kind,int expected,int flags=0)
+    {
+        boss.Health=10000;
+        boss.DamageMobj(projectile,null,100,kind,flags);
+        Check(String.Format("%s %s takes %d actual=%d",boss.GetClassName(),kind,expected,10000-boss.Health),10000-boss.Health==expected);
+    }
+    override void WorldTick()
+    {
+        if(level.Time!=35 || !players[0].mo) return;
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        Vector3 position=players[0].mo.Pos+(256,0,0);
+        Actor rocket=Actor.Spawn('Rocket',position,NO_REPLACE);
+        Actor blade=Actor.Spawn('ID24IncineratorProjectile',position,NO_REPLACE);
+        Actor flame=Actor.Spawn('ID24IncineratorFlame',position,NO_REPLACE);
+        Actor bfg=Actor.Spawn('BFGBall',position,NO_REPLACE);
+        for(int i=0;i<2;i++)
+        {
+            Actor boss=Actor.Spawn(i?'SpiderMastermind':'Cyberdemon',position,NO_REPLACE);
+            if(!h.GetMonsterData(boss)) h.InitializeMonster(boss);
+            let data=h.GetMonsterData(boss);
+            data.AffixFlags=0; data.WardTics=0;
+            Hit(boss,rocket,'None',50);
+            Hit(boss,rocket,'Fire',50);
+            Hit(boss,blade,'None',25);
+            Hit(boss,blade,'Fire',25);
+            Hit(boss,flame,'None',65);
+            Hit(boss,null,'Fire',65);
+            Hit(boss,bfg,'None',25);
+            Hit(boss,null,'None',100);
+            Hit(boss,null,'Fire',100,DMG_FORCED);
+            Check("forced burn caller factor",h.NativeBossResistance(boss,null,null,'TuinHellfireBurn')==.65 &&
+                h.NativeBossResistance(boss,null,null,'TuinShotgunBurn')==.65 && h.NativeBossResistance(boss,null,null,'TuinWildfire')==.65);
+            boss.ClearCounters(); boss.Destroy();
+        }
+        Actor imp=Actor.Spawn('DoomImp',position,NO_REPLACE);
+        Check("ordinary enemies unchanged",h.NativeBossResistance(imp,rocket,null,'Fire')==1 && h.NativeBossResistance(imp,blade,null,'None')==1);
+        imp.ClearCounters(); imp.Destroy();
+        rocket.Destroy(); blade.Destroy(); flame.Destroy(); bfg.Destroy();
+        Console.Printf("BOSS RESIST COMPLETE: %d checks, %d failures",Checks,Failures);
+    }
+}

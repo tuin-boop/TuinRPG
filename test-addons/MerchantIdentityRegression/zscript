@@ -1,0 +1,23 @@
+version "4.10"
+class TuinMerchantIdentityRegression : EventHandler
+{
+    override void WorldTick()
+    {
+        if(level.time!=35)return;
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        Actor pawn=players[0].mo;
+        int romero=0,carmack=0;
+        for(int i=0;i<100;i++)
+        {
+            h.JohnMerchant=null;h.SpawnJohnMerchant(pawn);
+            if(!h.JohnMerchant)continue;
+            if(h.JohnMerchant is 'TuinCarmackShopNPC')carmack++;else romero++;
+            h.JohnMerchant.Destroy();h.JohnMerchant=null;
+        }
+        Console.Printf("MERCHANT TEST: Romero=%d Carmack=%d (100 encounters)",romero,carmack);
+        Console.Printf("MERCHANT TEST %s: both identities spawn",romero>0 && carmack>0 && romero+carmack==100?"PASS":"FAIL");
+        h.JohnMerchant=TuinJohnShopNPC(Actor.Spawn('TuinCarmackShopNPC',pawn.Pos+(32,0,0),NO_REPLACE));
+        Console.Printf("MERCHANT TEST %s: Carmack inherits shop actor and identity",h.JohnMerchant && h.MerchantName()=="JOHN CARMACK"?"PASS":"FAIL");
+        Console.Printf("MERCHANT TEST %s: use interaction opens Carmack shop",h.TryOpenJohnShop(0)?"PASS":"FAIL");
+    }
+}

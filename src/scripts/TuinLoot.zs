@@ -510,6 +510,9 @@ class TuinCoinPickup : Inventory
 		let traitData = toucher ? TuinPlayerData(toucher.FindInventory('TuinPlayerData')) : null;
 		int fortune = TuinWeaponTraits.Strength(traitData, 9);
 		int originalAmount = Amount;
+		Amount=TuinEquipment.Coins(toucher,Amount);
+		Amount=TuinSpherePower.Coins(toucher,Amount);
+		collected=Amount;
 		int fortuneRemainder = traitData ? traitData.TraitCoinRemainder : 0;
 		if (fortune > 0)
 		{
@@ -677,6 +680,15 @@ class TuinLifeEssencePickup : Inventory
 
 class TuinJohnShopNPC : Actor
 {
+    bool StockPrepared;
+    TuinShopOffer Offers[2];
+    void PrepareStock(Actor customer)
+    {
+        if(StockPrepared || !customer)return;
+        StockPrepared=true;
+        if(Random[TuinShopStock](0,99)<35)Offers[0]=TuinShopOffer.RollWeapon(customer);
+        if(Random[TuinShopStock](0,99)<35)Offers[1]=TuinShopOffer.RollArmor();
+    }
 	Default
 	{
 		Radius 18;
@@ -700,6 +712,16 @@ class TuinJohnShopNPC : Actor
 
 // A rare adaptive-director ambusher. It deliberately reuses the stock Imp
 // states so it remains readable in Doom and compatible with gore/voxel packs.
+class TuinCarmackShopNPC : TuinJohnShopNPC
+{
+	States
+	{
+	Spawn:
+		JCMA A -1;
+		Stop;
+	}
+}
+
 class TuinAssassinImp : DoomImp
 {
 	Default

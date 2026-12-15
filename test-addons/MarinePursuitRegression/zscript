@@ -1,0 +1,128 @@
+version "4.10"
+class TuinMarinePursuitRegression : EventHandler
+{
+    int Checks,Failures;
+    Line Door,Lift,Portal;
+    TuinEvilMarine Hunter;
+    bool Arrived;
+    void Check(String label,bool ok)
+    {Checks++;if(!ok)Failures++;Console.Printf("PURSUIT %s: %s",ok?"PASS":"FAIL",label);}
+    void MovePlayer(Vector3 point)
+    {
+        Actor pawn=players[0].mo;pawn.SetOrigin(point,false);pawn.Vel=(0,0,0);
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));h.MarinePursuit.Record(pawn,true);
+    }
+    override void WorldTick()
+    {
+        Actor pawn=players[0].mo;if(!pawn)return;
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));let routes=h.MarinePursuit;
+        if(level.time==35)
+        {
+            pawn.bINVULNERABLE=true;
+            h.SetServerInt('tuin_director_enabled',0);
+            h.MarinePursuit=new('TuinMarinePursuit');routes=h.MarinePursuit;
+            foreach(line:level.Lines)if(line.CountIDs()>0)
+            {if(line.GetID(0)==1000)Door=line;else if(line.GetID(0)==1001)Lift=line;else if(line.GetID(0)==1002)Portal=line;}
+            Check("test map exposes real door and lift",Door && Lift);
+            Door.special=Door_Raise;Door.args[0]=0;Door.args[1]=64;Door.args[2]=35;
+            Lift.special=Plat_DownWaitUpStay;Lift.args[0]=1;Lift.args[1]=64;Lift.args[2]=35;
+            Check("85 percent inclusive",TuinMarinePursuit.Reached(85,100) && !TuinMarinePursuit.Reached(84,100));
+            Check("zero monster maps excluded",!TuinMarinePursuit.Reached(0,0));
+            int wins=0;for(int roll=0;roll<100;roll++)if(TuinMarinePursuit.WinsRoll(roll))wins++;
+            Check("exactly fifty percent chance",wins==50);
+            let decision=new('TuinMarinePursuit');decision.Baseline=100;
+            Check("no ambush roll before threshold",!decision.Decide(84,0,3) && !decision.Checked);
+            Check("successful check caps squad at three",decision.Decide(85,49,99) && decision.Pending==3);
+            Check("successful ambush never repeats",!decision.Decide(100,0,1) && decision.Pending==3);
+            decision=new('TuinMarinePursuit');decision.Baseline=100;
+            Check("failed fifty percent check consumed once",!decision.Decide(85,50,3) && decision.Checked && !decision.Decide(100,0,3));
+            decision=new('TuinMarinePursuit');decision.Baseline=100;
+            Check("successful check spawns at least one",decision.Decide(85,0,0) && decision.Pending==1);
+            MovePlayer((96,128,0));MovePlayer((144,128,0));MovePlayer((192,128,0));MovePlayer((216,128,0));
+            Check("player opens door",Door.Activate(pawn,TuinMarinePursuit.SideOf(Door,pawn.Pos),SPAC_Use));
+            Check("door interaction learned before marines exist",routes.Uses.Size()==1);
+            Check("exit controls never replayed",!TuinMarinePursuit.NavigationSpecial(Exit_Normal));
+        }
+        if(level.time==50)
+        {
+            Check("door physically opened",level.Sectors[1].ceilingplane.ZatPoint((264,128))>=56);
+            for(int x=264;x<=504;x+=48)MovePlayer((x,128,0));
+            Check("player calls lift",Lift.Activate(pawn,TuinMarinePursuit.SideOf(Lift,pawn.Pos),SPAC_Use));
+            Check("lift interaction learned",routes.Uses.Size()==2);
+        }
+        if(level.time==75)
+        {
+            Check("lift physically lowered",level.Sectors[3].floorplane.ZatPoint((608,128))<=9);
+            MovePlayer((552,128,0));MovePlayer((600,128,0));
+        }
+        if(level.time==125)
+        {
+            Check("player rides real lift to upper floor",pawn.Pos.Z>=120);
+            MovePlayer((648,128,128));for(int x=696;x<=888;x+=48)MovePlayer((x,128,128));
+            Check("route retains height changes",routes.Nodes.Size()>12);
+            Check("door closes before pursuit starts",level.Sectors[1].ceilingplane.ZatPoint((264,128))<1);
+            Hunter=TuinEvilMarine(Actor.Spawn('TuinEvilMarine',(96,128,0),NO_REPLACE));Hunter.Quarry=pawn;Hunter.FireCooldown=9999;
+            let ally=TuinEvilMarine(Actor.Spawn('TuinEvilMarine',(144,128,0),NO_REPLACE));ally.Quarry=pawn;ally.FireCooldown=9999;
+            h.InitializeMonster(Hunter);h.InitializeMonster(ally);
+            int hp=ally.Health;ally.DamageMobj(Hunter,Hunter,100,'Hitscan');
+            Check("squad members cannot damage one another",ally.Health==hp);
+            hp=ally.Health;
+            Check("marine holds fire with squadmate in firing line",Hunter.SquadInFiringLine());
+            let bolt=Actor.Spawn('TuinMarinePlasma',Hunter.Pos+(0,0,28),NO_REPLACE);bolt.target=Hunter;bolt.Vel=(16,0,0);
+            for(int step=0;step<4;step++)bolt.Tick();
+            Check("plasma passes through squadmate",bolt.bMISSILE && bolt.Pos.X>=160 && ally.Health==hp);
+            bolt.Destroy();ally.Destroy();
+            Check("hostile marine uses player sized collision",Hunter.Radius==16 && Hunter.Height==56 && !Hunter.bFRIENDLY);
+            Array<int> path;Check("learned graph plans across door and lift",routes.Plan(Hunter,pawn,path) && path.Size()>8);
+            int colors[4];for(int i=0;i<80;i++){let marine=TuinEvilMarine(Actor.Spawn('TuinEvilMarine',(96,32,0),NO_REPLACE));colors[marine.ColorChoice]++;marine.Destroy();}
+            Check("all four classic PvP colors appear",colors[0]>0 && colors[1]>0 && colors[2]>0 && colors[3]>0);
+        }
+        if(Hunter && level.time>130 && Hunter.Pos.Z>=100 && Hunter.CheckSight(pawn))Arrived=true;
+        if(level.time==500)
+        {
+            Check("marine reopens learned door and rides learned lift",Arrived);
+            Check("marine actually replays door and lift controls",routes.Uses[0].Replays>0 && routes.Uses[1].Replays>0);
+            Check("line permissions restored after marine use",!(Door.flags & Line.ML_MONSTERSCANACTIVATE) && !(Lift.flags & Line.ML_MONSTERSCANACTIVATE));
+            if(Hunter)Console.Printf("PURSUIT MARINE POSITION: %.1f %.1f %.1f / path %d of %d / stuck %d",Hunter.Pos.X,Hunter.Pos.Y,Hunter.Pos.Z,Hunter.PathAt,Hunter.Path.Size(),Hunter.StuckTicks);
+            Hunter.SetOrigin((32,32,0),false);
+            Vector3 old=Hunter.Pos;Check("stuck recovery uses a recorded safe position",routes.Unstick(Hunter,pawn) && (Hunter.Pos-old).Length()>128);
+            Check("recovery keeps distance from player",Hunter.Distance3D(pawn)>=256 && Hunter.TestMobjLocation());
+            Hunter.Destroy();Hunter=null;
+            int spawned=0;for(int i=0;i<80 && spawned<3;i++)if(routes.SpawnOne(h,pawn))spawned++;
+            Check("reinforcement spawning can place three safely",spawned==3);
+            Check("three living marines is a hard cap",!routes.SpawnOne(h,pawn) && TuinMarinePursuit.LivingMarines()==3);
+            Check("test cheat respects living marine cap",!routes.QueueAmbush(h,3,true));
+            Check("reinforcements do not inflate map kill total",level.total_monsters==0);
+            let it=ThinkerIterator.Create('TuinEvilMarine');Actor marine;
+            while((marine=Actor(it.Next())))marine.Destroy();
+            Check("test cheat queues chosen squad size",routes.QueueAmbush(h,2,true) && routes.Pending==2 && routes.ManualTest);
+        }
+        if(level.time==650)
+        {
+            Check("test cheat spawns while normal director is disabled",TuinMarinePursuit.LivingMarines()==2 && routes.Pending==0 && !routes.ManualTest);
+            Check("manual test leaves natural ambush decision untouched",!routes.Checked);
+        }
+        if(level.time==700)
+        {
+            let it=ThinkerIterator.Create('TuinEvilMarine');Actor marine;while((marine=Actor(it.Next())))marine.Destroy();
+            Portal.special=Teleport;Portal.args[0]=77;Portal.args[1]=0;
+            MovePlayer((736,128,128));MovePlayer((784,128,128));
+            Check("player uses actual one-use teleporter",Portal.Activate(pawn,0,SPAC_Cross) && pawn.Pos.X>1400);
+            Check("teleporter entrance and destination learned",routes.Teleports.Size()==1);
+            Check("one-use teleporter consumed for player",Portal.special==0);
+            for(int x=1508;x<=1604;x+=48)MovePlayer((x,128,128));
+            Hunter=TuinEvilMarine(Actor.Spawn('TuinEvilMarine',(736,128,128),NO_REPLACE));Hunter.Quarry=pawn;Hunter.FireCooldown=9999;Hunter.RecoveryCooldown=9999;
+            Array<int> path;Check("pursuit plans through directed teleporter",routes.Plan(Hunter,pawn,path));
+            Array<int> reverse;Check("one-way teleporter is not taught as reverse route",!routes.Plan(pawn,Hunter,reverse));
+        }
+        if(level.time==825)
+        {
+            Check("marine follows consumed teleporter without stuck warp",Hunter.Pos.X>1400 && Hunter.RecoveryAttempts==0 && routes.Teleports[0].Replays>0);
+            Check("replay does not rearm player teleport or change permissions",Portal.special==0 && !(Portal.flags & Line.ML_MONSTERSCANACTIVATE));
+            Hunter.SetOrigin((96,128,0),false);Hunter.RecoveryAttempts=4;
+            Check("fifth recovery escalates to nearby safe landing",routes.Unstick(Hunter,pawn) && Hunter.RecoveryAttempts==5 && Hunter.Distance3D(pawn)>=96 && Hunter.Distance3D(pawn)<=384 && Hunter.TestMobjLocation());
+            Hunter.Destroy();Hunter=null;
+            Console.Printf("PURSUIT COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+        }
+    }
+}

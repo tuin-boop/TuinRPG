@@ -1,0 +1,127 @@
+Sprite TBRKA0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk1.png", 0, 0
+}
+
+Sprite TBRKB0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk2.png", 0, 0
+}
+
+Sprite TBRKC0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk3.png", 0, 0
+}
+
+Sprite TBRKD0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk4.png", 0, 0
+}
+
+Sprite TBRKE0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk5.png", 0, 0
+}
+
+Sprite TBRKF0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk6.png", 0, 0
+}
+
+Sprite TBRKG0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk7.png", 0, 0
+}
+
+Sprite TBRKH0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk8.png", 0, 0
+}
+
+Sprite TBRKI0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk9.png", 0, 0
+}
+
+Sprite TBRKJ0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk10.png", 0, 0
+}
+
+Sprite TBRKK0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk11.png", 0, 0
+}
+
+Sprite TBRKL0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk12.png", 0, 0
+}
+
+Sprite TBRKM0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk13.png", 0, 0
+}
+
+Sprite TBRKN0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk14.png", 0, 0
+}
+
+Sprite TBRKO0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk15.png", 0, 0
+}
+
+Sprite TBRKP0, 64, 64
+{
+ XScale 2.0
+ YScale 2.0
+ Offset 32, 80
+ Patch "graphics/Berserk/Berserk16.png", 0, 0
+}

@@ -1,0 +1,63 @@
+version "4.10"
+class TuinBFGDamageRegression : EventHandler
+{
+    int Checks,Failures;
+    void Check(String label,bool ok)
+    {Checks++;if(!ok)Failures++;Console.Printf("BFG DAMAGE %s: %s",ok?"PASS":"FAIL",label);}
+    Actor Dummy(Actor pawn,class<Actor> kind='DoomImp',int rarity=0)
+    {
+        let m=Actor.Spawn(kind,pawn.Pos+(160,0,0),NO_REPLACE);
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));h.InitializeMonster(m);
+        let md=TuinRPGHandler.GetMonsterData(m);md.MonsterRarity=rarity;md.AffixFlags=0;
+        md.ScaledMaxHealth=100000;md.OriginalMaxHealth=1000;md.WardTics=0;
+        m.A_SetHealth(100000);m.bDONTTHRUST=true;m.SetState(m.SpawnState,true);m.Tics=-1;return m;
+    }
+    int Hit(Actor victim,Actor source,Actor inflictor,int damage,Name type)
+    {
+        int before=victim.Health;victim.DamageMobj(inflictor,source,damage,type);return before-victim.Health;
+    }
+    override void WorldTick()
+    {
+        if(level.time!=35)return;
+        Actor pawn=players[0].mo;let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));let d=TuinRPGHandler.GetPlayerData(pawn);
+        Weapon original=players[0].ReadyWeapon;
+        d.ClearWeaponVariants();d.Luck=-100;d.Strength=0;d.WeaponPerkFlags=0;
+        let gear=TuinEquipment.Ensure(pawn);for(int i=0;i<4;i++)gear.Kind[i]=0;
+        let sphere=TuinSpherePower.Get(pawn);if(sphere)sphere.EndPower();
+        class<Weapon> type=(class<Weapon>)(Actor.GetReplacement('BFG9000'));
+        pawn.GiveInventory(type,1);Weapon gun=Weapon(pawn.FindInventory(type));players[0].ReadyWeapon=gun;
+        let ball=Actor.Spawn('BFGBall',pawn.Pos+(0,0,500),NO_REPLACE);ball.target=pawn;ball.Vel=(0,0,0);
+        TuinWeaponTraits.Stamp(ball);
+        let victim=Dummy(pawn);
+        int normal=Hit(victim,pawn,ball,400,'BFGSplash');
+        Check("normal BFG hit remains 400",normal==400);
+        d.WeaponPerkFlags|=1<<6;h.ApplyBFGPerkAmmo(pawn,d);
+        int rapid=Hit(victim,pawn,ball,400,'BFGSplash');
+        Console.Printf("BFG DAMAGE OBSERVED: normal=%d rapid=%d",normal,rapid);
+        Check("rapid perk actual health damage is 100",rapid==100);
+        Check("rapid perk still costs ten cells",gun.AmmoUse1==10);
+        Check("direct BFG ball also quarter damage",Hit(victim,pawn,ball,400,'Normal')==100);
+        d.Strength=50;Check("RPG bonus applied once to reduced damage",Hit(victim,pawn,ball,400,'BFGSplash')==200);d.Strength=0;
+        let rocket=Actor.Spawn('Rocket',pawn.Pos+(0,0,500),NO_REPLACE);rocket.target=pawn;rocket.Vel=(0,0,0);
+        Check("holding BFG does not quarter rocket damage",Hit(victim,pawn,rocket,400,'Normal')==400);
+        victim.Destroy();ball.Destroy();rocket.Destroy();
+        class<Actor> bosses[4]={'DoomImp','Demon','BaronOfHell','Cacodemon'};
+        for(int i=0;i<4;i++)
+        {
+            victim=Dummy(pawn,bosses[i],6);
+            Check("red boss recognized for heavy resistance",h.HasHeavyWeaponResistance(victim));
+            d.WeaponPerkFlags&=~(1<<6);
+            ball=Actor.Spawn('BFGBall',pawn.Pos+(0,0,500),NO_REPLACE);ball.target=pawn;ball.Vel=(0,0,0);
+            rocket=Actor.Spawn('Rocket',pawn.Pos+(0,0,500),NO_REPLACE);rocket.target=pawn;rocket.Vel=(0,0,0);
+            Check("red boss BFG resistance 75 percent",Hit(victim,pawn,ball,400,'BFGSplash')==100);
+            Check("red boss rocket resistance 50 percent",Hit(victim,pawn,rocket,400,'Normal')==200);
+            Check("red boss fire resistance 35 percent",Hit(victim,pawn,null,400,'Fire')==260);
+            Check("red boss blade resistance 75 percent",h.NativeBossResistance(victim,null,pawn,'Calamity')==.25);
+            d.WeaponPerkFlags|=1<<6;
+            Check("rapid BFG reduction stacks with boss resistance once",Hit(victim,pawn,ball,400,'BFGSplash')==25);
+            victim.Destroy();ball.Destroy();rocket.Destroy();
+        }
+        players[0].ReadyWeapon=original;
+        Console.Printf("BFG DAMAGE COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+    }
+}

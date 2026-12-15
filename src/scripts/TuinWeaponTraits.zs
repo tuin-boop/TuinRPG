@@ -474,6 +474,10 @@ class TuinGuardArmorBonus : BasicArmorBonus
 
 class TuinTraitProjectileStamp : Inventory
 {
+    int ShotFamily;
+    int SpawnTick;
+    TuinBladeVolley BladeVolley;
+    override void BeginPlay(){Super.BeginPlay();SpawnTick=level.time;}
     int TraitFlags;
     int TraitTier;
     class<Weapon> WeaponType;
@@ -492,6 +496,13 @@ class TuinTraitProjectileStamp : Inventory
             TuinRPGHandler.HasWeaponPerk(data, 8);
         if (data && Owner.target.player)
         {
+            ShotFamily=TuinRPGHandler.WeaponFamily(Owner.target.player.ReadyWeapon);
+            if(Owner is 'ID24IncineratorProjectile')
+            {
+                if(!data.BladeVolley || data.BladeVolley.SpawnTick!=SpawnTick)
+                {data.BladeVolley=new('TuinBladeVolley');data.BladeVolley.SpawnTick=SpawnTick;}
+                BladeVolley=data.BladeVolley;
+            }
             Weapon fired = Owner.target.player.ReadyWeapon;
             Wildfire = fired && TuinRPGHandler.WeaponFamily(fired) == 9 &&
                 TuinRPGHandler.HasWeaponPerk(data, 9) && Owner is 'ID24IncineratorFlame';

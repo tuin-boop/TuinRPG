@@ -1,0 +1,176 @@
+version "4.10"
+class TuinEquipmentRegression : EventHandler
+{
+    override void WorldLoaded(WorldEvent e)
+    {
+        if(!e.IsSaveGame)return;
+        let g=TuinEquipment.Get(players[0].mo);
+        Check("save restores all three equipped slots",g && g.Kind[0]==9 && g.Kind[1]==1 && g.Kind[2]==1);
+        Check("save restores armor and durability",g && g.Durability[0]==250 && g.Durability[1]==300 && g.Durability[2]==300);
+        Menu.SetMenu('TuinRPGEquipment');
+    }
+    void Check(String name,bool ok){Console.Printf("EQUIPMENT %s: %s",ok?"PASS":"FAIL",name);}
+    TuinGearDrop Make(int slot,int kind)
+    {
+        let d=TuinGearDrop(Actor.Spawn('TuinGearDrop',players[0].mo.Pos+(100,0,0),NO_REPLACE));
+        d.Slot=slot;d.Kind=kind;d.Rarity=0;d.Maximum=slot==0?250:300;d.Durability=d.Maximum;d.Protection=.5;d.Configure();
+        return d;
+    }
+    override void WorldTick()
+    {
+        if(level.time!=35)return;
+        Actor pawn=players[0].mo;
+        let gear=TuinEquipment.Ensure(pawn);
+        int slots[4];
+        for(int i=0;i<600;i++)
+        {
+            let drop=TuinGearDrop(Actor.Spawn('GreenArmor',pawn.Pos+(0,0,24),ALLOW_REPLACE));
+            if(drop){slots[drop.Slot]++;drop.Destroy();}
+        }
+        Console.Printf("EQUIPMENT: 600 armor replacements: armor=%d boots=%d gloves=%d helmets=%d",slots[0],slots[1],slots[2],slots[3]);
+        Check("all four slots replace armor",slots[0]>90 && slots[1]>90 && slots[2]>90 && slots[3]>90);
+        for(int k=1;k<=20;k++)
+        {
+            gear.Equip(Make(0,k));
+            Check(String.Format("armor %d equipped and active",k),gear.Kind[0]==k && gear.Active(0,k));
+        }
+        for(int slot=1;slot<4;slot++)for(int k=1;k<=6;k++)
+        {
+            gear.Equip(Make(slot,k));
+            Check(String.Format("slot %d type %d equipped",slot,k),gear.Kind[slot]==k && gear.Durability[slot]==300);
+        }
+        gear.Kind[3]=0;gear.Durability[3]=0;
+        gear.Equip(Make(0,3));
+        Check("fire resist 35 percent",TuinEquipment.Defend(pawn,100,'Fire',0,null,null)==65);
+        gear.Equip(Make(0,4));gear.Equip(Make(1,6));
+        Check("poison resist armor plus boots",TuinEquipment.Defend(pawn,100,'Poison',0,null,null)==40);
+        gear.Equip(Make(0,19));gear.ShieldReady=level.time;
+        Check("Aegis absorbs 15",TuinEquipment.Defend(pawn,30,'Normal',0,null,null)==15);
+        Check("Aegis cooldown",TuinEquipment.Defend(pawn,30,'Normal',0,null,null)==30);
+        gear.Equip(Make(0,15));pawn.Health=100;
+        Check("second chance caps fatal hit",TuinEquipment.Defend(pawn,1000,'Normal',0,null,null)==99 && gear.Kind[0]==0);
+        gear.Equip(Make(0,10));gear.Equip(Make(1,4));gear.Equip(Make(2,4));
+        Check("coin bonuses add correctly",TuinEquipment.Coins(pawn,100)==130);
+        gear.Equip(Make(0,12));gear.Tick();
+        Check("Juggernaut prevents thrust",pawn.bDONTTHRUST);
+        gear.Equip(Make(0,1));gear.Tick();
+        Check("changing armor restores thrust",!pawn.bDONTTHRUST);
+        gear.Equip(Make(1,1));gear.Tick();double speed=pawn.Speed;gear.Tick();
+        Check("speed does not stack per tick",pawn.Speed==speed);
+        gear.Equip(Make(1,4));gear.Tick();Check("speed restores on swap",pawn.Speed<speed);
+        gear.Equip(Make(0,20));gear.Tick();let armor=BasicArmor(pawn.FindInventory('BasicArmor'));armor.Amount=0;gear.Tick();
+        Check("Last Bastion triggers on break",gear.BastionUntil>level.time);
+        gear.Equip(Make(1,1));gear.Hurt(20);Check("durability wears on damage",gear.Durability[1]==295);
+        gear.Equip(Make(0,9));gear.Equip(Make(1,1));gear.Equip(Make(2,1));
+        let target=Actor.Spawn('DoomImp',pawn.Pos+(300,0,0),NO_REPLACE);
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        h.InitializeMonster(target);
+        let md=h.GetMonsterData(target);target.Health=md.ScaledMaxHealth;
+        gear.Kind[2]=0;gear.Equip(Make(0,17));
+        Check("Hunter opening hit damage",TuinEquipment.Attack(pawn,target,100)==115);
+        target.Health--;
+        Check("Hunter stops below full health",TuinEquipment.Attack(pawn,target,100)==100);
+        gear.BastionUntil=0;
+        gear.Equip(Make(0,13));pawn.Health=20;players[0].Health=20;
+        Check("Berserker low-health damage",TuinEquipment.Attack(pawn,target,100)==115);
+        gear.Equip(Make(0,8));TuinEquipment.Kill(pawn);
+        Check("Vampire kill healing",pawn.Health==22);
+        gear.Equip(Make(0,2));gear.HealClock=174;gear.Tick();
+        Check("Medic armor regen",pawn.Health==23);
+        gear.Equip(Make(0,16));armor=BasicArmor(pawn.FindInventory('BasicArmor'));armor.Amount=20;
+        gear.LastHurt=level.time-280;gear.HealClock=34;gear.Tick();
+        Check("Mender armor repairs",armor.Amount==21);
+        armor.Amount=50;gear.HealClock=34;gear.Tick();Check("Mender capped at 50",armor.Amount==50);
+        gear.Equip(Make(0,5));Check("Blastguard resist",TuinEquipment.Defend(pawn,100,'Explosion',0,null,null)==75);
+        gear.Equip(Make(0,6));Check("Stormplate resist",TuinEquipment.Defend(pawn,100,'Electric',0,null,null)==75);
+        gear.Equip(Make(0,11));gear.Hurt(10);gear.Tick();double boosted=pawn.Speed;
+        gear.PhantomUntil=level.time;gear.Tick();Check("Phantom speed expires",pawn.Speed<boosted);
+        gear.Equip(Make(0,18));gear.DuelTarget=target;gear.DuelStacks=5;gear.DuelTime=level.time;
+        Check("Duelist capped bonus",TuinEquipment.Attack(pawn,target,100)==110);
+        gear.DuelTime=level.time-105;Check("Duelist idle reset",TuinEquipment.Attack(pawn,target,100)==100);
+        gear.Equip(Make(0,9));gear.Equip(Make(2,6));
+        let bullets=pawn.FindInventory('Clip');bullets.Amount=10;gear.CheckAmmoPickups();gear.LastNearAmmo=true;
+        bullets.Amount=30;gear.CheckAmmoPickups();Check("ammo pickup armor and gloves bonus",bullets.Amount==33);
+        target.Destroy();
+        // Clear setup drops before testing the real aim/hold selector.
+        let it=ThinkerIterator.Create('TuinGearDrop');Actor old;
+        while((old=Actor(it.Next())))old.Destroy();
+        pawn.Angle=0;let pickup=Make(1,2);pickup.SetOrigin(pawn.Pos+(60,0,0),false);
+        gear.PollUse(false,false);
+        for(int i=0;i<104;i++)gear.PollUse(true,false);
+        Check("hold requires full three seconds",gear.Kind[1]==1 && gear.Hold==104);
+        gear.PollUse(true,false);Check("hold swaps at three seconds",gear.Kind[1]==2 && gear.Consumed);
+        gear.PollUse(true,false);Check("one swap per press",gear.Kind[1]==2);
+        gear.PollUse(false,false);Check("release resets hold",!gear.Consumed && gear.Hold==0);
+        armor.Amount=0;pawn.GiveInventory('GreenArmor',1);
+        Check("scripted GreenArmor grants still work",armor.Amount>0);
+        gear.Equip(Make(0,9));gear.Equip(Make(1,1));gear.Equip(Make(2,1));pawn.Health=100;players[0].Health=100;
+        for(int tier=0;tier<5;tier++)for(int slot=0;slot<4;slot++)
+        {
+            let d=Make(slot,1);d.Rarity=tier;d.Maximum=TuinEquipment.TierMaximum(slot==0?250:300,tier);d.Durability=d.Maximum;d.Configure();
+            gear.Equip(d);
+            Check(String.Format("slot %d stores tier %d",slot,tier),gear.Rarity[slot]==tier);
+            Check(String.Format("tier %d durability",tier),gear.Maximum[slot]==TuinEquipment.TierMaximum(slot==0?250:300,tier));
+        }
+        bool named=true;
+        for(int slot=0;slot<4;slot++)for(int type=1;type<=(slot==0?20:6);type++)
+            named=named && TuinEquipment.FullName(slot,type,4)!=TuinEquipment.ItemName(slot,type);
+        Check("all 38 Godly types have special names",named);
+        gear.Kind[3]=0;gear.Durability[3]=0;
+        gear.Equip(Make(0,3));gear.Rarity[0]=4;gear.BastionUntil=0;
+        Check("Godly fire resist and Runeguard",TuinEquipment.Defend(pawn,100,'Fire',0,null,null)==28);
+        gear.Equip(Make(2,1));gear.Rarity[2]=4;
+        target=Actor.Spawn('DoomImp',pawn.Pos+(300,0,0),NO_REPLACE);h.InitializeMonster(target);
+        Check("Godly assault and Warhand damage",TuinEquipment.Attack(pawn,target,100)==118);
+        gear.Equip(Make(0,8));gear.Rarity[0]=4;gear.Equip(Make(2,3));gear.Rarity[2]=4;
+        pawn.Health=20;players[0].Health=20;TuinEquipment.Kill(pawn);
+        Check("Godly kill healing",pawn.Health==26);
+        gear.Equip(Make(0,10));gear.Rarity[0]=4;gear.Equip(Make(1,4));gear.Rarity[1]=4;gear.Equip(Make(2,4));gear.Rarity[2]=4;
+        gear.CoinRemainder=0;Check("Godly coin bonuses",TuinEquipment.Coins(pawn,100)==160);
+        gear.Equip(Make(0,19));gear.Rarity[0]=4;gear.ShieldReady=level.time;
+        Check("Godly Aegis strength",TuinEquipment.Defend(pawn,100,'Normal',0,null,null)==64);
+        Check("Godly Aegis recharge",gear.ShieldReady==level.time+350);
+        gear.Equip(Make(1,1));gear.Tick();double normalSpeed=pawn.Speed;gear.Rarity[1]=4;gear.Tick();
+        Check("Godly Sprinter and Hellstride speed",abs(pawn.Speed/normalSpeed-1.32/1.10)<.001);
+        let swap=Make(1,2);gear.Durability[1]=123;gear.Maximum[1]=675;gear.Equip(swap);
+        bool preserved=false;let dropped=ThinkerIterator.Create('TuinGearDrop');TuinGearDrop oldGear;
+        while((oldGear=TuinGearDrop(dropped.Next())))if(oldGear.Slot==1 && oldGear.Kind==1 && oldGear.Rarity==4 && oldGear.Durability==123 && oldGear.Maximum==675)preserved=true;
+        Check("swapping preserves Godly rank and wear",preserved);
+        target.Destroy();
+        gear.Kind[0]=0;gear.Kind[1]=0;gear.Kind[2]=0;gear.BastionUntil=0;
+        gear.Equip(Make(3,1));
+        Check("Sentinel helmet reduction",TuinEquipment.Defend(pawn,100,'Normal',0,null,null)==95);
+        gear.Rarity[3]=4;
+        Check("Godly Sentinel with Iron Will",TuinEquipment.Defend(pawn,100,'Normal',0,null,null)==83);
+        gear.Equip(Make(3,2));
+        Check("Stormguard energy resist",TuinEquipment.Defend(pawn,100,'Electric',0,null,null)==85);
+        gear.Equip(Make(3,6));
+        Check("Hazmat helmet poison resist",TuinEquipment.Defend(pawn,100,'Poison',0,null,null)==85);
+        gear.Equip(Make(3,4));gear.CoinRemainder=0;
+        Check("Prospector helmet coins",TuinEquipment.Coins(pawn,100)==105);
+        gear.Equip(Make(3,3));pawn.Health=20;players[0].Health=20;gear.HealClock=349;gear.Tick();
+        Check("Medic helmet regeneration",pawn.Health==21);
+        gear.Kind[3]=0;gear.Tick();double baseSpeed=pawn.Speed;
+        gear.Equip(Make(3,5));gear.Tick();
+        Check("Phantom helmet speed",abs(pawn.Speed/baseSpeed-1.05)<.001);
+        gear.Hurt(20);Check("helmet durability wears",gear.Durability[3]==295);
+        gear.Durability[3]=0;gear.Tick();
+        Check("broken helmet loses speed",abs(pawn.Speed/baseSpeed-1)<.001);
+        // Exercise the engine's real absorption path, including ArmorType class lookup.
+        // Calling only TuinEquipment.Defend misses native ApplyDamageFactors crashes.
+        for(int type=1;type<=20;type++)
+        {
+            gear.Equip(Make(0,type));
+            armor=BasicArmor(pawn.FindInventory('BasicArmor'));
+            int remainingDamage=30;
+            armor.AbsorbDamage(30,'Normal',remainingDamage,null,null,0,0);
+            Check(String.Format("armor %d safely absorbs a real hit",type),remainingDamage==15 && armor.Amount==235);
+        }
+        // Leave all four slots visible for the menu check.
+        gear.Equip(Make(0,19));gear.Rarity[0]=4;gear.Equip(Make(1,1));gear.Rarity[1]=3;gear.Equip(Make(2,1));gear.Rarity[2]=2;
+        gear.Equip(Make(3,2));gear.Rarity[3]=1;
+        pawn.Health=100;players[0].Health=100;
+        // Inspect with all four slots filled; exercise actual menu drawing.
+        Menu.SetMenu('TuinRPGEquipment');
+    }
+}

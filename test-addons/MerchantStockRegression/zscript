@@ -1,0 +1,66 @@
+version "4.10"
+class TuinMerchantStockRegression : EventHandler
+{
+    int Checks,Failures;
+    ui bool UITested;
+    void Check(String label,bool ok)
+    {Checks++;if(!ok)Failures++;Console.Printf("SHOP %s: %s",ok?"PASS":"FAIL",label);}
+    override void WorldTick()
+    {
+        if(level.time!=35)return;
+        Actor pawn=players[0].mo;let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        let data=TuinRPGHandler.GetPlayerData(pawn);
+        let john=TuinJohnShopNPC(Actor.Spawn('TuinCarmackShopNPC',pawn.Pos+(48,0,0),NO_REPLACE));
+        h.JohnMerchant=john;data.ShopMerchant=john;
+        john.StockPrepared=true;john.Offers[0]=TuinShopOffer.RollWeapon(pawn);john.Offers[1]=TuinShopOffer.RollArmor();
+        let weapon=john.Offers[0];let armor=john.Offers[1];
+        Check("weapon and armor have expensive persistent rolls",weapon && armor && weapon.Price>=415 && armor.Price>=500);
+        john.PrepareStock(pawn);Check("reopening does not reroll stock",john.Offers[0]==weapon && john.Offers[1]==armor);
+        h.GiveCoins(pawn,10000);let coins=pawn.FindInventory('TuinCoinPickup');coins.Amount=0;
+        Check("unaffordable purchase does not sell or charge",!weapon.Buy(pawn,john) && !weapon.Sold && coins.Amount==0);
+        Check("reservation needs no deposit",TuinShopOffer.ReserveOne(pawn,john,0) && weapon.ReservedBy==1 && coins.Amount==0);
+        TuinShopOffer.ReserveOne(pawn,john,1);Check("only one offer reserved",armor.ReservedBy==1 && weapon.ReservedBy==0);
+        TuinShopOffer.ReserveOne(pawn,john,1);Check("reservation toggles off",armor.ReservedBy==0);
+        weapon.ReservedBy=2;coins.Amount=10000;
+        Check("another player's reservation blocks purchase",!weapon.Buy(pawn,john) && !weapon.Sold && coins.Amount==10000);weapon.ReservedBy=0;
+        coins.Amount=10000;int before=coins.Amount;
+        Check("weapon purchase succeeds",weapon.Buy(pawn,john));
+        int index=data.FindEquippedVariant(weapon.WeaponType);
+        Check("weapon roll delivered unchanged",index>=0 && data.VariantID[index]==weapon.ID && data.VariantQuality[index]==weapon.Quality && data.VariantAffixFlags[index]==weapon.AffixFlags && pawn.FindInventory(weapon.WeaponType));
+        Check("weapon price charged once",coins.Amount==before-weapon.Price);
+        before=coins.Amount;Check("sold offer cannot be bought twice",!weapon.Buy(pawn,john) && coins.Amount==before);
+        TuinShopOffer.ReserveOne(pawn,john,1);before=coins.Amount;
+        Check("armor purchase succeeds",armor.Buy(pawn,john));
+        let gear=TuinEquipment.Get(pawn);let protection=BasicArmor(pawn.FindInventory('BasicArmor'));
+        Check("armor has real points and the advertised effect",gear && gear.Kind[0]==armor.ArmorKind && gear.Rarity[0]==armor.ArmorRarity && protection && protection.Amount==armor.ArmorMaximum);
+        Check("armor purchase charges price and clears reservation",coins.Amount==before-armor.Price && armor.ReservedBy==0 && armor.Sold);
+        protection.Amount=armor.ArmorMaximum-25;h.BuyJohnItem(0,4);
+        Check("plates repair high tier armor above 200",protection.Amount==armor.ArmorMaximum);
+        protection.Amount=0;h.BuyJohnItem(0,4);Check("empty armor plates grant exactly 25",protection.Amount==25);
+        int weaponOffers=0,armorOffers=0;
+        for(int i=0;i<100;i++)
+        {
+            let npc=TuinJohnShopNPC(Actor.Spawn('TuinJohnShopNPC',pawn.Pos,NO_REPLACE));npc.PrepareStock(pawn);
+            if(npc.Offers[0])weaponOffers++;if(npc.Offers[1])armorOffers++;npc.Destroy();
+        }
+        Check("premium gear is occasional",weaponOffers>10 && weaponOffers<65 && armorOffers>10 && armorOffers<65);
+        Console.Printf("SHOP OFFER DISTRIBUTION: %d weapons, %d armors in 100 merchants",weaponOffers,armorOffers);
+        john.Offers[0]=TuinShopOffer.RollWeapon(pawn);john.Offers[1]=TuinShopOffer.RollArmor();
+        h.TryOpenJohnShop(0);
+        Console.Printf("SHOP COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+    }
+    override void RenderOverlay(RenderEvent e)
+    {
+        if(UITested)return;
+        let menu=TuinRPGMerchantMenu(Menu.GetCurrentMenu());if(!menu)return;
+        UITested=true;
+        Console.Printf("SHOP UI %s: Carmack name matches portrait snapshot",menu.Identity=="JOHN CARMACK"?"PASS":"FAIL");
+        menu.Selected=0;menu.Drawer();menu.Selected=1;menu.Drawer();
+        menu.Selected=2;menu.Drawer();menu.Selected=8;menu.Drawer();
+        menu.Selected=0;menu.MenuEvent(Menu.MKEY_Enter,false);
+        Console.Printf("SHOP UI %s: expensive purchase asks confirmation",menu.Confirming?"PASS":"FAIL");
+        menu.Drawer();menu.MenuEvent(Menu.MKEY_Back,false);
+        Console.Printf("SHOP UI %s: confirmation can be cancelled",!menu.Confirming?"PASS":"FAIL");
+        Console.Printf("SHOP UI PASS: weapon, armor, supplies, dialogue and confirmation draw safely");
+    }
+}

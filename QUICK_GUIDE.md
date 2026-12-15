@@ -17,6 +17,170 @@ For episode-based games such as Ultimate Doom, choosing **TuinRPG** opens an
 episode selector. Choose your episode to start a fresh campaign without console
 commands or late-start catch-up rewards. Press Escape to return to the mode menu.
 
+## Equipment
+
+Open **TuinRPG > Equipment**, or press **A** on the Character screen, to inspect
+your armor, boots, gloves and helmet. Icons, exact effects, protection and durability are
+shown together. There are 20 colored armor effects, six boot types, six glove
+types and six helmet types. Only one item per slot is active. Every type can roll **Normal, Rare, Epic,
+Legendary or Godly**, with stronger effects and more durability at higher tiers.
+Rare and better armor also adds Runeguard damage reduction; boots add Hellstride
+movement speed; gloves add Warhand weapon damage; helmets add Iron Will damage reduction. Godly pieces have unique names
+and the strongest animated lettering, glow and particles. Type colors stay intact.
+
+Green and blue armor spawn locations now roll equally between armor, boots,
+gloves and helmets (25% each). Normal colored armor has 150 or 250 protection points;
+normal boots, gloves and helmets have 300 durability. Higher tiers increase those values,
+up to 2.25 times at Godly. Boots, gloves and helmets wear as you take health damage. Broken
+equipment gives no bonus. Hold **Use/E for three seconds** while looking at nearby
+gear to equip or swap it. Your old piece drops with its remaining durability.
+
+Helmets offer Sentinel damage reduction, Stormguard energy resistance, Medic
+regeneration, Prospector extra coins, Phantom movement speed or Hazmat poison resistance.
+
+Armor colors identify their effects, not weapon rarity. Second Chance armor is
+rarer and shatters after saving you from one fatal hit. Inspect the other effects
+and any active shield cooldown in the Equipment screen.
+
+Equipment tier chances: Normal 60%, Rare 25%, Epic 10%, Legendary 4%, Godly 1%.
+An existing item keeps its tier and remaining durability when swapped. Equipment
+from saves made before tiers were introduced is treated as Normal.
+
+## Power spheres
+
+World invisibility spheres now roll one of 20 powers. Look at a sphere to see its
+effect, then hold **Use/E for three seconds** to activate it. Every power lasts
+**60 seconds**; Phoenix can end early when it saves you. Picking up another
+sphere or Berserk replaces your current pickup power. The HUD shows its name and time left.
+Each power uses its own icon, pulsing light and orbiting sparks, with a burst on pickup.
+Spheres rotate smoothly; Berserk icons also have rising embers.
+
+| Sphere | Effect |
+| --- | --- |
+| Shadow Veil | Partial invisibility; enemies aim less accurately. |
+| Wrath | +20% weapon damage. |
+| Haste | +20% movement speed. |
+| Iron Skin | 15% less incoming damage. |
+| Renewal | Heal 1 HP every 2 seconds, up to normal maximum. |
+| Armor Mender | Restore 1 armor per second, up to 100. |
+| Siphon | Heal 3 HP per kill, up to normal maximum. |
+| Gold Rush | +25% coins from pickups. |
+| First Blood | +25% damage against full-health monsters. |
+| Executioner | +25% damage against monsters at 25% health or less. |
+| Frenzy | +25% damage while you are below 30% health. |
+| Fire Ward | 50% less fire damage. |
+| Toxin Ward | 50% less poison damage. |
+| Blast Ward | 40% less explosive damage. |
+| Storm Ward | 40% less energy damage. |
+| Thorn Aura | Reflect 20% of nearby melee damage. |
+| Dead Eye | +10 percentage points of critical chance, within the normal cap; fixed-chance rocket perk unchanged. |
+| Blood Rush | Kills grant +25% movement speed for 4 seconds. |
+| Ammo Well | Every 5 seconds, restore held-weapon ammo: 10 bullets/cells, 2 shells, 1 rocket or 5 fuel. |
+| Phoenix | Survive one fatal hit at 1 HP, consuming the power. |
+
+## Berserk powers
+
+Berserk pickups now roll one of these 16 combat powers, each using its own supplied
+icon. Hold **Use/E for three seconds** to activate one. They last **60 seconds**,
+restore health to 100 if you have less, and replace the active sphere/Berserk power.
+They also replace old stock or Fluid Berserk strength powers to prevent hidden
+damage stacking. Only world pickups are replaced; existing saved pickups keep their type.
+
+| Berserk | Effect |
+| --- | --- |
+| Titan Fist | Fists and chainsaw deal triple damage. |
+| Hellfire | +35% damage from fire attacks. |
+| Skull Crusher | +40% damage against Legendary-or-higher monsters and bosses. |
+| Blood Reaver | Heal for 10% of damage dealt, up to normal maximum. |
+| Armor Render | +30% damage against Armored monsters. |
+| Steel Fist | +25% melee damage and 20% less incoming damage. |
+| Adrenaline | Guns fire 35% faster, within the normal speed cap. |
+| Predator | +30% damage against monsters below half health. |
+| Bone Ward | 25% less incoming damage. |
+| Blood Harvest | Kills heal 5 HP and restore 2 armor, armor cap 100. |
+| Crushing Blows | +20 percentage points of critical chance, within cap; fixed-chance rocket perk unchanged. |
+| Overdose | Heal 2 HP per second, up to normal maximum. |
+| Warcry | After losing health, deal +30% damage for 5 seconds. |
+| Infernal Heart | Below 30% health, deal +35% damage and take 20% less damage. |
+| Bloodthorns | Reflect 40% of nearby melee damage. |
+| Last Laugh | Kills grant +30% damage for 5 seconds. |
+
+## Merchant inventory and reservations
+
+Romero and Carmack use a blue shop screen with clickable inventory rows, item
+comparisons, gold balance, dialogue, portraits and separate Buy/Reserve buttons.
+They face you when a conversation opens, and the name stays matched to the portrait.
+
+Each merchant has an independent **35% chance** to stock a premium weapon and a
+**35% chance** to stock body armor. Offers are Rare or better, including very rare
+Godly stock. Expect roughly 400–3,000+ gold for weapons and 500–2,100 gold for armor.
+The exact roll and price are visible before buying and stay fixed when reopening
+the shop. Premium purchases ask for confirmation; each offer can sell only once.
+Bought armor equips immediately. Bought weapons replace that weapon's current
+variant; an old equipped piece drops safely when replaced.
+
+Select a special offer and press **R** or click **Reserve** to hold it without a
+deposit. You can reserve one offer at a time; reserving another releases the first.
+Press Reserve again to release it. Other players cannot buy your reserved item.
+Reservations belong to that merchant on the current map and do not follow you
+to the next map. **Enter** buys; **Escape** cancels confirmation or closes the shop.
+Supplies are charged only when they help. Armor plates restore exactly 25 points,
+and can repair equipment beyond 200 up to its actual capacity.
+
+Calamity Blade heatwaves still spread and pierce crowds, but each discharge can
+damage a particular monster only once. Overlapping rippers no longer multiply
+hits against a single target. Romero and Carmack face the player when spoken to.
+
+## Ammo-cache animation
+
+Buying a **random ammo cache** sends the purchased ammo's icon along an animated
+arc from the shop to your ammo display. The counter fills as the icons arrive,
+including overlapping purchases and the final rounds before capacity. Ammo is
+granted immediately; the animation is visual and continues while the shop pauses play.
+
+## Rogue marine ambush
+
+At **85% of the map's original monster kills**, the director makes one **50% roll**.
+On success, **1–3 tough evil marines** arrive after a red, tilted
+**ROGUE MARINES INBOUND** warning. At most three can be alive at once.
+Their armor randomly uses Doom's classic PvP colors: green, gray, brown or red.
+Squad members cannot damage one another. Bullets and plasma ignore their own
+species, and marines hold fire when a teammate is directly in the firing line.
+
+The mod records your movement from the beginning of the map. Marines use that
+route graph to pursue you, including demonstrated door and lift controls,
+recorded height changes and teleporters you actually used. Teleporter routes are
+directional; even a consumed one-use teleporter can be followed by a marine
+without rearming it for players. They run, strafe and make short hops with normal collision.
+If they cannot make progress for six seconds, they may teleport to a safe place
+you have visited, at least 256 units from a living player, with visible teleport effects.
+After five recovery attempts without reaching combat range, they try a safe
+landing close to you, checking collision and line of sight instead of landing on you.
+They never replay exits, crushers or arbitrary scripts. Complex scripted puzzles
+can still require the teleport fallback. Routes and the ambush decision are map-local
+saved state. Loading an older save past the checkpoint does not retroactively trigger it.
+
+For testing in single-player, open the console and enter:
+
+```text
+netevent tuin_test_marines 3
+```
+
+Use `1` or `2` instead for a smaller squad; omitting the number requests three.
+This forces the warning and spawn attempt without the kill threshold or chance roll,
+and also works while the ordinary director is disabled. Walk through a few rooms
+first so the marines have learned routes and safe visited spawn points. The cheat
+keeps the three-living-marine cap and does not consume the normal ambush decision.
+There is also a **Test: rogue marine ambush (3)** button in password-unlocked advanced settings.
+
+Sphere and Berserk artwork now floats 16 map units higher, with its lights and
+particles raised to match, keeping rotating icons above the floor.
+
+All red Boss-tier monsters share the Cyberdemon/Mastermind heavy-weapon
+resistances: **75% BFG**, **75% Calamity Blade**, **50% rocket** and **35% fire**.
+The Rapid BFG perk reduces actual impact and spray damage to **25% of normal**
+before damage is applied, while keeping its **10-cell** firing cost.
+
 ## Ammo-pressure waves
 
 The Rapid BFG weapon perk uses **10 cells per shot**, with four times the firing
@@ -24,7 +188,9 @@ speed and one-quarter damage. Without the perk, the stock BFG uses 40 cells.
 
 The adaptive director also checks full ammunition at 25%, 50% and 75% map
 kills. Each distinct full ammo pool used by an owned weapon adds one wave of about
-10 enemies, capped at five waves per checkpoint. Shared ammo counts once. Clear
+10 enemies, capped at **three waves total per map**, shared across all three
+checkpoints. Shared ammo counts once. Old saves have excess queued waves trimmed
+while preserving the active fight. Clear
 each wave before the next arrives; an animated INCOMING WAVE warning precedes it.
 Enemies appear near your recent route only where they fit safely. Tight spaces
 may produce fewer enemies or skip a wave. Reinforcement kills do not advance these

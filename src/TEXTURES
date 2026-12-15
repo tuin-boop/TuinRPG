@@ -39,13 +39,76 @@ Graphic TUINHELP, 1672, 941
 	Patch "graphics/TuinF1Help.png", 0, 0
 }
 
-Sprite JOHNA0, 148, 224
+#include "EquipmentTextures.txt"
+#include "SphereTextures.txt"
+#include "BerserkTextures.txt"
+
+// Explicit Doom rotations; duplicate sheet directions repaired as mirrored pairs.
+Sprite JOHNA1, 64, 128
 {
-	XScale 4.0
-	YScale 4.0
-	Offset 74, 224
-	Patch "graphics/TuinJohnSprite.png", 0, 0
+	XScale 2.0
+	YScale 2.0
+	Offset 32, 126
+	Patch "graphics/JohnMerchant/A1.png", 0, 0
 }
+Sprite JOHNA2, 64, 128
+{
+	XScale 2.0
+	YScale 2.0
+	Offset 32, 126
+	Patch "graphics/JohnMerchant/A2.png", 0, 0
+}
+Sprite JOHNA3, 64, 128
+{
+	XScale 2.0
+	YScale 2.0
+	Offset 32, 118
+	Patch "graphics/JohnMerchant/A3.png", 0, 0
+}
+Sprite JOHNA4, 64, 128
+{
+	XScale 2.0
+	YScale 2.0
+	Offset 32, 118
+	Patch "graphics/JohnMerchant/A4.png", 0, 0
+}
+Sprite JOHNA5, 64, 128
+{
+	XScale 2.0
+	YScale 2.0
+	Offset 32, 118
+	Patch "graphics/JohnMerchant/A5.png", 0, 0
+}
+Sprite JOHNA6, 64, 128
+{
+	XScale 2.0
+	YScale 2.0
+	Offset 32, 118
+	Patch "graphics/JohnMerchant/A6.png", 0, 0
+}
+Sprite JOHNA7, 64, 128
+{
+	XScale 2.0
+	YScale 2.0
+	Offset 32, 126
+	Patch "graphics/JohnMerchant/A7.png", 0, 0
+}
+Sprite JOHNA8, 64, 128
+{
+	XScale 2.0
+	YScale 2.0
+	Offset 32, 126
+	Patch "graphics/JohnMerchant/A8.png", 0, 0
+}
+
+Sprite JCMAA1, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A1.png", 0, 0 }
+Sprite JCMAA2, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A2.png", 0, 0 }
+Sprite JCMAA3, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A3.png", 0, 0 }
+Sprite JCMAA4, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A4.png", 0, 0 }
+Sprite JCMAA5, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 118 Patch "graphics/CarmackMerchant/A5.png", 0, 0 }
+Sprite JCMAA6, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A6.png", 0, 0 }
+Sprite JCMAA7, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A7.png", 0, 0 }
+Sprite JCMAA8, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A8.png", 0, 0 }
 
 // Death Sentence's floating world marker. Keeping the generated source in the
 // graphics namespace lets this virtual sprite provide reliable centered offsets.

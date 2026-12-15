@@ -2,7 +2,7 @@
 
 <p align="center"><img src="src/graphics/TuinMenuTitle.png" alt="TuinRPG for Doom" width="720"></p>
 
-**v0.8.4 is the current main edition.** TuinRPG adds
+**v0.9.0 is the current main edition.** TuinRPG adds
 loot-driven RPG progression to Doom. Build around
 attributes, universal perks, permanent weapon specializations and weapon traits.
 
@@ -33,7 +33,12 @@ Do not load the legacy class package alongside it.
   Second Wind, Prospector and Quartermaster.
 - Uncommon, Rare, Elite, Legendary, Mythic and Godly weapon rarities with distinct animated effects.
 - Monster levels, rarity, affixes, signature attacks and an adaptive director that can promote threats.
-- Finale bosses, boss chests, coins and John Romero's shop and conversations.
+- Finale bosses, boss chests, coins and shops/conversations with John Romero or John Carmack.
+- Colored armor, helmets, boots and gloves with rarity, durability, unique effects and equipment comparison.
+- Twenty timed sphere powers and sixteen Berserk powers with custom animated icons.
+- Merchant premium weapon/equipment offers, reservations and ammo-cache icons flying into your ammo display.
+- Rogue marine ambushes that learn your routes, doors, lifts and visited teleporters.
+- Ammo-pressure reinforcements at 25%, 50% and 75% kills, limited to three extra waves per map.
 - Blue animated menus, character dashboard, arsenal and single-page quick weapon grid.
 - Tilted current-weapon inspection and comparison panels for dropped weapons.
 - Three-second hold-to-pick-up interaction, so a normal Use tap can still open doors.
@@ -53,7 +58,7 @@ Do not load the legacy class package alongside it.
 | I | Inspect your current weapon outside menus |
 | N | Toggle minimap |
 | F | Toggle flashlight |
-| Hold E / Use for 3 seconds | Collect a nearby weapon drop |
+| Hold E / Use for 3 seconds | Collect a nearby weapon, equipment or power drop |
 | Tap E / Use | Normal interactions, doors and John |
 
 Change bindings under **Customize Controls > Tuin RPG**. Existing bindings may override
@@ -101,7 +106,7 @@ Affixes can add armor, regeneration, speed and other threats. Read target traits
 and resistance labels, and watch announcements when the director promotes enemies.
 
 The minimap shows explored geometry and RPG markers. Late-map Hunt reveals survivors.
-Boss rewards and John's shop provide end-of-map goals. Normal campaign play has
+Boss rewards and the Johns' shops provide end-of-map goals. Normal campaign play has
 limited lives and revival; Hell's Gambit ends on death.
 
 ## Compatibility and saves
@@ -129,8 +134,7 @@ edition; cross-edition saves are not guaranteed compatible. Keep your mod load o
 Builds the current `TuinRPG.pk3`. `build-noclasses.ps1` builds the same edition under
 the old filename. Unused packaged assets are pruned while source assets are retained.
 
-Older releases remain on GitHub. The previous local class build is preserved as
-`TuinRPG_LegacyClasses.pk3`; `./build.ps1 -LegacyClasses` builds that source variant.
+Older releases remain on GitHub; `./build.ps1 -LegacyClasses` builds the legacy source variant.
 Legacy classes are not part of the current gameplay guide.
 
 ## Credits

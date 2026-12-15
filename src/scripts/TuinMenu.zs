@@ -289,6 +289,13 @@ class TuinRPGMenuTimeItem : OptionMenuItemCommand
 
 class TuinRPGCharacterMenu : OptionMenu
 {
+	int EquipmentIndex,EquipmentX,EquipmentY,EquipmentWidth;
+	override bool OnUIEvent(UiEvent ev)
+	{
+		if(ev.Type==UiEvent.Type_Char && (ev.KeyChar==97 || ev.KeyChar==65))
+		{Menu.SetMenu('TuinRPGEquipment');return true;}
+		return Super.OnUIEvent(ev);
+	}
 	double OldTimeScale;
 	bool ChangedTimeScale;
 
@@ -347,6 +354,11 @@ class TuinRPGCharacterMenu : OptionMenu
 				mDesc.mItems[i] = new ('TuinRPGHiddenSubmenuItem').Init(item.mLabel, 'TuinRPGArsenal');
 			else if (item.mLabel ~== "WEAPON PERKS")
 				mDesc.mItems[i] = new ('TuinRPGHiddenSubmenuItem').Init(item.mLabel, 'TuinRPGWeaponPerks');
+			else if (item.mLabel ~== "EQUIPMENT")
+			{
+				EquipmentIndex=i;
+				mDesc.mItems[i]=new('TuinRPGHiddenSubmenuItem').Init(item.mLabel,'TuinRPGEquipment');
+			}
 			else if (item.mLabel ~== "MENU TIME")
 				mDesc.mItems[i] = new ('TuinRPGMenuTimeItem').Init(item.mLabel, "");
 			else
@@ -415,6 +427,8 @@ class TuinRPGCharacterMenu : OptionMenu
 				int attrY = panelY + 92 + i * (attrHeight + attrGap);
 				if (y >= attrY && y < attrY + attrHeight) hit = i + 1;
 			}
+		if (!classesEnabled && EquipmentWidth>0 && x>=EquipmentX && x<EquipmentX+EquipmentWidth &&
+			y>=EquipmentY && y<EquipmentY+70)hit=EquipmentIndex;
 		if (hit >= 0)
 		{
 			if (mDesc.mSelectedItem != hit)
@@ -435,6 +449,7 @@ class TuinRPGCharacterMenu : OptionMenu
 		Actor pawn = players[consoleplayer].mo;
 		int sw = Screen.GetWidth();
 		int sh = Screen.GetHeight();
+		Screen.DrawText(SmallFont,Font.CR_LIGHTBLUE,sw*.44,sh-35,"A: INSPECT EQUIPMENT");
 		int panelWidth = min(sw - 48, 2100);
 		int panelHeight = min(sh - 48, 1000);
 		int panelX = (sw - panelWidth) / 2;
@@ -653,6 +668,10 @@ class TuinRPGCharacterMenu : OptionMenu
 				activeWeaponPerk ? TuinRPGHandler.WeaponPerkSummary(activeWeaponFamily) :
 					"NO SPECIALIZATION ACTIVE FOR THIS WEAPON",
 				DTA_ScaleX, 1.98, DTA_ScaleY, 1.98);
+			EquipmentX=rightX;EquipmentY=boxY+88;EquipmentWidth=rightWidth;
+			DrawNavCard(font,EquipmentIndex,EquipmentX,EquipmentY,EquipmentWidth,70,
+				"ARMOR / EQUIPMENT","INSPECT ARMOR, BOOTS, GLOVES AND HELMET",
+				Color(65,180,220),Font.CR_CYAN);
 		}
 		Super.Drawer();
 	}
@@ -2371,19 +2390,25 @@ class TuinRPGJohnShopMenu : OptionMenu
 	double OldTimeScale;
 	bool ChangedTimeScale;
 	TextureID JohnPortrait;
+	string MerchantIdentity;
 	string LastDialogue;
 	int DialogueRevealStart;
 
 	override void Init(Menu parent, OptionMenuDescriptor desc)
 	{
 		Super.Init(parent, desc);
-		JohnPortrait = TexMan.CheckForTexture("graphics/TuinJohnPortrait.png", TexMan.Type_Any);
+		let merchantHandler=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+		// Keep the name and portrait from the same conversation snapshot.
+		// A later merchant pointer change must not relabel an already-open menu.
+		MerchantIdentity=merchantHandler?merchantHandler.MerchantName():"JOHN ROMERO";
+		JohnPortrait=TexMan.CheckForTexture(MerchantIdentity=="JOHN CARMACK"?
+			"graphics/TuinCarmackPortrait.png":"graphics/TuinJohnPortrait.png",TexMan.Type_Any);
 		LastDialogue = "";
 		DialogueRevealStart = MenuTime();
 		for (int itemIndex = 0; itemIndex < desc.mItems.Size(); itemIndex++)
 		{
 			let item = OptionMenuItem(desc.mItems[itemIndex]);
-			if (item && item.mLabel == "REACH OUT AND HOLD JOHN ROMERO'S HAND (GO TO NEXT LEVEL)"
+			if (item && item.mLabel == "TAKE JOHN'S HAND (GO TO NEXT LEVEL)"
 				&& item.GetClass() != 'TuinRPGFinaleTravelCommand')
 			{
 				desc.mItems[itemIndex] = new ('TuinRPGFinaleTravelCommand').Init(
@@ -2434,6 +2459,10 @@ class TuinRPGJohnShopMenu : OptionMenu
 			DTA_ScaleX, scale, DTA_ScaleY, scale);
 
 		string dialogue = data.ShopDialogue.Length() ? data.ShopDialogue : "John: Take your time. The exit is not going anywhere.";
+		string merchantName=MerchantIdentity;
+		Screen.DrawText(font,Font.CR_CYAN,portraitX,portraitY-int(16*scale),merchantName,
+			DTA_ScaleX,scale,DTA_ScaleY,scale);
+		dialogue.Replace("John:",merchantName..":");
 		if (dialogue != LastDialogue)
 		{
 			LastDialogue = dialogue;

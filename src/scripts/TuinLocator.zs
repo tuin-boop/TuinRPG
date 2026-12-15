@@ -344,7 +344,7 @@ class TuinLocatorMenu : OptionMenu
         let handler=TuinLocatorHandler.Get();
         return Hub() || (handler && handler.Unlocked && !netgame);
     }
-    int Count() { return Hub()?8:12; }
+    int Count() { return Hub()?9:12; }
     String Card(int i)
     {
         if(!Hub())
@@ -360,7 +360,7 @@ class TuinLocatorMenu : OptionMenu
         switch(i) {
         case 0:return "CHARACTER"; case 1:return "ARSENAL"; case 2:return "WEAPON PERKS";
         case 3:return "HUD / MINIMAP"; case 4:return "SETTINGS"; case 5:return "HELP / GUIDE";
-        case 6:return "NEW GAME / MODES"; default:return "GAMBIT HIGH SCORES";
+        case 6:return "NEW GAME / MODES"; case 7:return "GAMBIT HIGH SCORES"; default:return "EQUIPMENT";
         }
     }
     int Hit(double x,double y)
@@ -394,6 +394,7 @@ class TuinLocatorMenu : OptionMenu
         case 5:Menu.SetMenu('TuinRPGHelp');break;
         case 6:Menu.SetMenu('TuinRunStart');break;
         case 7:Menu.SetMenu('TuinRunScores');break;
+        case 8:Menu.SetMenu('TuinRPGEquipment');break;
         }
     }
     override bool OnUIEvent(UiEvent ev)

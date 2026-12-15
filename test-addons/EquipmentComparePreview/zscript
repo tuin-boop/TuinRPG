@@ -1,0 +1,16 @@
+version "4.10"
+class TuinEquipmentComparePreview : EventHandler
+{
+    override void WorldTick()
+    {
+        if(level.time!=35)return;
+        Actor pawn=players[0].mo;pawn.Angle=0;
+        let gear=TuinEquipment.Ensure(pawn);
+        let old=TuinGearDrop(Actor.Spawn('TuinGearDrop',pawn.Pos,NO_REPLACE));
+        old.Slot=0;old.Kind=3;old.Rarity=1;old.Maximum=188;old.Durability=125;old.Protection=.33335;old.Configure();gear.Equip(old);
+        let drop=TuinGearDrop(Actor.Spawn('TuinGearDrop',pawn.Pos+(72,0,0),NO_REPLACE));
+        drop.Slot=0;drop.Kind=4;drop.Rarity=4;drop.Maximum=563;drop.Durability=563;drop.Protection=.5;drop.Configure();
+        for(int i=1;i<=5;i++)
+        {let sphere=TuinSphereDrop(Actor.Spawn('TuinSphereDrop',pawn.Pos+(240,-160+i*65,0),NO_REPLACE));sphere.Kind=i;sphere.Configure();}
+    }
+}

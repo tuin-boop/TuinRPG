@@ -1,0 +1,142 @@
+version "4.10"
+class TuinSphereBladeRegression : EventHandler
+{
+    int Checks,Failures;
+    Actor Victim,Other,FirstWave;
+    int AfterFirst;
+    void Check(String label,bool ok)
+    {Checks++;if(!ok)Failures++;Console.Printf("UPDATE %s: %s",ok?"PASS":"FAIL",label);}
+    Actor Dummy(Vector3 position)
+    {
+        Actor m=Actor.Spawn('DoomImp',position,NO_REPLACE);
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));h.InitializeMonster(m);
+        let md=TuinRPGHandler.GetMonsterData(m);md.AffixFlags=0;md.MonsterRarity=0;md.ScaledMaxHealth=10000;
+        m.A_SetHealth(10000);m.bDONTTHRUST=true;m.SetState(m.SpawnState,true);m.Tics=-1;return m;
+    }
+    Actor Wave(Actor pawn)
+    {
+        Actor wave=Actor.Spawn('ID24IncineratorProjectile',pawn.Pos+(0,0,500),NO_REPLACE);
+        wave.target=pawn;wave.Vel=(0,0,0);TuinWeaponTraits.Stamp(wave);return wave;
+    }
+    override void WorldTick()
+    {
+        Actor pawn=players[0].mo;if(!pawn)return;
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        let data=TuinRPGHandler.GetPlayerData(pawn);
+        if(level.time==35)
+        {
+            data.ClearWeaponVariants();data.Luck=-100;data.Strength=0;data.WeaponPerkFlags=0;
+            let gear=TuinEquipment.Ensure(pawn);for(int i=0;i<4;i++)gear.Kind[i]=0;
+            Victim=Dummy(pawn.Pos+(120,0,0));Other=Dummy(pawn.Pos+(120,120,0));
+            FirstWave=Wave(pawn);Victim.DamageMobj(FirstWave,pawn,100,'Normal');AfterFirst=Victim.Health;
+            Check("first blade hit damages monster",AfterFirst<10000);
+            Victim.DamageMobj(FirstWave,pawn,100,'Normal');
+            Check("same ripper cannot hit twice",Victim.Health==AfterFirst);
+            Actor sibling=Wave(pawn);Victim.DamageMobj(sibling,pawn,100,'Normal');
+            Check("overlapping waves share one hit per discharge",Victim.Health==AfterFirst);
+            Other.DamageMobj(sibling,pawn,100,'Normal');
+            Check("wave still pierces another monster",Other.Health<10000);
+            h.ApplyingBonusDamage=true;int before=Victim.Health;Victim.DamageMobj(FirstWave,pawn,50,'Normal');h.ApplyingBonusDamage=false;
+            Check("RPG bonus damage is not discarded",Victim.Health<before);AfterFirst=Victim.Health;
+            sibling.Destroy();
+            // Equipment must not multiply its bonus a second time during the handler's bonus hit.
+            gear.Kind[2]=1;gear.Durability[2]=300;h.ApplyingBonusDamage=true;
+            Check("equipment does not amplify bonus damage twice",TuinEquipment.Attack(pawn,Victim,100)==100);
+            h.ApplyingBonusDamage=false;gear.Kind[2]=0;
+        }
+        if(level.time!=36)return;
+        Actor next=Wave(pawn);Victim.DamageMobj(next,pawn,100,'Normal');
+        Check("a later discharge can hit again",Victim.Health<AfterFirst);
+        Check("old volley stays blocked after another shot",!TuinRustSupport.AcceptBladeHit(Victim,FirstWave,pawn));
+        FirstWave.Destroy();next.Destroy();
+        let sphere=TuinSpherePower.Ensure(pawn);
+        for(int kind=1;kind<=20;kind++)
+        {
+            sphere.ActivatePower(kind);
+            Check(String.Format("sphere %d activates for 60 seconds",kind),sphere.Kind==kind && sphere.Remaining==2100 && TuinSpherePower.Description(kind).Length()>0);
+            if(kind==1)Check("Shadow grants invisibility",pawn.FindInventory('TuinSphereVeil')!=null);
+            sphere.EndPower();
+        }
+        Check("switching removes sphere invisibility",!pawn.FindInventory('TuinSphereVeil'));
+        sphere.ActivatePower(2);Check("Wrath damage",TuinSpherePower.Attack(pawn,Victim,100)==120);
+        sphere.ActivatePower(3);double speed=pawn.Speed;sphere.Tick();Check("Haste speed",abs(pawn.Speed/speed-1.2)<.001);
+        sphere.Remaining=1;sphere.Tick();Check("expiry restores speed",sphere.Kind==0 && abs(pawn.Speed/speed-1)<.001);
+        sphere.ActivatePower(4);Check("Iron Skin reduction",TuinSpherePower.Defend(pawn,100,'Normal',0,null,null)==85);
+        pawn.Health=50;players[0].Health=50;sphere.ActivatePower(5);sphere.Clock=69;sphere.Tick();Check("Renewal healing",pawn.Health==51);
+        let armor=BasicArmor(pawn.FindInventory('BasicArmor'));if(armor)armor.Amount=0;
+        sphere.ActivatePower(6);sphere.Clock=34;sphere.Tick();armor=BasicArmor(pawn.FindInventory('BasicArmor'));
+        Check("Mender grants real armor",armor && armor.Amount==1);armor.Amount=100;sphere.Clock=34;sphere.Tick();Check("Mender stops at 100",armor.Amount==100);
+        sphere.ActivatePower(7);pawn.Health=50;players[0].Health=50;TuinSpherePower.Kill(pawn);Check("Siphon kill healing",pawn.Health==53);
+        sphere.ActivatePower(8);Check("Gold Rush coins",TuinSpherePower.Coins(pawn,100)==125);
+        sphere.ActivatePower(9);Victim.Health=10000;Check("First Blood opening damage",TuinSpherePower.Attack(pawn,Victim,100)==125);
+        Victim.Health=9000;Check("First Blood only at full health",TuinSpherePower.Attack(pawn,Victim,100)==100);
+        sphere.ActivatePower(10);Victim.Health=2500;Check("Executioner threshold",TuinSpherePower.Attack(pawn,Victim,100)==125);
+        sphere.ActivatePower(11);pawn.Health=20;Check("Frenzy low health damage",TuinSpherePower.Attack(pawn,Victim,100)==125);
+        sphere.ActivatePower(12);Check("Fire Ward",TuinSpherePower.Defend(pawn,100,'Fire',0,null,null)==50);
+        sphere.ActivatePower(13);Check("Toxin Ward",TuinSpherePower.Defend(pawn,100,'Poison',0,null,null)==50);
+        sphere.ActivatePower(14);Check("Blast Ward",TuinSpherePower.Defend(pawn,100,'Explosion',0,null,null)==60);
+        sphere.ActivatePower(15);Check("Storm Ward",TuinSpherePower.Defend(pawn,100,'Electric',0,null,null)==60);
+        Other.SetOrigin(pawn.Pos+(40,0,0),false);int before=Other.Health;sphere.ActivatePower(16);
+        TuinSpherePower.Defend(pawn,100,'Melee',0,Other,Other);Check("Thorns reflects 20 percent",Other.Health==before-20);
+        data.Luck=0;sphere.ActivatePower(17);Check("Dead Eye critical bonus",h.TotalCriticalChance(data)==12);
+        sphere.ActivatePower(18);TuinSpherePower.Kill(pawn);sphere.Tick();Check("Blood Rush kill speed",sphere.RushTics==139 && abs(pawn.Speed/speed-1.25)<.001);
+        pawn.GiveInventory('Pistol',1);players[0].ReadyWeapon=Weapon(pawn.FindInventory('Pistol'));let ammo=pawn.FindInventory('Clip');ammo.Amount=0;
+        sphere.ActivatePower(19);sphere.Clock=174;sphere.Tick();Check("Ammo Well restores held ammo",ammo.Amount==10);
+        armor.Amount=0;pawn.Health=100;sphere.ActivatePower(20);Check("Phoenix saves one fatal hit",TuinSpherePower.Defend(pawn,500,'Normal',0,null,null)==99 && sphere.Kind==0);
+        int replacements=0;
+        for(int i=0;i<40;i++){Actor drop=Actor.Spawn('BlurSphere',pawn.Pos,ALLOW_REPLACE);if(drop is 'TuinSphereDrop')replacements++;drop.Destroy();}
+        Check("invisibility pickups become randomized spheres",replacements==40);
+        // Hold-to-activate uses one press, counts the item once, and never touch-picks up.
+        pawn.Angle=0;let pickup=TuinSphereDrop(Actor.Spawn('TuinSphereDrop',pawn.Pos+(60,0,0),NO_REPLACE));pickup.Kind=2;pickup.Configure();
+        sphere.PollUse(false,false);for(int t=0;t<104;t++)sphere.PollUse(true,false);
+        Check("sphere requires full three second hold",sphere.Kind==0 && sphere.Hold==104);
+        int found=level.found_items;sphere.PollUse(true,false);
+        Check("sphere hold activates and counts pickup",sphere.Active(2) && sphere.Consumed && level.found_items==found+1);
+        sphere.EndPower();
+        // Berserk icons are a second random pool sharing the timed-power slot.
+        int berserks=0;
+        for(int i=0;i<40;i++){Actor drop=Actor.Spawn('Berserk',pawn.Pos,ALLOW_REPLACE);if(drop is 'TuinBerserkDrop' && TuinBerserkDrop(drop).Kind>=21 && TuinBerserkDrop(drop).Kind<=36)berserks++;drop.Destroy();}
+        Check("Berserk and Fluid Berserk pickups become combat powers",berserks==40);
+        for(int kind=21;kind<=36;kind++)
+        {
+            sphere.ActivatePower(kind);
+            Check(String.Format("Berserk %d activates for 60 seconds",kind-20),sphere.Kind==kind && sphere.Remaining==2100 && TuinSpherePower.Description(kind).Length()>0);
+        }
+        Victim.Health=10000;
+        let md=TuinRPGHandler.GetMonsterData(Victim);
+        pawn.GiveInventory('Fist',1);players[0].ReadyWeapon=Weapon(pawn.FindInventory('Fist'));
+        sphere.ActivatePower(21);Check("Titan Fist triple melee damage",TuinSpherePower.Attack(pawn,Victim,100)==300);
+        sphere.ActivatePower(22);Check("Hellfire fire bonus",TuinSpherePower.Attack(pawn,Victim,100,'Fire')==135);
+        sphere.ActivatePower(23);md.MonsterRarity=4;Check("Skull Crusher rare boss damage",TuinSpherePower.Attack(pawn,Victim,100)==140);md.MonsterRarity=0;
+        sphere.ActivatePower(24);pawn.Health=50;players[0].Health=50;data.Luck=-100;
+        Victim.DamageMobj(pawn,pawn,100,'Normal');Check("Blood Reaver actual damage leech",pawn.Health==60);
+        sphere.ActivatePower(25);md.AffixFlags=TuinMonsterData.AFFIX_ARMORED;
+        Check("Armor Render damage",TuinSpherePower.Attack(pawn,Victim,100)==130);md.AffixFlags=0;
+        sphere.ActivatePower(26);Check("Steel Fist melee and defense",TuinSpherePower.Attack(pawn,Victim,100)==125 && TuinSpherePower.Defend(pawn,100,'Normal',0,null,null)==80);
+        sphere.ActivatePower(27);players[0].ReadyWeapon=Weapon(pawn.FindInventory('Pistol'));
+        let psp=players[0].FindPSprite(PSprite.WEAPON);psp.Caller=players[0].ReadyWeapon;psp.SetState(players[0].ReadyWeapon.FindState('Fire'));psp.Tics=10;
+        h.AgilityAccumulator[0]=.9;h.ApplyAgility(0,data);Check("Adrenaline firing speed",psp.Tics==9);psp.SetState(players[0].ReadyWeapon.FindState('Ready'));
+        sphere.ActivatePower(28);Victim.Health=4000;Check("Predator wounded target damage",TuinSpherePower.Attack(pawn,Victim,100)==130);
+        sphere.ActivatePower(29);Check("Bone Ward defense",TuinSpherePower.Defend(pawn,100,'Normal',0,null,null)==75);
+        sphere.ActivatePower(30);pawn.Health=50;players[0].Health=50;armor.Amount=0;
+        TuinSpherePower.Kill(pawn);Check("Blood Harvest healing and armor",pawn.Health==55 && armor.Amount==2);
+        sphere.ActivatePower(31);data.Luck=0;Check("Crushing Blows critical chance",h.TotalCriticalChance(data)==22);
+        sphere.ActivatePower(32);pawn.Health=50;players[0].Health=50;sphere.Clock=34;sphere.Tick();Check("Overdose regeneration",pawn.Health==52);
+        sphere.ActivatePower(33);armor.Amount=0;pawn.DamageMobj(Other,Other,1,'Normal');
+        Check("Warcry triggers from actual health damage",sphere.RageTics>0 && TuinSpherePower.Attack(pawn,Victim,100)==130);
+        sphere.ActivatePower(34);pawn.Health=20;players[0].Health=20;
+        Check("Infernal Heart offense and defense",TuinSpherePower.Attack(pawn,Victim,100)==135 && TuinSpherePower.Defend(pawn,100,'Normal',0,null,null)==80);
+        sphere.ActivatePower(35);before=Other.Health;TuinSpherePower.Defend(pawn,100,'Melee',0,Other,Other);Check("Bloodthorns reflection",Other.Health==before-40);
+        sphere.ActivatePower(36);TuinSpherePower.Kill(pawn);Check("Last Laugh kill damage",sphere.RushTics==175 && TuinSpherePower.Attack(pawn,Victim,100)==130);
+        sphere.EndPower();
+        Victim.Destroy();Other.Destroy();
+        for(int kind=1;kind<=36;kind++)
+        {let drop=TuinSphereDrop(Actor.Spawn(kind>20?'TuinBerserkDrop':'TuinSphereDrop',pawn.Pos+(70+(kind-1)%6*54,-100+(kind-1)/6*60,8),NO_REPLACE));drop.Kind=kind;drop.Configure();}
+        // Both merchant identities share the same face-customer interaction.
+        let john=TuinJohnShopNPC(Actor.Spawn('TuinJohnShopNPC',pawn.Pos+(32,0,0),NO_REPLACE));john.Angle=90;
+        h.TryOpenJohnShop(0);Check("Romero faces conversation player",abs(Actor.deltaangle(john.Angle,john.AngleTo(pawn,true)))<.01);john.Destroy();
+        john=TuinJohnShopNPC(Actor.Spawn('TuinCarmackShopNPC',pawn.Pos+(32,0,0),NO_REPLACE));john.Angle=90;
+        h.TryOpenJohnShop(0);Check("Carmack faces conversation player",abs(Actor.deltaangle(john.Angle,john.AngleTo(pawn,true)))<.01);john.Destroy();h.JohnMerchant=null;
+        Console.Printf("UPDATE COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+    }
+}

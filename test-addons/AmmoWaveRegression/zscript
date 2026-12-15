@@ -10,6 +10,7 @@ class TuinAmmoWaveRegression : EventHandler
         if(!h || !pawn)return;
         if(level.time==35)
         {
+            h.SetServerInt('tuin_director_enabled',1);
             pawn.bINVULNERABLE=true;
             pawn.GiveInventoryType('Chaingun');pawn.GiveInventoryType('Shotgun');pawn.GiveInventoryType('SuperShotgun');
             for(Inventory a=pawn.Inv;a;a=a.Inv)if(a is 'Ammo')a.Amount=0;
@@ -30,6 +31,18 @@ class TuinAmmoWaveRegression : EventHandler
             for(int i=0;i<1000;i++)if(!TuinRPGHandler.LootWeaponAllowed(h.PickDropWeapon(pawn)))legal=false;
             Check("1000 loot rolls respect campaign gate",legal);
             let waves=h.AmmoWaves;
+            let budget=new('TuinAmmoWaves');budget.QueueWaves(1,0);budget.QueueWaves(1,0);budget.QueueWaves(5,0);
+            Check("three checkpoints share three-wave map budget",budget.WavesCommitted==3 && budget.Pending.Size()==3 && budget.Pending[2]==1);
+            budget.Pending.Clear();budget.PendingOwners.Clear();budget.QueueWaves(5,0);
+            Check("clearing waves never refills map budget",budget.Pending.Size()==0 && budget.WavesCommitted==3);
+            budget=new('TuinAmmoWaves');budget.QueueWaves(5,0);budget.QueueWaves(5,0);
+            Check("full arsenal caps at three waves for whole map",budget.Pending.Size()==1 && budget.Pending[0]==3);
+            budget=new('TuinAmmoWaves');budget.WaveCount=5;budget.Wave=2;budget.Pending.Push(5);budget.PendingOwners.Push(0);budget.InitializeBudget();
+            Check("old saves trim queued waves and preserve active fight",budget.WaveCount==3 && budget.Wave==2 && budget.Pending.Size()==0 && budget.WavesCommitted==3);
+            budget=new('TuinAmmoWaves');budget.WaveCount=5;budget.Wave=5;budget.InitializeBudget();
+            Check("old save already on fifth wave finishes without another",budget.WaveCount==5 && budget.WavesCommitted==3);
+            budget=new('TuinAmmoWaves');budget.Wave=5;budget.QueueWaves(5,0);
+            Check("old save finished waves cannot queue more",budget.Pending.Size()==0 && budget.WavesCommitted==3);
             // Explicit queue isolates spawn/clear logic from natural map kills.
             waves.Checkpoint=4;waves.Pending.Push(2);waves.PendingOwners.Push(0);
             for(int i=0;i<64;i++)

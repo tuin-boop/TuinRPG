@@ -89,6 +89,7 @@ OptionMenu "TuinRPGOptions"
 	StaticText "Use Reroll after manual chance changes", 1
 	Command "Reroll living monsters now", "netevent tuin_reroll_monsters"
 	Command "Testing preset: all Mythic", "netevent tuin_all_mythic"
+	Command "Test: rogue marine ambush (3)", "netevent tuin_test_marines"
 	Command "Reset rarity defaults", "netevent tuin_reset_rarity"
 	Submenu "Affix effect tuning", "TuinRPGAffixOptions"
 	StaticText " "
@@ -254,6 +255,7 @@ OptionMenu "TuinRPGCharacter"
 	Command "ENDURANCE", "netevent tuin_spend_endurance"
 	Submenu "ARSENAL", "TuinRPGArsenal"
 	Command "MENU TIME", ""
+	Submenu "EQUIPMENT", "TuinRPGEquipment"
 	Class "TuinRPGCharacterMenu"
 }
 
@@ -375,8 +377,10 @@ OptionMenu "TuinRPGJohnShop"
 	Command "ASK JOHN FOR A TUIN RPG TIP", "netevent tuin_shop_tip"
 	Command "ASK JOHN ABOUT DOOM AND CLASSIC GAMES", "netevent tuin_shop_fact"
 	Command "SO... WHAT NOW?", "netevent tuin_john_what_now"
-	Class "TuinRPGJohnShopMenu"
+	Class "TuinRPGMerchantMenu"
 }
+
+OptionMenu "TuinRPGEquipment" { Class "TuinEquipmentMenu" }
 
 OptionMenu "TuinRPGFinaleJohnShop"
 {
@@ -397,6 +401,6 @@ OptionMenu "TuinRPGFinaleJohnShop"
 	Command "SO... WHAT NOW? (4 PART STORY)", "netevent tuin_john_what_now"
 	Command "WHAT COMES NEXT? (4 PART STORY)", "netevent tuin_john_whats_next"
 	StaticText " "
-	Command "REACH OUT AND HOLD JOHN ROMERO'S HAND (GO TO NEXT LEVEL)", "netevent tuin_john_travel", 0, 1
-	Class "TuinRPGJohnShopMenu"
+	Command "TAKE JOHN'S HAND (GO TO NEXT LEVEL)", "netevent tuin_john_travel", 0, 1
+	Class "TuinRPGMerchantMenu"
 }

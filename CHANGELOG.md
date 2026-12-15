@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.9.0
+
+- Added colored armor, helmets, boots and gloves, equipment inspection/comparison, rarity variants and durable gear effects.
+- Added twenty sphere powers and sixteen Berserk powers with custom artwork, rotating/floating visuals and timed effects.
+- Updated Romero's sprites/portrait and added Carmack with matching shop identity. Merchants face the player, offer occasional premium equipment/weapons and support reservations in the blue shop UI.
+- Added rogue marine ambushes at 85% map kills: one 50% chance, one to three enemies with classic PvP colors and no friendly fire. They learn visited routes, doors, lifts and directed teleporters; after five unsuccessful recovery attempts they seek a safe nearby landing.
+- Random ammo-cache purchases animate the actual delivered ammo icons into the HUD, including overlapping purchases, capacity limits and paused shops.
+- Reduced ammo-pressure reinforcement waves to three total per map across the 25/50/75% checks. Existing saves trim excess queued waves without interrupting the active fight.
+- Fixed Rapid BFG damage scaling to apply before impact/spray damage; retained the 10-cell cost. All Boss-tier enemies receive Cyberdemon/Mastermind heavy-weapon resistances. Calamity waves cannot repeatedly hit the same target.
+
+### Earlier development notes
+
 - No Classes: Rust discoveries, saved chest rewards and pickups respect the loaded weapon replacement (including FluidWeapons). Existing native Rust weapon rolls migrate without rerolling or adding fuel; held weapons switch safely to their animated counterpart. Verified all five FluidWeapons Calamity charge stages with Overcharge.
 
 - No Classes: optional native Legacy of Rust discoveries, including not-yet-owned Incinerators from Legendary/Mythic weapon rolls and boss chests, and rare Calamity Blades from chests. Resource-gated, with starting fuel and follow-up fuel drops. Added Wildfire (+25% fuel cost, limited spreading burn) and Overcharge (+50% damage/wave width, 30% longer charge) permanent weapon perks, with a ten-card menu. No commercial assets bundled.
