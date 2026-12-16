@@ -442,6 +442,7 @@ class TuinMonsterData : Inventory
 		}
 		if (passive && newdamage > 0)
 		{
+            TuinRPGHandler.PreventChaingunGibs(source,inflictor,damageType);
             newdamage=TuinRPGHandler.ApplyRapidBFGDamage(source,inflictor,damageType,newdamage);
 			newdamage=TuinSpherePower.Attack(source,Owner,newdamage,damageType,inflictor);
 			if(damageType!='TuinThorns')newdamage=TuinEquipment.Attack(source,Owner,newdamage);

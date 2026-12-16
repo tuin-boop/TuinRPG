@@ -45,6 +45,7 @@ ACTOR TuinMinigun : Weapon {}
 ACTOR TuinMinigunRounds : Inventory {}
 ACTOR TuinMinigunInitialized : Inventory {}
 ACTOR XtremeSGPuff : BulletPuff {}
+#include "CompanionDecorate.txt"
 '@
     [System.IO.File]::WriteAllText($decoratePath, $classlessDecorate + "`r`n")
     $decoPath = Join-Path $resolvedStage 'DECO'
@@ -202,6 +203,8 @@ OptionMenu "TuinRPGDisplayOptions"
     # family mentioned anywhere in retained definitions. The prefix search is
     # deliberately conservative and also catches full frame names/string lookups.
     $referenceFiles = @(Get-ChildItem -LiteralPath (Join-Path $resolvedStage 'scripts') -File -Recurse)
+    $referenceFiles += @(Get-ChildItem -LiteralPath (Join-Path $resolvedStage 'NNR_ZScript') -File -Recurse)
+    $referenceFiles += @(Get-ChildItem -LiteralPath $resolvedStage -File -Filter 'Companion*.txt')
     $referenceFiles += @(Get-ChildItem -LiteralPath $resolvedStage -File | Where-Object {
         $_.Name -in @('TEXTURES','MODELDEF','VOXELDEF','DECORATE','ZSCRIPT','MAPINFO','MENUDEF') -or
         $_.Name -like 'SNDINFO*'

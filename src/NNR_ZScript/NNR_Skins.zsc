@@ -1,0 +1,541 @@
+class OptionMenuItemJohnEra : OptionMenuItemStaticText
+{
+    String mPresentText;
+    String mClassicText;
+    String mCarmackText;
+    OptionMenuItemJohnEra Init(String presentText, String classicText, String carmackText, int color = -1)
+    {
+        Super.Init(presentText, color);
+        mPresentText = presentText;
+        mClassicText = classicText;
+        mCarmackText = carmackText;
+        return self;
+    }
+    override int Draw(OptionMenuDescriptor desc, int y, int indent, bool selected)
+    {
+        int selectedSkin = CVar.FindCVar("blnk_companions").GetInt() == 1 ? (CVar.FindCVar("blnk_duocarmack").GetInt() == 2 ? 5 : CVar.FindCVar("blnk_duocarmack").GetInt() == 1 ? 4 : 2) : CVar.FindCVar("blnk_duoromero").GetInt();
+        mLabel = selectedSkin == 1 ? mClassicText : mPresentText;
+        if (selectedSkin == 2)
+        {
+            mLabel = mCarmackText;
+            if (mCarmackText == "Romero tips and voice lines are off.") mLabel = "Interview recordings, with room to breathe.";
+        }
+        if (selectedSkin == 3)
+        {
+            if (mCarmackText == "Young Carmack") mLabel = "John Romero 2005";
+            else if (mCarmackText == "Romero tips and voice lines are off.") mLabel = "Another chapter in Romero's story.";
+            else mLabel = "Long black hair, stripes, and silver pendant.";
+        }
+        if (selectedSkin == 4)
+        {
+            if (mCarmackText == "Young Carmack") mLabel = "John Carmack 2006";
+            else if (mCarmackText == "Romero tips and voice lines are off.") mLabel = "The era of your interview recordings.";
+            else mLabel = "Black polo, light brown hair, wire glasses.";
+        }
+        if (CVar.FindCVar("blnk_companions").GetInt() == 2)
+        {
+            if (mCarmackText == "Young Carmack") mLabel = "Romero and Carmack";
+            else if (mCarmackText == "Romero tips and voice lines are off.") mLabel = "Both voices, taking turns.";
+            else mLabel = "Two companions, with separate kill counts.";
+        }
+        return Super.Draw(desc, y, indent, selected);
+    }
+}
+
+// Register the alternate sprite prefix at load time. Actual companion states
+// keep their original timing and switch only their displayed sprite index.
+class NNR_ClassicJohnSpriteRegistry : Actor
+{
+    States
+    {
+    Spawn:
+        JCLS ABCDEFGIJKLMN -1;
+        Stop;
+    }
+}
+
+class NNR_CarmackSpriteRegistry : Actor { States { Spawn: JCMA ABCDEFGIJKLMN -1; Stop; } }
+
+class NNR_Romero2005Registry : Actor { States { Spawn: JR05 ABCDEFGIJKLMN -1; Stop; } }
+
+class NNR_Carmack2006Registry : Actor { States { Spawn: JC06 ABCDEFGIJKLMN -1; Stop; } }
+
+class NNR_CompanionPreviewMenu : OptionMenu
+{
+    int PreviewTics;
+    override void Init(Menu parent, OptionMenuDescriptor desc)
+    {
+
+        let mode = CVar.FindCVar("blnk_companions");
+        if (mode.GetInt() < 0)
+        {
+            int oldSkin = CVar.FindCVar("blnk_bodyskin").GetInt();
+            bool oldBoth = CVar.FindCVar("blnk_both").GetBool();
+            if (!oldBoth)
+            {
+                if (oldSkin == 2 || (oldSkin == 4 || oldSkin == 5)) CVar.FindCVar("blnk_duocarmack").SetInt((oldSkin == 4 || oldSkin == 5) ? 1 : 0);
+                else CVar.FindCVar("blnk_duoromero").SetInt(oldSkin);
+            }
+            mode.SetInt(oldBoth ? 2 : (oldSkin == 2 || (oldSkin == 4 || oldSkin == 5)) ? 1 : 0);
+        }
+
+        Super.Init(parent, desc);
+    }
+    override void Ticker()
+    {
+        Super.Ticker();
+        PreviewTics++;
+    }
+    void DrawSkin(int skin, int center, bool following)
+    {
+        String prefix = "YOHN";
+        String label = "Present-day Romero";
+        switch (skin)
+        {
+        case 1: prefix="JCLS"; label="Daikatana-era Romero"; break;
+        case 2: prefix="JCMA"; label="Young Carmack"; break;
+        case 3: prefix="JR05"; label="John Romero 2005"; break;
+        case 4: prefix="JC06"; label="John Carmack 2006"; break;
+        }
+        String frame = "A";
+        switch ((PreviewTics / 7) % 4)
+        {
+        case 1: frame="B"; break;
+        case 2: frame="C"; break;
+        case 3: frame="D"; break;
+        }
+        TextureID tex = TexMan.CheckForTexture(String.Format("%s%s8", prefix, frame), TexMan.Type_Sprite);
+        if (tex.IsValid())
+        {
+            Vector2 size = TexMan.GetScaledSize(tex);
+            double height = 84;
+            double width = height * size.X / Max(1., size.Y);
+            Screen.DrawTexture(tex, false, center - width/2, 216,
+                DTA_DestWidth, int(width), DTA_DestHeight, int(height),
+                DTA_LeftOffset, 0, DTA_TopOffset, 0,
+                DTA_VirtualWidth, 640, DTA_VirtualHeight, 360, DTA_KeepRatio, true);
+        }
+        Screen.DrawText(SmallFont, Font.CR_GOLD, center - SmallFont.StringWidth(label)/2, 308, label,
+            DTA_VirtualWidth, 640, DTA_VirtualHeight, 360, DTA_KeepRatio, true);
+        String status = following ? "Following you" : "Not following";
+        Screen.DrawText(SmallFont, following ? Font.CR_GREEN : Font.CR_GRAY, center - SmallFont.StringWidth(status)/2, 322, status,
+            DTA_VirtualWidth, 640, DTA_VirtualHeight, 360, DTA_KeepRatio, true);
+    }
+    override void Drawer()
+    {
+        Super.Drawer();
+        int mode = CVar.FindCVar("blnk_companions").GetInt();
+        DrawSkin(CVar.FindCVar("blnk_duoromero").GetInt(), 236, mode != 1);
+        DrawSkin(CVar.FindCVar("blnk_duocarmack").GetInt() == 2 ? 5 : CVar.FindCVar("blnk_duocarmack").GetInt() == 1 ? 4 : 2, 404, mode != 0);
+    }
+}
+
+class NNR_FollowNotice : EventHandler
+{
+ int RomeroCampReady[MAXPLAYERS];int CarmackCampReady[MAXPLAYERS];int JayCampReady[MAXPLAYERS];int TomCampReady[MAXPLAYERS];int AdrianCampReady[MAXPLAYERS];int ExtraCampReady[MAXPLAYERS];int TinaCampReady[MAXPLAYERS];int KarinCampReady[MAXPLAYERS];int FrierCampReady[MAXPLAYERS];int TuinCampReady[MAXPLAYERS];int EstherCampReady[MAXPLAYERS];int KumiCampReady[MAXPLAYERS];int ErnieCampReady[MAXPLAYERS];int PopeCampReady[MAXPLAYERS];int KnootewootCampReady[MAXPLAYERS];int MonekoCampReady[MAXPLAYERS];int PeterCampReady[MAXPLAYERS];int PatrickCampReady[MAXPLAYERS];int SpongeBobCampReady[MAXPLAYERS];int BrianCampReady[MAXPLAYERS];int StewieCampReady[MAXPLAYERS];
+ int AimMode[MAXPLAYERS];Vector3 AimSpot[MAXPLAYERS];bool AimValid[MAXPLAYERS];
+ String notice;int noticePlayer;int noticeUntil;bool closeMode;bool initialized;
+ NNR_JohnMarine FindJohn(int who,int member)
+ {
+  let it=ThinkerIterator.Create("NNR_JohnMarine");NNR_JohnMarine john;
+  while((john=NNR_JohnMarine(it.Next()))!=null)
+   if(john.master==players[who].mo && john.Member()==member)return john;
+  return null;
+ }
+ void UpdateAim(int who)
+ {
+  let pl=players[who].mo;AimValid[who]=false;
+  if(!pl || pl.health<=0){AimMode[who]=0;return;}
+  FLineTraceData hit;
+  pl.LineTrace(pl.angle,1024,pl.pitch,0,pl.player.viewheight,0,0,hit);
+  AimSpot[who]=hit.HitLocation+(0,0,1);
+  let john=FindJohn(who,AimMode[who]);
+  AimValid[who]=hit.HitType==FLineTraceData.TRACE_HitFloor && john && john.CampAt(pl,AimSpot[who],true);
+ }
+ override void NetworkProcess(ConsoleEvent e)
+ {
+  if(level.MapName=="TITLEMAP" || e.Player<0 || e.Player>=MAXPLAYERS)return;
+  if(e.Name=="nnr_campro" || e.Name=="nnr_campca" || e.Name=="nnr_campjay")
+  {
+   int mode=e.Name=="nnr_campjay"?3:NNR_Team.Slot(CVar.FindCVar("blnk_companions").GetInt(),e.Name=="nnr_campca"?1:0);
+   if(e.Args[0]!=1)mode=AimMode[e.Player];bool carmack=mode==2;
+   if(mode==0){notice="NO COMPANION IN THIS SLOT";noticePlayer=e.Player;noticeUntil=level.time+105;return;}
+   if(e.Args[0]==1){AimMode[e.Player]=mode;UpdateAim(e.Player);return;}
+   if(AimMode[e.Player]!=mode)return;
+   UpdateAim(e.Player);AimMode[e.Player]=0;
+   let john=FindJohn(e.Player,mode);
+   int ready=mode==14?StewieCampReady[e.Player]:mode==15?BrianCampReady[e.Player]:mode==16?SpongeBobCampReady[e.Player]:mode==17?PatrickCampReady[e.Player]:mode==18?PeterCampReady[e.Player]:mode==19?MonekoCampReady[e.Player]:mode==20?KnootewootCampReady[e.Player]:mode==21?PopeCampReady[e.Player]:mode==13?ErnieCampReady[e.Player]:mode==12?KumiCampReady[e.Player]:mode==11?EstherCampReady[e.Player]:mode==10?TuinCampReady[e.Player]:mode==9?FrierCampReady[e.Player]:mode==8?KarinCampReady[e.Player]:mode==7?TinaCampReady[e.Player]:mode==6?ExtraCampReady[e.Player]:mode==5?AdrianCampReady[e.Player]:mode==4?TomCampReady[e.Player]:mode==3?JayCampReady[e.Player]:carmack?CarmackCampReady[e.Player]:RomeroCampReady[e.Player];
+   if(!john)notice=String.Format("%s IS NOT IN YOUR TEAM",NNR_Team.Name(mode));
+   else if(level.time<ready)notice=String.Format("CAMP READY IN %d SEC",(ready-level.time+34)/35);
+   else if(AimValid[e.Player] && john.CampAt(players[e.Player].mo,AimSpot[e.Player]))
+   {
+    if(mode==14)StewieCampReady[e.Player]=level.time+350;else if(mode==15)BrianCampReady[e.Player]=level.time+350;else if(mode==16)SpongeBobCampReady[e.Player]=level.time+350;else if(mode==17)PatrickCampReady[e.Player]=level.time+350;else if(mode==18)PeterCampReady[e.Player]=level.time+350;else if(mode==19)MonekoCampReady[e.Player]=level.time+350;else if(mode==20)KnootewootCampReady[e.Player]=level.time+350;else if(mode==21)PopeCampReady[e.Player]=level.time+350;else if(mode==13)ErnieCampReady[e.Player]=level.time+350;else if(mode==12)KumiCampReady[e.Player]=level.time+350;else if(mode==11)EstherCampReady[e.Player]=level.time+350;else if(mode==10)TuinCampReady[e.Player]=level.time+350;else if(mode==9)FrierCampReady[e.Player]=level.time+350;else if(mode==8)KarinCampReady[e.Player]=level.time+350;else if(mode==7)TinaCampReady[e.Player]=level.time+350;else if(mode==6)ExtraCampReady[e.Player]=level.time+350;else if(mode==5)AdrianCampReady[e.Player]=level.time+350;else if(mode==4)TomCampReady[e.Player]=level.time+350;else if(mode==3)JayCampReady[e.Player]=level.time+350;else if(carmack)CarmackCampReady[e.Player]=level.time+350;else RomeroCampReady[e.Player]=level.time+350;
+    notice=String.Format("%s: CAMP SET - 10 SEC COOLDOWN",NNR_Team.Name(mode));
+   }
+   else notice="CANNOT LAND THERE - AIM AT CLEAR GROUND";
+   noticePlayer=e.Player;noticeUntil=level.time+105;return;
+  }
+  if(e.Name=="nnr_closefollow")
+  {
+   AimMode[e.Player]=0;
+   let it=ThinkerIterator.Create("NNR_JohnMarine");NNR_JohnMarine john;
+   while((john=NNR_JohnMarine(it.Next()))!=null)if(john.master==players[e.Player].mo)john.Camping=false;
+   let c=CVar.FindCVar("blnk_closefollow");c.SetInt(c.GetInt()==0?1:0);
+  }
+ }
+ override void WorldTick()
+ {
+  for(int who=0;who<MAXPLAYERS;who++)if(AimMode[who]!=0)
+  {
+   UpdateAim(who);
+   if(AimMode[who]==0)continue;
+   int ready=AimMode[who]==14?StewieCampReady[who]:AimMode[who]==15?BrianCampReady[who]:AimMode[who]==16?SpongeBobCampReady[who]:AimMode[who]==17?PatrickCampReady[who]:AimMode[who]==18?PeterCampReady[who]:AimMode[who]==19?MonekoCampReady[who]:AimMode[who]==20?KnootewootCampReady[who]:AimMode[who]==21?PopeCampReady[who]:AimMode[who]==13?ErnieCampReady[who]:AimMode[who]==12?KumiCampReady[who]:AimMode[who]==11?EstherCampReady[who]:AimMode[who]==10?TuinCampReady[who]:AimMode[who]==9?FrierCampReady[who]:AimMode[who]==8?KarinCampReady[who]:AimMode[who]==7?TinaCampReady[who]:AimMode[who]==6?ExtraCampReady[who]:AimMode[who]==5?AdrianCampReady[who]:AimMode[who]==4?TomCampReady[who]:AimMode[who]==3?JayCampReady[who]:AimMode[who]==2?CarmackCampReady[who]:RomeroCampReady[who];
+   if(who==consoleplayer && level.time%2==0)
+   {
+    FSpawnParticleParams p;p.color1=AimValid[who] && level.time>=ready?Color(30,255,150):Color(255,60,40);
+    p.flags=SPF_FULLBRIGHT;p.lifetime=3;p.size=3;p.startalpha=1;p.fadestep=0;
+    for(int i=0;i<32;i++){double a=i*11.25;p.pos=AimSpot[who]+(cos(a)*16,sin(a)*16,1);level.SpawnParticle(p);}
+    p.size=4;p.pos=AimSpot[who]+(0,0,2);level.SpawnParticle(p);
+   }
+  }
+  bool now=CVar.FindCVar("blnk_closefollow").GetInt()!=0;
+  if(initialized && now!=closeMode){noticeUntil=level.time+105;notice=now?"CLOSE: STAY WITH ME":"NORMAL FOLLOWING";noticePlayer=-1;}
+  closeMode=now;initialized=true;
+ }
+ override void RenderOverlay(RenderEvent e)
+ {
+  if(level.MapName=="TITLEMAP" || Menu.GetCurrentMenu()!=null)return;
+  String msg=notice;
+  if(AimMode[consoleplayer]!=0)
+  {
+   int mode=AimMode[consoleplayer];int ready=mode==14?StewieCampReady[consoleplayer]:mode==15?BrianCampReady[consoleplayer]:mode==16?SpongeBobCampReady[consoleplayer]:mode==17?PatrickCampReady[consoleplayer]:mode==18?PeterCampReady[consoleplayer]:mode==19?MonekoCampReady[consoleplayer]:mode==20?KnootewootCampReady[consoleplayer]:mode==21?PopeCampReady[consoleplayer]:mode==13?ErnieCampReady[consoleplayer]:mode==12?KumiCampReady[consoleplayer]:mode==11?EstherCampReady[consoleplayer]:mode==10?TuinCampReady[consoleplayer]:mode==9?FrierCampReady[consoleplayer]:mode==8?KarinCampReady[consoleplayer]:mode==7?TinaCampReady[consoleplayer]:mode==6?ExtraCampReady[consoleplayer]:mode==5?AdrianCampReady[consoleplayer]:mode==4?TomCampReady[consoleplayer]:mode==3?JayCampReady[consoleplayer]:mode==2?CarmackCampReady[consoleplayer]:RomeroCampReady[consoleplayer];
+   msg=String.Format("%s: AIM AT GROUND - RELEASE TO CAMP",NNR_Team.Name(mode));
+   if(level.time<ready)msg=String.Format("%s: CAMP READY IN %d SEC",NNR_Team.Name(mode),(ready-level.time+34)/35);
+   else if(!AimValid[consoleplayer])msg="AIM AT CLEAR GROUND - RED = BLOCKED";
+  }
+  else if(level.time>=noticeUntil || (noticePlayer>=0 && noticePlayer!=consoleplayer))return;
+  let font=Font.GetFont("TINYBABY");double scale=2.0;
+  Screen.DrawText(font,Font.CR_CYAN,320-font.StringWidth(msg)*scale/2,318,msg,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_ScaleX,scale,DTA_ScaleY,scale);
+ }
+}
+
+class NNR_StyledCompanionMenu : NNR_CompanionPreviewMenu
+{
+    int choice;
+    int pressedChoice;
+    String teamNotice;
+    int teamNoticeUntil;
+    bool hasDrawn;
+    int lastMouseX, lastMouseY;
+    double uiScale,px,py;
+    override void Init(Menu parent,OptionMenuDescriptor desc)
+    {
+        Super.Init(parent,desc);
+        choice=0;pressedChoice=-1;lastMouseX=-9999;lastMouseY=-9999;
+        menuactive=Menu.On;
+    }
+    void Layout()
+    {
+        uiScale=min((Screen.GetWidth()-32)/1000.0,(Screen.GetHeight()-32)/690.0);
+        uiScale=min(uiScale,1.8);
+        px=(Screen.GetWidth()-1000*uiScale)*.5;
+        py=(Screen.GetHeight()-690*uiScale)*.5;
+    }
+    void Label(double x,double y,String text,int color=Font.CR_WHITE,double size=1.8)
+    {
+        Screen.DrawText("TINYBABY",color,px+x*uiScale,py+y*uiScale,text,DTA_ScaleX,size*uiScale,DTA_ScaleY,size*uiScale);
+    }
+    void Panel(double x,double y,double w,double h,bool selected=false)
+    {
+        Screen.Dim(selected?Color(11,43,76):Color(5,23,43),.98,int(px+x*uiScale),int(py+y*uiScale),int(w*uiScale),int(h*uiScale));
+        Screen.DrawLineFrame(selected?Color(70,220,255):Color(26,68,105),int(px+x*uiScale),int(py+y*uiScale),int(w*uiScale),int(h*uiScale),selected?3:1);
+    }
+    int Value(String name) { return CVar.FindCVar(name).GetInt(); }
+    String OnOff(String name) { return Value(name)!=0?"ON":"OFF"; }
+    void SkinCard(bool carmack,double x,int index,bool jay=false,bool tom=false,bool adrian=false)
+    {
+        int skin=carmack?(Value("blnk_duocarmack")==2?5:Value("blnk_duocarmack")==1?4:2):Value("blnk_duoromero");
+        String prefix="YOHN",title="PRESENT-DAY ROMERO",detail="Gray hair, glasses, decades of Doom.";
+        switch(skin)
+        {
+        case 1: prefix="JCLS";title="DAIKATANA-ERA ROMERO";detail="Black shirt and long hair. The 2000 era.";break;
+        case 2: prefix="JCMA";title="YOUNG CARMACK";detail="Blue shirt and early id days.";break;
+        case 3: prefix="JR05";title="JOHN ROMERO 2005";detail="Striped shirt and silver pendant.";break;
+        case 5: prefix="SWMK";title="SWOLEMACK";detail="Silver hair, black tee, and stronger arms.";break;
+        case 4: prefix="JC06";title="JOHN CARMACK 2006";detail="Black polo and wire-frame glasses.";break;
+        }
+        if(adrian){prefix=Value("blnk_adrianskin")!=0?"ADRP":"ADRN";title=Value("blnk_adrianskin")!=0?"PRESENT-DAY ADRIAN":"YOUNG ADRIAN CARMACK";detail="";}
+        else if(tom){prefix=Value("blnk_tomskin")!=0?"TMPR":"TOMH";title=Value("blnk_tomskin")!=0?"PRESENT-DAY TOM HALL":"TOM HALL YOUNG";detail=Value("blnk_tomskin")!=0?"Bald head, glasses, white beard.":"Cream overshirt, long hair, goatee.";}
+        else if(jay){prefix="JAYW";title="JAY WILBUR";detail="Bizz Guy";}
+        int team=Value("blnk_companions");
+        int member=adrian?5:tom?4:jay?3:carmack?2:1;
+        bool active=(TeamMask(team)&(1<<(member-1)))!=0;
+        bool camping=false;
+        let it=ThinkerIterator.Create("NNR_JohnMarine");NNR_JohnMarine john;
+        while((john=NNR_JohnMarine(it.Next()))!=null)
+            if(john.master==players[consoleplayer].mo && (john is "NNR_AdrianMarine"?5:john is "NNR_TomMarine"?4:john is "NNR_JayMarine"?3:john is "NNR_CarmackMarine"?2:1)==member && john.Camping)camping=true;
+        Panel(x,116,184,208,choice==index);
+        Label(x+12,130,adrian?"ADRIAN CARMACK":tom?"TOM HALL":jay?"JAY WILBUR":carmack?"CARMACK SKIN":"ROMERO SKIN",Font.CR_LIGHTBLUE,1.3);
+        Label(x+12,151,title,Font.CR_WHITE,1.2);
+
+        Label(x+12,195,active?(camping?"CAMPING":"IN YOUR TEAM"):"PREVIEW ONLY",active?Font.CR_GREEN:Font.CR_GRAY,1.2);
+        int toggle=adrian?19:tom?17:jay?13:carmack?16:15;
+        Panel(x+12,245,108,32,choice==toggle);
+        Label(x+22,256,active?"ENABLED: YES":"ENABLED: NO",active?Font.CR_GREEN:Font.CR_GRAY,1.1);
+        if(!jay)
+        {
+            Panel(x+12,286,108,28,choice==(adrian?20:tom?18:index));
+            Label(x+22,295,"< CHANGE SKIN >",choice==(adrian?20:tom?18:index)?Font.CR_CYAN:Font.CR_GRAY,1.0);
+        }
+        String frame="A";
+        switch((PreviewTics/7)%4) { case 1:frame="B";break;case 2:frame="C";break;case 3:frame="D";break; }
+        TextureID tex=TexMan.CheckForTexture(String.Format("%s%s8",prefix,frame),TexMan.Type_Sprite);
+        if(tex.IsValid())
+        {
+            Vector2 size=TexMan.GetScaledSize(tex);
+            double h=72,w=h*size.X/Max(1.,size.Y);
+            Screen.DrawTexture(tex,false,px+(x+151-w/2)*uiScale,py+238*uiScale,
+                DTA_DestWidth,int(w*uiScale),DTA_DestHeight,int(h*uiScale),DTA_LeftOffset,0,DTA_TopOffset,0,DTA_Alpha,active?1.0:0.35);
+        }
+    }
+    override void Drawer()
+    {
+        Layout();hasDrawn=true;
+        Screen.Dim(Color(3,13,31),.98,int(px),int(py),int(1000*uiScale),int(690*uiScale));
+        Screen.DrawLineFrame(Color(36,128,210),int(px),int(py),int(1000*uiScale),int(690*uiScale),3);
+        Label(24,22,"COMPANION CONTROL",Font.CR_WHITE,3.0);
+        Panel(710,20,266,34,choice==14);
+        Label(723,31,String.Format("CHAT: %s",OnOff("blnk_banter")),Font.CR_LIGHTBLUE,1.6);
+        Panel(24,70,952,34,choice==0);
+        Label(38,79,PreviewTics<teamNoticeUntil?teamNotice:"COMPANIONS (MAX 2)",PreviewTics<teamNoticeUntil?Font.CR_GOLD:Font.CR_LIGHTBLUE,1.4);
+        int mode=Value("blnk_companions");
+        int first=NNR_Team.Slot(mode,0),second=NNR_Team.Slot(mode,1);
+        String roster=first==0?"NONE":second==0?NNR_Team.Name(first):String.Format("%s + %s",NNR_Team.Name(first),NNR_Team.Name(second));
+        Label(450,79,roster,Font.CR_CYAN,1.6);
+        SkinCard(false,24,1);SkinCard(true,216,2);SkinCard(false,408,13,true);SkinCard(false,600,17,false,true);SkinCard(false,792,19,false,false,true);
+        static const String labels[]={"ROMERO HUD PORTRAIT","WEAPON SET","LEVEL TALLY","ROMERO GAME FACTS","CARMACK INTERVIEWS","CARMACK PAUSE","ROMERO IDLE CHAT","FOLLOW DISTANCE","CLOSE PANEL","COMPANION HUD"};
+        for(int i=0;i<10;i++)
+        {
+            int index=i+3;double x=24+(i%2)*484,y=340+(i/2)*62;
+            Panel(x,y,468,52,choice==index);
+            Label(x+14,y+8,labels[i],Font.CR_LIGHTBLUE,1.5);
+            String value;
+            switch(index)
+            {
+            case 3:value=Value("blnk_hudstyle")==0?"GLASSES ROMERO":"CLASSIC ROMERO";break;
+            case 4:value=Value("blnk_weaponstyle")==0?"DAIKATANA":"CLASSIC DOOM";break;
+            case 5:value=OnOff("blnk_intermission");break;
+            case 6:value=OnOff("blnk_mapfacts");break;
+            case 7:value=OnOff("blnk_carmackvoice");break;
+            case 8:value=String.Format("%d SECONDS AFTER CLIP",Value("blnk_carmackpause"));break;
+            case 9:value=String.Format("%d TICS",Value("blnk_idletalk"));break;
+            case 10:value=Value("blnk_closefollow")!=0?"CLOSE - STAY NEAR ME":"NORMAL - ORIGINAL DISTANCE";break;
+            case 11:value="RETURN TO GAME";break;
+            case 12:value=OnOff("blnk_companionhud");break;
+            }
+            Label(x+14,y+29,value,choice==index?Font.CR_CYAN:Font.CR_WHITE,1.8);
+        }
+        Label(24,641,"ARROWS: SELECT / CHANGE    ENTER / CLICK: CHANGE    ESC: BACK",Font.CR_GRAY,1.6);
+        Label(24,660,String.Format("K: %s   L: %s   HOLD: AIM CAMP   F7: FOLLOW / DISTANCE",NNR_Team.Name(first),NNR_Team.Name(second)),Font.CR_GRAY,1.3);
+    }
+    static int TeamMask(int team){return NNR_Team.Mask(team);}
+    static int TeamFromMask(int mask){return NNR_Team.Mode(mask);}
+    void ToggleMember(int bit)
+    {
+        int mask=TeamMask(Value("blnk_companions"));
+        bool active=(mask & bit)!=0;
+        String name=bit==1048576?"POPE":bit==524288?"KNOOTEWOOT":bit==262144?"MONEKO":bit==131072?"PETER GRIFFIN":bit==65536?"MUSCLE PATRICK":bit==32768?"MUSCLE SPONGEBOB":bit==16384?"BRIAN":bit==8192?"STEWIE":bit==4096?"ERNIE":bit==2048?"KUMI":bit==1024?"ESTHER":bit==512?"TUIN":bit==256?"FRIER":bit==128?"KARIN":bit==64?"TINA":bit==32?"HIMIKO":bit==16?"ADRIAN":bit==8?"TOM":bit==1?"ROMERO":bit==2?"CARMACK":"JAY";
+        if(active){mask&=~bit;teamNotice=String.Format("%s OFF",name);}
+        else
+        {
+            int removed=0;
+            if(mask!=0 && (mask&(mask-1))!=0){removed=mask & -mask;mask&=~removed;}
+            mask|=bit;
+            teamNotice=removed!=0?String.Format("LIMIT 2: %s OFF, %s ON",removed==1?"ROMERO":removed==2?"CARMACK":removed==4?"JAY":removed==8?"TOM":removed==16?"ADRIAN":removed==64?"TINA":removed==128?"KARIN":removed==256?"FRIER":removed==512?"TUIN":removed==1024?"ESTHER":removed==2048?"KUMI":removed==8192?"STEWIE":removed==16384?"BRIAN":removed==32768?"MUSCLE SPONGEBOB":removed==65536?"MUSCLE PATRICK":removed==131072?"PETER GRIFFIN":removed==262144?"MONEKO":removed==524288?"KNOOTEWOOT":removed==1048576?"POPE":removed==4096?"ERNIE":"HIMIKO",name):String.Format("%s ON",name);
+        }
+        CVar.FindCVar("blnk_companions").SetInt(TeamFromMask(mask));
+        CVar.FindCVar("blnk_jay").SetBool((mask&4)!=0);
+        teamNoticeUntil=PreviewTics+175;
+        MenuSound("menu/change");
+    }
+    void Change(int direction)
+    {
+        if(choice==11) { Close();return; }
+        String key;int step=1,lo=0,hi=1;
+        switch(choice)
+        {
+        case 0:key="blnk_companions";hi=15;break;
+        case 1:
+            int skin=Value("blnk_duoromero");
+            int pos=skin==3?2:skin;
+            pos=(pos+direction+3)%3;
+            CVar.FindCVar("blnk_duoromero").SetInt(pos==2?3:pos);
+            MenuSound("menu/change");return;
+        case 2:key="blnk_duocarmack";hi=2;break;
+        case 3:key="blnk_hudstyle";break;
+        case 4:key="blnk_weaponstyle";break;
+        case 5:key="blnk_intermission";break;
+        case 6:key="blnk_mapfacts";break;
+        case 7:key="blnk_carmackvoice";break;
+        case 8:key="blnk_carmackpause";lo=60;hi=600;step=30;break;
+        case 10:key="blnk_closefollow";break;
+        case 12:key="blnk_companionhud";break;
+        case 14:key="blnk_banter";break;
+        case 18:key="blnk_tomskin";break;
+        case 20:key="blnk_adrianskin";break;
+        case 19:ToggleMember(16);return;
+        case 17:ToggleMember(8);return;
+        case 13:ToggleMember(4);return;
+        case 15:ToggleMember(1);return;
+        case 16:ToggleMember(2);return;
+        case 9:key="blnk_idletalk";lo=500;hi=2000;step=50;break;
+        }
+        int value=Value(key)+direction*step;
+        if(step==1) { if(value>hi)value=lo;if(value<lo)value=hi; }
+        else value=Clamp(value,lo,hi);
+        CVar.FindCVar(key).SetInt(value);
+        if(key=="blnk_companions")CVar.FindCVar("blnk_jay").SetBool((NNR_Team.Mask(value)&4)!=0);
+        MenuSound("menu/change");
+    }
+    override bool TranslateKeyboardEvents() { return false; }
+    override bool OnUIEvent(UiEvent ev)
+    {
+        if(ev.Type==UiEvent.Type_KeyUp || ev.Type==UiEvent.Type_KeyRepeat || ev.Type==UiEvent.Type_Char) return true;
+        if(ev.Type==UiEvent.Type_KeyDown)
+        {
+            if(ev.KeyChar==UiEvent.Key_Escape) return MenuEvent(MKEY_Back,false);
+            if(ev.KeyChar==UiEvent.Key_Down) return MenuEvent(MKEY_Down,false);
+            if(ev.KeyChar==UiEvent.Key_Up) return MenuEvent(MKEY_Up,false);
+            if(ev.KeyChar==UiEvent.Key_Left) return MenuEvent(MKEY_Left,false);
+            if(ev.KeyChar==UiEvent.Key_Right) return MenuEvent(MKEY_Right,false);
+            if(ev.KeyChar==UiEvent.Key_Return) return MenuEvent(MKEY_Enter,false);
+        }
+        return Super.OnUIEvent(ev);
+    }
+    override bool MenuEvent(int key,bool controller)
+    {
+        if(key==MKEY_Back) return Super.MenuEvent(key,controller);
+        if(key==MKEY_Down || key==MKEY_Up)
+        {
+            static const int order[]={0,15,1,16,2,13,17,18,19,20,3,4,5,6,7,8,9,10,11,12,14};
+            int pos=0;for(int i=0;i<21;i++)if(order[i]==choice)pos=i;
+            choice=order[(pos+(key==MKEY_Down?1:20))%21];
+        }
+        else if(key==MKEY_Left)Change(-1);
+        else if(key==MKEY_Right || key==MKEY_Enter)Change(1);
+        else return false;
+        return true;
+    }
+    override bool MouseEvent(int type,int x,int y)
+    {
+        if(!hasDrawn)return true;
+        if(type==MOUSE_Move && lastMouseX==-9999) { lastMouseX=x;lastMouseY=y;return true; }
+        if(type==MOUSE_Move && x==lastMouseX && y==lastMouseY)return true;
+        lastMouseX=x;lastMouseY=y;Layout();
+        double mx=(x-px)/uiScale,my=(y-py)/uiScale;
+        int hit=-1;
+        if(mx>=710 && mx<976 && my>=20 && my<54)hit=14;
+        if(mx>=24 && mx<976 && my>=70 && my<104)hit=0;
+        for(int card=0;card<5;card++)
+        {
+            double cx=24+192*card;
+            if(mx>=cx+12 && mx<cx+120)
+            {
+                if(my>=245 && my<277)hit=card==0?15:card==1?16:card==2?13:card==3?17:19;
+                if((card<2 || card>=3) && my>=286 && my<314)hit=card==4?20:card==3?18:card+1;
+            }
+        }
+        for(int i=0;i<10;i++)
+        {
+            double cx=24+(i%2)*484,cy=340+(i/2)*62;
+            if(mx>=cx && mx<cx+468 && my>=cy && my<cy+52)hit=i+3;
+        }
+        if(type==MOUSE_Click) { pressedChoice=hit;if(hit>=0)choice=hit; }
+        else if(type==MOUSE_Release) { if(hit>=0 && hit==pressedChoice){choice=hit;Change(1);}pressedChoice=-1; }
+        else if(type==MOUSE_Move && hit>=0)choice=hit;
+        return true;
+    }
+}
+
+
+class NNR_TitleRomero : Actor
+{
+ Default { Radius 16;Height 56;+NOGRAVITY; }
+ States { Spawn: YOHN A -1;Stop; }
+ override void Tick(){Super.Tick();int mode=int(GetCVar("blnk_companions"));bINVISIBLE=false;int s=int(GetCVar("blnk_duoromero"));sprite=GetSpriteIndex(s==3?"JR05":s==1?"JCLS":"YOHN");}
+}
+class NNR_TitleCarmack : Actor
+{
+ Default { Radius 16;Height 56;+NOGRAVITY; }
+ States { Spawn: JCMA A -1;Stop; }
+ override void Tick(){Super.Tick();int mode=int(GetCVar("blnk_companions"));bINVISIBLE=false;sprite=GetSpriteIndex(GetCVar("blnk_duocarmack")==2?"SWMK":GetCVar("blnk_duocarmack")==1?"JC06":"JCMA");}
+}
+class NNR_TitleCamera : Actor
+{
+ Default { +NOGRAVITY;+NOCLIP; }
+ States { Spawn: TNT1 A -1;Stop; }
+}
+class NNR_HellTitle : EventHandler
+{
+ Actor camera;Actor lineup[5];
+ override void WorldTick()
+ {
+  if(level.MapName!="TITLEMAP")return;
+  if(!camera)camera=Actor.Spawn("NNR_TitleCamera",(0,-220,74));
+  static const String kinds[]={"NNR_TitleRomero","NNR_TitleCarmack","NNR_TitleJay","NNR_TitleTom","NNR_TitleAdrian"};
+  for(int i=0;i<5;i++){
+   if(!lineup[i])lineup[i]=Actor.Spawn(kinds[i],((i-2)*80,72,24));
+   if(lineup[i])lineup[i].angle=270;
+  }
+  // Sweep an arc around the lineup, always looking toward its center.
+  double orbit=sin(level.time*.3)*18;
+  camera.SetOrigin((sin(orbit)*292,72-cos(orbit)*292,74),false);
+  camera.angle=VectorAngle(-camera.pos.X,72-camera.pos.Y);camera.pitch=5;
+  if(players[0].mo)players[0].camera=camera;
+ }
+ override void RenderOverlay(RenderEvent e)
+ {
+  if(level.MapName!="TITLEMAP")return;
+  let f=Font.GetFont("TINYBABY");
+  String title="CREATORS AT YOUR SIDE";
+  Screen.DrawText(f,Font.CR_GOLD,320-f.StringWidth(title)*1.5,26,title,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_ScaleX,3.0,DTA_ScaleY,3.0);
+  String sub="CHOOSE YOUR TEAM. TAKE ON HELL.";
+  Screen.DrawText(f,Font.CR_WHITE,320-f.StringWidth(sub),52,sub,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_ScaleX,2.0,DTA_ScaleY,2.0);
+  int mask=NNR_Team.Mask(CVar.FindCVar("blnk_companions").GetInt());
+  for(int i=0;i<5;i++){
+   bool active=(mask&(1<<i))!=0;String status=active?"ENABLED":"DISABLED";
+   // Project the feet using the rendered camera, including its interpolated yaw.
+   Vector3 delta=((i-2)*80,72,24)-e.ViewPos;
+   double forward=delta.X*cos(e.ViewAngle)+delta.Y*sin(e.ViewAngle);
+   double side=delta.X*sin(e.ViewAngle)-delta.Y*cos(e.ViewAngle);
+   double depth=Max(1.,forward*cos(e.ViewPitch)-delta.Z*sin(e.ViewPitch));
+   double up=delta.Z*cos(e.ViewPitch)+forward*sin(e.ViewPitch);
+   double fovScale=1./tan(Clamp(players[consoleplayer].FOV,30.,140.)*.5);
+   double center=320+side/depth*(800./3.)*fovScale;
+   double bottom=180-up/depth*320*fovScale+12;
+   Screen.DrawText(f,active?Font.CR_GREEN:Font.CR_GRAY,center-f.StringWidth(status)*.6,bottom,status,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_ScaleX,1.2,DTA_ScaleY,1.2,DTA_KeepRatio,true);
+  }
+  if(Menu.GetCurrentMenu()==null)
+  {
+   String hint="PRESS ESC TO BEGIN";
+   Screen.DrawText(f,Font.CR_GOLD,320-f.StringWidth(hint),328,hint,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_ScaleX,2.0,DTA_ScaleY,2.0);
+  }
+ }
+}
+
+// Dedicated title-room light; ordinary map torches stay unchanged.
+class NNR_TitleTorch : RedTorch {}
+
+class NNR_SwoleMackRegistry : Actor { States { Spawn: SWMK ABCDEFGIJKLMN -1;Stop; } }
+
+class NNR_JayRegistry : Actor { States { Spawn: JAYW ABCDEFGIJKLMN -1;Stop; } }
+class NNR_TitleJay : Actor { Default { Radius 16;Height 56;+NOGRAVITY; } States { Spawn: JAYW A -1;Stop; } }
+
+class NNR_TomRegistry : Actor { States { Spawn: TOMH ABCDEFGIJKLMN -1;Stop; } }
+class NNR_TitleTom : Actor { Default { Radius 16;Height 56;+NOGRAVITY; } States { Spawn: TOMH A -1;Stop; } override void Tick(){Super.Tick();sprite=GetSpriteIndex(GetCVar("blnk_tomskin")!=0?"TMPR":"TOMH");} }
+class NNR_TomPresentRegistry : Actor { States { Spawn: TMPR ABCDEFGIJKLMN -1;Stop; } }
+
+class NNR_AdrianRegistry : Actor { States { Spawn: ADRN ABCDEFGIJKLMN -1;Stop; } }
+class NNR_TitleAdrian : Actor { Default { Radius 16;Height 56;+NOGRAVITY; } States { Spawn: ADRN A -1;Stop; } override void Tick(){Super.Tick();sprite=GetSpriteIndex(GetCVar("blnk_adrianskin")!=0?"ADRP":"ADRN");} }
+
+class NNR_AdrianPresentRegistry : Actor { States { Spawn: ADRP ABCDEFGIJKLMN -1;Stop; } }

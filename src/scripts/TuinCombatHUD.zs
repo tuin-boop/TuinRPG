@@ -2,11 +2,11 @@
 class TuinCombatHUD : DoomStatusBar
 {
     double LastMS, Clock, HealthFill, ArmorFill, XPFill;
-    double Pulse[6], Shown[6];
-    int Previous[6];
-    int Gains[6];
-    double Visibility[6], RowPosition[6], NumberPhase[6];
-    string OldNumber[6], NewNumber[6];
+    double Pulse[18], Shown[18];
+    int Previous[18],NoticeSerial[18];
+    int Gains[18];
+    double Visibility[18], RowPosition[18], NumberPhase[18];
+    string OldNumber[18], NewNumber[18];
     Actor ViewedPawn;
     int PreviousLevelTime;
     bool Initialized;
@@ -475,7 +475,10 @@ class TuinCombatHUD : DoomStatusBar
     }
     void DrawBonuses(TuinPlayerData data,Actor pawn,double s,double dt,bool reset)
     {
-        int values[6];
+        int values[18];
+        let feed=TuinBonusFeedback.Get(pawn);
+        for(int n=0;feed && feed.Map==level.MapName && n<int(feed.Notices.Size());n++)
+            if(feed.Notices[n].ExpiresAt>level.time)values[n+6]=feed.Notices[n].Value;
         values[0]=TuinWeaponTraits.Strength(data,13)?data.TraitMomentumStacks*2:0;
         values[1]=data.TraitWindTime;
         values[2]=TuinWeaponTraits.Strength(data,10)?data.TraitAvenger:0;
@@ -486,15 +489,18 @@ class TuinCombatHUD : DoomStatusBar
         int last=TuinWeaponTraits.Strength(data,8);
         values[4]=last && pawn.Health>0 && pawn.Health*100<pawn.GetMaxHealth(true)*30?10+last*10:0;
         values[5]=data.TraitSurvivorUsed?1:0;
-        for(int i=0;i<6;i++)
+        for(int i=0;i<18;i++)
         {
+            int serial=i>=6 && feed && i-6<int(feed.Notices.Size())?feed.Notices[i-6].Serial:0;
             if(reset)
             {
                 Previous[i]=values[i]; Pulse[i]=0; Shown[i]=values[i]; Gains[i]=0;
                 Visibility[i]=0; RowPosition[i]=-1; NumberPhase[i]=1;
                 OldNumber[i]=""; NewNumber[i]="";
             }
-            else if(values[i]>Previous[i]) { Pulse[i]=1; Gains[i]=values[i]-Previous[i]; }
+            else if(values[i]>Previous[i] || (values[i]>0 && serial!=NoticeSerial[i]))
+            {Pulse[i]=i>=6 && feed && feed.Notices[i-6].Quiet?.22:1.;Gains[i]=values[i]-Previous[i];}
+            NoticeSerial[i]=serial;
             Previous[i]=values[i]; Pulse[i]=max(0.,Pulse[i]-dt*1.4);
             bool active=i==5?Pulse[i]>0:values[i]>0;
             Visibility[i]+=((active?1.:0.)-Visibility[i])*EaseBlend(active?12:5,dt);
@@ -508,19 +514,30 @@ class TuinCombatHUD : DoomStatusBar
         double width=min(185*s,Screen.GetWidth()-fx-12*s);
         int row=0;
         // Never silently discard an active bonus behind a three-row limit.
-        int order[6]={0,3,5,1,2,4};
-        for(int entry=0;entry<6;entry++)
+        int order[18]={0,3,5,1,2,4,6,7,8,9,10,11,12,13,14,15,16,17};
+        int count=0;for(int n=0;n<18;n++)if(Visibility[n]>.01)count++;
+        double spacing=min(36*s,Screen.GetHeight()*.36/max(1,count));
+        for(int entry=0;entry<18;entry++)
         {
             int i=order[entry];
             if(Visibility[i]<=0) continue;
             if(RowPosition[i]<0) RowPosition[i]=row;
             RowPosition[i]+=(row-RowPosition[i])*EaseBlend(10,dt);
-            double yy=fy+RowPosition[i]*36*s;
+            double yy=fy+RowPosition[i]*spacing;
             double a=Visibility[i];
             string title=i==0?"MOMENTUM":i==1?"SECOND WIND":i==2?"AVENGER":i==3?"DUELIST":i==4?"LAST STAND":"SURVIVED!";
-            int color=i==0?Font.CR_GOLD:i==1?Font.CR_GREEN:i==2?Font.CR_ORANGE:i==3?Font.CR_CYAN:Font.CR_RED;
-            string number=i==0 || i==3 || i==4?String.Format("+%d%%",values[i]):
-                i==1?String.Format("%.1fs",values[i]/35.):i==2?String.Format("+%d%%",20+TuinWeaponTraits.Strength(data,10)*10):"1HP";
+            int ink=i==0?Font.CR_GOLD:i==1?Font.CR_GREEN:i==2?Font.CR_ORANGE:i==3?Font.CR_CYAN:Font.CR_RED;
+            string number=i==0 || i==3 || i==4?String.Format("+%d%% DMG",values[i]):
+                i==1?"+20% SPEED":i==2?String.Format("+%d%% DMG",20+TuinWeaponTraits.Strength(data,10)*10):"1HP";
+            String detail=i==1?String.Format("%.1fS LEFT",values[i]/35.):i<5?"FIRING WEAPON":"";
+            if(i>=6 && feed && i-6<int(feed.Notices.Size()))
+            {
+                let notice=feed.Notices[i-6];title=notice.Title;
+                number=String.Format("+%d%s%s",notice.Value,notice.Unit.Left(1)=="%"?"":" ",notice.Unit);
+                detail=notice.Detail;
+                ink=notice.Unit=="HP"?Font.CR_GREEN:notice.Unit=="ARMOR" || notice.Unit=="% RESIST"?Font.CR_CYAN:
+                    notice.Unit=="% SPEED"?Font.CR_LIGHTBLUE:Font.CR_ORANGE;
+            }
             // Preserve the last meaningful value during the exit. Timers update
             // continuously; discrete percentage changes roll between totals.
             if(NewNumber[i]=="") NewNumber[i]=number;
@@ -532,7 +549,7 @@ class TuinCombatHUD : DoomStatusBar
             // FluidWeapons' MR_DOOM graphic uses STCFN glyphs (Doom SmallFont),
             // enlarged and rotated, not the menu's BigFont.
             Font block=SmallFont;
-            double fs=min(1.7*s,(width+60*s)/max(1,block.StringWidth("+100%  "..title)));
+            double fs=min(min(1.7*s,spacing/20.),(width+60*s)/max(1,block.StringWidth(number.."  "..title)));
             double pop=1+.12*Pulse[i]*sin((1-Pulse[i])*450);
             double angle=-12+2*Pulse[i]*sin((1-Pulse[i])*540);
             bool leaving=i==5?Pulse[i]<=0:values[i]<=0;
@@ -542,18 +559,19 @@ class TuinCombatHUD : DoomStatusBar
             Screen.SetTransform(BonusTransform);
             double phase=NumberPhase[i];
             double eased=phase*phase*(3-2*phase);
-            double slot=block.StringWidth("+100%")*fs;
+            double slot=max(block.StringWidth("+100%"),block.StringWidth(number))*fs;
             double ns=fs*pop;
             if(phase<1 && OldNumber[i]!="")
-                BonusText(OldNumber[i],color,slot-block.StringWidth(OldNumber[i])*fs,
+                BonusText(OldNumber[i],ink,slot-block.StringWidth(OldNumber[i])*fs,
                     -10*s*eased,fs,a*(1-eased));
-            BonusText(NewNumber[i],color,slot-block.StringWidth(NewNumber[i])*ns,
+            BonusText(NewNumber[i],ink,slot-block.StringWidth(NewNumber[i])*ns,
                 10*s*(1-eased),ns,a*eased);
             // Subtle bright accent on each gain, plus a traveling letter bounce.
             if(Pulse[i]>.65)
                 BonusText(NewNumber[i],Font.CR_WHITE,slot-block.StringWidth(NewNumber[i])*ns,
                     10*s*(1-eased),ns,a*eased*(Pulse[i]-.65));
-            AnimatedTitle(title,color,slot+10*s,0,fs,Pulse[i],a);
+            AnimatedTitle(title,ink,slot+10*s,0,fs,Pulse[i],a);
+            if(detail!="")BonusText(detail,Font.CR_WHITE,slot+10*s,10*fs,.68*fs,a);
             Screen.ClearTransform();
             row++;
         }

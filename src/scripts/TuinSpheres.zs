@@ -25,9 +25,19 @@ class TuinSpherePower : Inventory
             "Fists and chainsaw deal triple damage.","+35% damage from fire attacks.","+40% damage against Legendary+ monsters and bosses.","Heal for 10% of damage dealt, up to normal maximum.","+30% damage against Armored monsters.","+25% melee damage; take 20% less damage.","Guns fire 35% faster, within the normal speed cap.","+30% damage against monsters below half health.","Take 25% less damage.","Kills heal 5 HP and restore 2 armor, armor cap 100.","+20 percentage points of critical chance, within cap.","Regenerate 2 health per second, up to normal maximum.","After losing health: +30% damage for 5 seconds.","Below 30% health: +35% damage and 20% less damage taken.","Reflect 40% of nearby melee damage.","Kills grant +30% damage for 5 seconds."};
         return text[clamp(kind-1,0,35)];
     }
+    clearscope static String AttackScope(int kind)
+    {
+        if(kind==21 || kind==26)return "FISTS & CHAINSAW";
+        if(kind==22)return "FIRE ATTACKS";
+        if(kind==27)return "GUNS";
+        if(kind==2 || kind==9 || kind==10 || kind==11 || kind==17 || kind==23 ||
+            kind==24 || kind==25 || kind==28 || kind==31 || kind==33 || kind==34 || kind==36)return "ALL WEAPONS";
+        return "PLAYER EFFECT";
+    }
     clearscope bool Active(int type){return Kind==type && Remaining>0;}
     void EndPower()
     {
+        TuinBonusFeedback.ClearPower(Owner);
         if(Owner)
         {
             if(AppliedSpeed>0)Owner.Speed/=AppliedSpeed;
@@ -48,6 +58,16 @@ class TuinSpherePower : Inventory
         }
         if(Kind>20 && Owner.Health<100)Owner.GiveBody(100,100);
         if(Kind==1)Owner.GiveInventoryType('TuinSphereVeil');
+        // Always-on combat bonuses are visible for their actual power lifetime.
+        // Conditional bonuses announce only when their condition is met.
+        if(Kind==2 || Kind==21 || Kind==22 || Kind==26)
+            TuinBonusFeedback.Show(Owner,"power_damage",PowerName(Kind),Kind==2?20:Kind==21?200:Kind==22?35:25,"% DMG",Remaining,true,false,AttackScope(Kind));
+        if(Kind==3)TuinBonusFeedback.Show(Owner,"power_speed",PowerName(Kind),20,"% SPEED",Remaining,true);
+        if(Kind==4 || Kind==26 || Kind==29)
+            TuinBonusFeedback.Show(Owner,"power_defense",PowerName(Kind),Kind==4?15:Kind==26?20:25,"% RESIST",Remaining,true);
+        if(Kind==17 || Kind==31)
+            TuinBonusFeedback.Show(Owner,"power_crit",PowerName(Kind),Kind==17?10:20,"% CRIT",Remaining,true,false,"ALL WEAPONS / WITHIN CAP");
+        if(Kind==27)TuinBonusFeedback.Show(Owner,"power_rate",PowerName(Kind),35,"% FIRE RATE",Remaining,true,false,"GUNS / WITHIN CAP");
         let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
         if(h)h.SetLootNotification(Owner.PlayerNumber(),PowerName(Kind).." / 60 SECONDS",2);
         Owner.A_StartSound("misc/p_pkup",CHAN_ITEM);
@@ -75,6 +95,9 @@ class TuinSpherePower : Inventory
         if(g.Active(33) && g.RageTics>0)factor=1.3;
         if(g.Active(34) && pawn.Health*100<pawn.GetMaxHealth(true)*30)factor=1.35;
         if(g.Active(36) && g.RushTics>0)factor=1.3;
+        if(factor>1.)TuinBonusFeedback.Show(pawn,"power_damage",PowerName(g.Kind),int((factor-1)*100+.5),"% DMG",
+            min(g.Remaining,g.Active(36)?g.RushTics:g.Active(33)?g.RageTics:
+                g.Active(2) || g.Active(21) || g.Active(22) || g.Active(26)?g.Remaining:70),false,false,AttackScope(g.Kind));
         return factor==1.?damage:max(1,int(damage*factor+.5));
     }
     static int Defend(Actor pawn,int damage,Name type,int flags,Actor inflictor,Actor source)
@@ -98,6 +121,7 @@ class TuinSpherePower : Inventory
             bool previous=h?h.ApplyingBonusDamage:false;
             if(h)h.ApplyingBonusDamage=true;
             source.DamageMobj(pawn,pawn,max(1,int(damage*(g.Kind==35?.4:.2)+.5)),'TuinSphereThorns',DMG_FORCED);
+            TuinBonusFeedback.Show(pawn,"power_reflect",PowerName(g.Kind),g.Kind==35?40:20,"% REFLECT");
             if(h)h.ApplyingBonusDamage=previous;
         }
         damage=max(1,int(damage*factor+.5));
@@ -109,24 +133,32 @@ class TuinSpherePower : Inventory
             {
                 if(armor)armor.Amount=0;
                 g.EndPower();pawn.A_Log("PHOENIX / FATAL HIT SURVIVED");
+                TuinBonusFeedback.Show(pawn,"saved", "PHOENIX",1,"HP SAVED",105,true);
                 return max(0,pawn.Health-1);
             }
         }
+        if(factor<1.)TuinBonusFeedback.Show(pawn,"power_defense",PowerName(g.Kind),int((1-factor)*100+.5),"% RESIST",
+            g.Active(4) || g.Active(26) || g.Active(29)?g.Remaining:70);
         return damage;
     }
     static int Coins(Actor pawn,int amount)
     {
         let g=Get(pawn);if(!g || !g.Active(8))return amount;
         int extra=amount*25+g.CoinRemainder;g.CoinRemainder=extra%100;
+        TuinBonusFeedback.Show(pawn,"power_coins",PowerName(g.Kind),extra/100,"COINS",70,true,true);
         return amount+extra/100;
     }
     static void Kill(Actor pawn)
     {
         let g=Get(pawn);if(!g || pawn.Health<=0)return;
+        int health=pawn.Health,armor=TuinBonusFeedback.Armor(pawn);
         if(g.Active(7))pawn.GiveBody(3,pawn.GetMaxHealth(true));
-        if(g.Active(18))g.RushTics=4*35;
+        if(g.Active(18))
+        {g.RushTics=4*35;TuinBonusFeedback.Show(pawn,"power_speed",PowerName(g.Kind),25,"% SPEED",min(g.Remaining,g.RushTics),true);}
         if(g.Active(30)){pawn.GiveBody(5,pawn.GetMaxHealth(true));pawn.GiveInventory('TuinSphereArmorPoint',2);}
-        if(g.Active(36))g.RushTics=5*35;
+        if(g.Active(36))
+        {g.RushTics=5*35;TuinBonusFeedback.Show(pawn,"power_damage",PowerName(g.Kind),30,"% DMG",min(g.Remaining,g.RushTics),true,false,AttackScope(g.Kind));}
+        TuinBonusFeedback.Gains(pawn,"power_kill",PowerName(g.Kind),health,armor);
     }
     void PollUse(bool down,bool blocked)
     {
@@ -156,6 +188,9 @@ class TuinSpherePower : Inventory
         if(Owner.Health<=0){EndPower();return;}
         if(--Remaining<=0){Owner.A_Log(PowerName(Kind).." / EXPIRED");EndPower();return;}
         Clock++;
+        int health=Owner.Health,armor=TuinBonusFeedback.Armor(Owner);
+        if((Active(11) || Active(34)) && Owner.Health*100<Owner.GetMaxHealth(true)*30)
+            TuinBonusFeedback.Show(Owner,"power_damage",PowerName(Kind),Kind==34?35:25,"% DMG",min(Remaining,2),false,false,AttackScope(Kind));
         double speed=Active(3)?1.20:Active(18) && RushTics>0?1.25:1.;
         Owner.Speed=Owner.Speed/(AppliedSpeed>0?AppliedSpeed:1.)*speed;AppliedSpeed=speed;
         if(RushTics>0)RushTics--;
@@ -168,8 +203,11 @@ class TuinSpherePower : Inventory
             let weapon=Owner.player.ReadyWeapon;
             let ammo=weapon.AmmoType1?Ammo(Owner.FindInventory(weapon.AmmoType1)):null;
             int amount=ammo is 'Clip'?10:ammo is 'Shell'?2:ammo is 'Cell'?10:ammo is 'ID24Fuel'?5:1;
-            if(ammo)ammo.Amount=min(ammo.MaxAmount,ammo.Amount+amount);
+            if(ammo)
+            {int before=ammo.Amount;ammo.Amount=min(ammo.MaxAmount,ammo.Amount+amount);
+                TuinBonusFeedback.Show(Owner,"power_ammo",PowerName(Kind),ammo.Amount-before,"AMMO",70,true,true);}
         }
+        TuinBonusFeedback.Gains(Owner,"power_regen",PowerName(Kind),health,armor);
     }
     ui static void Draw(Actor pawn,double frac)
     {
@@ -180,6 +218,7 @@ class TuinSpherePower : Inventory
         {
             String active=String.Format("%s / %dS",PowerName(g.Kind),(g.Remaining+34)/35);
             Screen.DrawText(f,Font.CR_CYAN,w*.56,h*.86,active,DTA_ScaleX,1.3*s,DTA_ScaleY,1.3*s);
+            Screen.DrawText(f,Font.CR_WHITE,w*.56,h*.86+14*s,AttackScope(g.Kind),DTA_ScaleX,1.05*s,DTA_ScaleY,1.05*s);
         }
         if(!g.Focus)return;
         double x=w*.53,y=h*.58;
@@ -187,7 +226,7 @@ class TuinSpherePower : Inventory
         TuinWeaponTraits.FluidText(f,g.Focus.Kind>20?Font.CR_ORANGE:Font.CR_CYAN,x,y,PowerName(g.Focus.Kind)..(g.Focus.Kind>20?" BERSERK":" SPHERE"),1.8*s,w*.39,false,true,false,2);
         String text=Description(g.Focus.Kind);double ts=min(1.2*s,w*.39/max(1,f.StringWidth(text)));
         Screen.DrawText(f,Font.CR_WHITE,x,y+28*s,text,DTA_ScaleX,ts,DTA_ScaleY,ts);
-        Screen.DrawText(f,Font.CR_GOLD,x,y+50*s,"60 SECONDS / ONE PICKUP POWER AT A TIME",DTA_ScaleX,1.05*s,DTA_ScaleY,1.05*s);
+        Screen.DrawText(f,Font.CR_GOLD,x,y+50*s,"60 SECONDS / "..AttackScope(g.Focus.Kind),DTA_ScaleX,1.05*s,DTA_ScaleY,1.05*s);
         String old=g.Remaining>0?String.Format("REPLACES %s / %dS LEFT",PowerName(g.Kind),(g.Remaining+34)/35):"NO SPHERE POWER ACTIVE";
         Screen.DrawText(f,Font.CR_GRAY,x,y+72*s,old,DTA_ScaleX,1.05*s,DTA_ScaleY,1.05*s);
         Screen.DrawText(f,Font.CR_CYAN,x,y+100*s,"HOLD USE [E] 3 SECONDS TO ACTIVATE",DTA_ScaleX,1.2*s,DTA_ScaleY,1.2*s);

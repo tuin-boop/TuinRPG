@@ -204,6 +204,8 @@ class TuinDifficultySettings : TuinModernSettings
     {
         PublicMenu=true;Heading=TuinRun.Active()?"HELL'S GAMBIT / HARD LOCKED":"TUIN RPG / DIFFICULTY";
         Add(0,"DIFFICULTY","tuin_difficulty",0,3,1,"EASY|NORMAL|HARD|CRAZY");
+        Add(0,"COMPANION","tuin_companion",0,1,1,"OFF|ON");
+        Add(0,"COMPANION MOVEMENT","blnk_closefollow",0,1,1,"ORIGINAL ROAMING|ORIGINAL CLOSE FOLLOW");
         Add(4,"ADVANCED SETTINGS / PASSWORD");
     }
 }

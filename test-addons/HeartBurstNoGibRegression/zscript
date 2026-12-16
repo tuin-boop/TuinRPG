@@ -1,0 +1,56 @@
+version "4.10"
+class TuinHeartBurstNoGibRegression : EventHandler
+{
+ int Checks,Failures;Array<int> Shots;TuinHeartCompanion Girl;Actor Target;
+ void Check(String title,bool ok){Checks++;if(!ok)Failures++;Console.Printf("BURST %s: %s",ok?"PASS":"FAIL",title);}
+ Actor Victim(Actor pawn)
+ {
+  let v=Actor.Spawn('ZombieMan',(208,128,0),NO_REPLACE);
+  let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));h.InitializeMonster(v);let md=h.GetMonsterData(v);
+  md.MonsterRarity=0;md.AffixFlags=0;md.OriginalMaxHealth=20;md.ScaledMaxHealth=20;md.WardTics=0;
+  v.A_SetHealth(20);v.bDONTTHRUST=true;v.SetState(v.SpawnState);v.Tics=-1;return v;
+ }
+ void Equip(Actor pawn,class<Weapon> kind)
+ {kind=(class<Weapon>)(Actor.GetReplacement(kind));pawn.GiveInventoryType(kind);pawn.player.ReadyWeapon=Weapon(pawn.FindInventory(kind));}
+ override void WorldTick()
+ {
+  Actor pawn=players[0].mo;if(!pawn)return;
+  let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+  if(level.time==35)
+  {
+   pawn.bINVULNERABLE=true;TuinRPGHandler.GetPlayerData(pawn).ClearWeaponVariants();pawn.SetOrigin((96,128,0),false);pawn.Angle=0;pawn.Pitch=0;
+   Weapon original=pawn.player.ReadyWeapon;
+   Equip(pawn,'Chaingun');Actor victim=Victim(pawn);
+   pawn.LineAttack(0,512,0,1000,'Normal','BulletPuff');
+   Check("real chaingun overkill still kills",victim.Health<=0);
+   Check("chaingun uses normal death despite extreme overkill",victim.Health<victim.GetGibHealth() && !victim.CurState.InStateSequence(victim.FindState('Death.Extreme')));
+   victim.Destroy();
+   Equip(pawn,'Shotgun');victim=Victim(pawn);pawn.LineAttack(0,512,0,1000,'Normal','BulletPuff');
+   Check("shotgun can still gib with same puff",victim.Health<=0 && victim.CurState.InStateSequence(victim.FindState('Death.Extreme')));victim.Destroy();
+   Equip(pawn,'RocketLauncher');let rocket=Actor.Spawn('Rocket',pawn.Pos+(0,0,500),NO_REPLACE);rocket.target=pawn;TuinWeaponTraits.Stamp(rocket);
+   Equip(pawn,'Chaingun');TuinRPGHandler.PreventChaingunGibs(pawn,rocket,'Normal');Check("switching to chaingun does not change rockets",!rocket.bNOEXTREMEDEATH);rocket.Destroy();
+   pawn.player.ReadyWeapon=original;
+   let heart=Actor.Spawn('TuinCompanionHeart',pawn.Pos+(0,0,500),NO_REPLACE);
+   bool bounds=true;int low=100,high=0;
+   for(int i=0;i<1000;i++){int damage=heart.GetMissileDamage(7,1);low=min(low,damage);high=max(high,damage);if(damage<20 || damage>40)bounds=false;}
+   Check("one thousand heart rolls stay in flat twenty to forty range",bounds && low==20 && high==40);heart.Destroy();
+   let it=ThinkerIterator.Create('TuinHeartCompanion');Girl=TuinHeartCompanion(it.Next());
+   if(Girl)
+   {
+    Girl.SetOrigin((96,192,0),false);pawn.SetOrigin((96,64,0),false);
+    Target=Actor.Spawn('DoomImp',(208,192,0),NO_REPLACE);h.InitializeMonster(Target);let md=h.GetMonsterData(Target);md.MonsterRarity=0;md.AffixFlags=0;md.ScaledMaxHealth=10000;
+    Target.A_SetHealth(10000);Target.bDORMANT=false;Target.bDONTTHRUST=true;Target.SetState(Target.SpawnState);Target.Tics=-1;
+    Girl.target=Target;Girl.NextTargetScan=10000;Shots.Clear();Girl.SetStateLabel('Missile');
+   }
+  }
+  if(level.time==63)
+  {
+   bool cadence=Shots.Size()==4;for(int i=1;i<int(Shots.Size());i++)if(Shots[i]-Shots[i-1]!=6)cadence=false;
+   Check("four heart burst uses half plasma six tick cadence",cadence);
+   Check("heart burst pause is active",Girl && Girl.Tics>0);
+   Console.Printf("BURST COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+  }
+ }
+ override void WorldThingSpawned(WorldEvent e)
+ {if(Girl && e.Thing is 'TuinCompanionHeart')Shots.Push(level.time);}
+}

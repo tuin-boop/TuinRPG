@@ -212,6 +212,8 @@ class TuinEquipment : Inventory
     {
         LastHurt=level.time;PhantomUntil=level.time+Value(3*35,Rarity[0]);
         for(int i=1;i<4;i++)Durability[i]=max(0,Durability[i]-max(1,(damage+3)/4));
+        if(Active(0,11))TuinBonusFeedback.Show(Owner,"gear_speed",ItemName(0,11),Value(15,Rarity[0]),"% SPEED",Value(3*35,Rarity[0]),true);
+        if(Active(1,5))TuinBonusFeedback.Show(Owner,"boot_speed",ItemName(1,5),Value(20,Rarity[1]),"% SPEED",Value(70,Rarity[1]),true);
     }
     static int Defend(Actor pawn,int damage,Name type,int flags,Actor inflictor,Actor source)
     {
@@ -234,14 +236,18 @@ class TuinEquipment : Inventory
             if(g.Kind[0]==4 && poison)factor*=1-min(75,Value(50,tier))*.01;
             if(g.Kind[0]==5 && blast)factor*=1-Value(25,tier)*.01;
             if(g.Kind[0]==6 && energy)factor*=1-Value(25,tier)*.01;
-            if(g.Kind[0]==7 && melee && type!='TuinThorns')source.DamageMobj(pawn,pawn,max(1,int(damage*.20*Power(tier)+.5)),'TuinThorns');
+            if(g.Kind[0]==7 && melee && type!='TuinThorns')
+            {source.DamageMobj(pawn,pawn,max(1,int(damage*.20*Power(tier)+.5)),'TuinThorns');
+                TuinBonusFeedback.Show(pawn,"gear_reflect","THORNS",Value(20,tier),"% REFLECT");}
             if(g.Kind[0]==14 && melee)
             {
                 let slow=TuinGearSlow(source.GiveInventoryType('TuinGearSlow'));
                 if(slow)slow.TimeLeft=Value(70,tier);
+                TuinBonusFeedback.Show(pawn,"gear_frost","FROSTGUARD",35,"% SLOW",70,true,false,"ATTACKER SLOWED");
             }
             if(g.Kind[0]==19 && level.time>=g.ShieldReady)
-            {damage=max(0,damage-Value(15,tier));g.ShieldReady=level.time+Interval(20,tier)*35;}
+            {TuinBonusFeedback.Show(pawn,"gear_shield","AEGIS",min(damage,Value(15,tier)),"BLOCKED",70,true);
+                damage=max(0,damage-Value(15,tier));g.ShieldReady=level.time+Interval(20,tier)*35;}
         }
         if(g.Active(1,6) && poison)factor*=1-Value(20,g.Rarity[1])*.01;
         if(g.Kind[3]>0 && g.Durability[3]>0)
@@ -252,6 +258,7 @@ class TuinEquipment : Inventory
             if(g.Active(3,6) && poison)factor*=1-Value(15,g.Rarity[3])*.01;
         }
         if(level.time<g.BastionUntil)factor*=1-max(.25,g.BastionReduction);
+        if(factor<1.)TuinBonusFeedback.Show(pawn,"gear_resist","EQUIPMENT",int((1-factor)*100+.5),"% RESIST");
         damage=int(damage*factor+.5);
         if(armor && g.Kind[0]==15)
         {
@@ -263,6 +270,7 @@ class TuinEquipment : Inventory
                 if(protection)protection.Amount=0;
                 damage=max(0,pawn.Health-1);g.Durability[0]=0;g.Kind[0]=0;
                 pawn.A_Log("SECOND CHANCE - ARMOR SHATTERED");
+                TuinBonusFeedback.Show(pawn,"saved","SECOND CHANCE",1,"HP SAVED",105,true);
             }
         }
         return damage;
@@ -286,20 +294,28 @@ class TuinEquipment : Inventory
             else if(g.DuelTime!=level.time)g.DuelStacks=min(5,g.DuelStacks+1);
             int duelTier=max(g.Active(0,18)?g.Rarity[0]:0,g.Active(2,5)?g.Rarity[2]:0);
             g.DuelTime=level.time;factor+=g.DuelStacks*.02*Power(duelTier);
+            TuinBonusFeedback.Show(source,"gear_duel","GEAR DUELIST",int(g.DuelStacks*2*Power(duelTier)+.5),"% DMG",70,false,false,"ALL WEAPONS");
         }
+        if(g.Active(0,13) && source.Health*100<source.GetMaxHealth(true)*30)
+            TuinBonusFeedback.Show(source,"gear_berserk","BERSERKER ARMOR",Value(15,g.Rarity[0]),"% DMG",70,false,false,"ALL WEAPONS");
+        if(full && (g.Active(0,17) || g.Active(2,2)))
+            TuinBonusFeedback.Show(source,"gear_hunt","HUNTER",(g.Active(0,17)?Value(15,g.Rarity[0]):0)+(g.Active(2,2)?Value(10,g.Rarity[2]):0),"% DMG",70,false,false,"ALL WEAPONS");
         return max(1,int(damage*factor+.5));
     }
     static void Kill(Actor source)
     {
         let g=Get(source);if(!g || source.Health<=0)return;
+        int before=source.Health;
         int heal=(g.Active(0,8)?Value(2,g.Rarity[0]):0)+(g.Active(2,3)?Value(1,g.Rarity[2]):0);
         if(heal>0 && source.Health<source.GetMaxHealth(true))source.GiveBody(heal,source.GetMaxHealth(true));
+        TuinBonusFeedback.Show(source,"gear_kill_heal","VAMPIRIC GEAR",source.Health-before,"HP",70,true,true);
     }
     static int Coins(Actor pawn,int amount)
     {
         let g=Get(pawn);if(!g)return amount;
         int percent=(g.Active(0,10)?Value(15,g.Rarity[0]):0)+(g.Active(1,4)?Value(5,g.Rarity[1]):0)+(g.Active(2,4)?Value(10,g.Rarity[2]):0)+(g.Active(3,4)?Value(5,g.Rarity[3]):0);
         int value=amount*percent+g.CoinRemainder;g.CoinRemainder=value%100;
+        TuinBonusFeedback.Show(pawn,"gear_coins","PROSPECTOR",value/100,"COINS",70,true,true);
         return amount+value/100;
     }
     void CheckAmmoPickups()
@@ -324,6 +340,7 @@ class TuinEquipment : Inventory
             {
                 int bonus=gained*percent+AmmoRemainder;AmmoRemainder=bonus%100;
                 item.Amount=min(item.MaxAmount,item.Amount+bonus/100);
+                TuinBonusFeedback.Show(Owner,"gear_ammo","SCAVENGER",max(0,item.Amount-AmmoAmounts[index]-gained),"AMMO",70,true,true);
             }
             AmmoAmounts[index]=item.Amount;
         }
@@ -361,7 +378,8 @@ class TuinEquipment : Inventory
         {
             int remaining=armor?armor.Amount:0;
             if(remaining<=0 && Durability[0]>0 && Kind[0]==20 && level.time>=BastionReady)
-            {BastionUntil=level.time+Value(140,Rarity[0]);BastionReady=level.time+Interval(60,Rarity[0])*35;BastionReduction=.25*Power(Rarity[0]);Owner.A_Log("LAST BASTION");}
+            {BastionUntil=level.time+Value(140,Rarity[0]);BastionReady=level.time+Interval(60,Rarity[0])*35;BastionReduction=.25*Power(Rarity[0]);Owner.A_Log("LAST BASTION");
+                TuinBonusFeedback.Show(Owner,"gear_bastion","LAST BASTION",int(BastionReduction*100+.5),"% RESIST",BastionUntil-level.time,true);}
             if(armor && remaining>0 && armor.ArmorType!='TuinGearArmor')Kind[0]=0;
             Durability[0]=remaining;
             if(remaining<=0)Kind[0]=0;
@@ -386,11 +404,13 @@ class TuinEquipment : Inventory
         if(Owner.Health<=0)return;
         if(++HealClock%35==0)
         {
+            int health=Owner.Health,points=TuinBonusFeedback.Armor(Owner);
             if(Active(0,2) && HealClock%(Interval(5,Rarity[0])*35)==0 && Owner.Health<Owner.GetMaxHealth(true))Owner.GiveBody(1,Owner.GetMaxHealth(true));
             if(Active(1,3) && HealClock%(Interval(10,Rarity[1])*35)==0 && Owner.Health<Owner.GetMaxHealth(true))Owner.GiveBody(1,Owner.GetMaxHealth(true));
             if(Active(3,3) && HealClock%(Interval(10,Rarity[3])*35)==0 && Owner.Health<Owner.GetMaxHealth(true))Owner.GiveBody(1,Owner.GetMaxHealth(true));
             if(Active(0,16) && level.time-LastHurt>=Interval(8,Rarity[0])*35 && armor.Amount<Value(50,Rarity[0]))
             {armor.Amount=min(Value(50,Rarity[0]),armor.Amount+Value(1,Rarity[0]));Durability[0]=armor.Amount;}
+            TuinBonusFeedback.Gains(Owner,"gear_regen","REGENERATION",health,points);
         }
         CheckAmmoPickups();
     }

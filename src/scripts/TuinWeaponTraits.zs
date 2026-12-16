@@ -253,6 +253,7 @@ class TuinWeaponTraits : Object play
         {
             int amount = cap > data.TraitGuardCap ? cap - currentArmor : min(cap - currentArmor, max(1, cap / 5));
             pawn.GiveInventory('TuinGuardArmorBonus', amount);
+            TuinBonusFeedback.Show(pawn,"trait_guard","GUARD",TuinBonusFeedback.Armor(pawn)-currentArmor,"ARMOR",70,true,true);
         }
         data.TraitGuardCap = cap;
         armor = BasicArmor(pawn.FindInventory('BasicArmor'));
@@ -269,7 +270,9 @@ class TuinWeaponTraits : Object play
     {
         if (!data || !data.Owner || data.Owner.Health <= 0 || data.LifeRevivePending) return;
         int cap = max(1, data.Owner.GetMaxHealth(true) - data.AppliedLifeEssenceOverhealth);
-        if (data.Owner.Health < cap) data.Owner.A_SetHealth(min(cap, data.Owner.Health + amount));
+        if (data.Owner.Health < cap)
+        {int before=data.Owner.Health;data.Owner.A_SetHealth(min(cap, data.Owner.Health + amount));
+            TuinBonusFeedback.Show(data.Owner,"trait_heal","RECOVERY",data.Owner.Health-before,"HP",70,true,true);}
     }
     static void UpdateNewTraits(TuinPlayerData data)
     {
@@ -306,7 +309,8 @@ class TuinWeaponTraits : Object play
         class<Ammo> kind = weapon.AmmoType1;
         if (!kind || weapon.AmmoUse1 <= 0) return;
         let ammo = Ammo(pawn.FindInventory(kind));
-        if (ammo && ammo.Amount < ammo.MaxAmount / 4) ammo.Amount++;
+        if (ammo && ammo.Amount < ammo.MaxAmount / 4)
+        {ammo.Amount++;TuinBonusFeedback.Show(pawn,"trait_ammo","QUARTERMASTER",1,"AMMO",70,true,true);}
     }
     static int Defend(TuinPlayerData data, int damage, Name damageType, int flags)
     {
@@ -316,7 +320,10 @@ class TuinWeaponTraits : Object play
         if (flags & DMG_FORCED) return damage;
         int bulwark = Strength(data, 11);
         if (bulwark && data.TraitStill >= 70)
+        {
             damage = max(1, int(damage * (1.0 - (5 + bulwark * 3) * 0.01)));
+            TuinBonusFeedback.Show(data.Owner,"trait_bulwark","BULWARK",5+bulwark*3,"% RESIST");
+        }
         // BasicArmor absorbs damage once, through the engine's normal armor path.
         data.TraitHurtDelay = 175;
         if (Strength(data, 10)) data.TraitAvenger = 175;
@@ -385,10 +392,16 @@ class TuinWeaponTraits : Object play
             if (player >= 0 && player < 8 && monster.Owner.Health >= monster.ScaledMaxHealth)
                 monster.TraitHunterHitTime[player] = level.Time + 1;
             if (player >= 0 && player < 8 && monster.TraitHunterHitTime[player] == level.Time + 1)
+            {
                 factor *= 1.0 + (20 + (t - 1) * 30 / 4) * 0.01;
+                TuinBonusFeedback.Show(source,"trait_hunter","HUNTER",20+(t-1)*30/4,"% DMG",70,false,false,"FIRING WEAPON");
+            }
         }
         if ((flags & Bit(4)) && monster.Owner.Health * 4 <= monster.ScaledMaxHealth)
+        {
             factor *= 1.0 + (15 + t * 10) * 0.01;
+            TuinBonusFeedback.Show(source,"trait_execution","EXECUTIONER",15+t*10,"% DMG",70,false,false,"FIRING WEAPON");
+        }
         if (flags & Bit(7))
         {
             if (data.TraitDuelTarget != monster.Owner || level.Time - data.TraitDuelTime >= 3 * 35)
@@ -441,7 +454,9 @@ class TuinWeaponTraits : Object play
             {
                 bool primary = weapon.AmmoType1 && weapon.AmmoUse1 > 0;
                 let ammo = Ammo(source.FindInventory(primary ? weapon.AmmoType1 : weapon.AmmoType2));
-                if (ammo) ammo.Amount = min(ammo.MaxAmount, ammo.Amount + max(1, primary ? weapon.AmmoUse1 : weapon.AmmoUse2));
+                if (ammo)
+                {int before=ammo.Amount;ammo.Amount = min(ammo.MaxAmount, ammo.Amount + max(1, primary ? weapon.AmmoUse1 : weapon.AmmoUse2));
+                    TuinBonusFeedback.Show(source,"trait_refund","SCAVENGER",ammo.Amount-before,"AMMO",70,true,true);}
             }
         }
     }

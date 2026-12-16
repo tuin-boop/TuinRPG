@@ -23,6 +23,7 @@ class TuinMarineTeleport : Object play
 }
 class TuinMarinePursuit : Object play
 {
+    static int HealthForLevel(int playerLevel){return 200+100*max(0,playerLevel-1);}
     Array<TuinMarineNode> Nodes;
     Array<TuinMarineUse> Uses;
     Array<TuinMarineTeleport> Teleports;
@@ -306,10 +307,10 @@ class TuinMarinePursuit : Object play
         int progress=max(1,h.HighestActivePlayerLevel());
         if(md)
         {
-            md.MonsterLevel=progress;md.MonsterRarity=3;md.OriginalMaxHealth=700;
-            md.ScaledMaxHealth=700+progress*30;md.DamageMultiplier=1.+min(1.,progress*.02);
+            md.MonsterLevel=progress;md.MonsterRarity=3;md.OriginalMaxHealth=200;
+            md.ScaledMaxHealth=HealthForLevel(progress);md.DamageMultiplier=1.+min(1.,progress*.02);
             md.AffixFlags=0;md.XPValue=150+progress*8;md.GeneratedName="EVIL MARINE / "..marine.ColorName();
-            md.ResetSignatureAttack();marine.A_SetHealth(md.ScaledMaxHealth);
+            md.ResetSignatureAttack();marine.A_SetHealth(md.ScaledMaxHealth);marine.HealthRuleVersion=1;
         }
         Actor.Spawn('TeleportFog',marine.Pos,ALLOW_REPLACE);marine.A_StartSound("misc/teleport",CHAN_BODY);
         Spawned++;return true;
@@ -347,6 +348,14 @@ class TuinMarinePursuit : Object play
 
 class TuinEvilMarine : ScriptedMarine
 {
+    int HealthRuleVersion;
+    void ApplyCurrentHealthRule(TuinRPGHandler handler)
+    {
+        let md=handler.GetMonsterData(self);if(!md || HealthRuleVersion>0)return;
+        int maximum=TuinMarinePursuit.HealthForLevel(handler.HighestActivePlayerLevel());
+        int hp=max(1,int(Health*double(maximum)/max(1,md.ScaledMaxHealth)+.5));
+        md.OriginalMaxHealth=200;md.ScaledMaxHealth=maximum;A_SetHealth(min(maximum,hp));HealthRuleVersion=1;
+    }
     Actor Quarry;
     int Loadout,ColorChoice,FireCooldown,Repath,PathAt,UseCooldown,StuckTicks,RecoveryCooldown,RecoveryAttempts;
     Vector3 ProgressOrigin;
@@ -406,6 +415,7 @@ class TuinEvilMarine : ScriptedMarine
     {
         Super.Tick();if(Health<=0)return;
         let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));let routes=h?h.MarinePursuit:null;
+        if(h && HealthRuleVersion==0)ApplyCurrentHealthRule(h);
         if(!Quarry || Quarry.Health<=0)
             for(int p=0;p<8;p++)if(playerInGame[p] && players[p].mo && players[p].mo.Health>0){Quarry=players[p].mo;break;}
         if(!Quarry || Quarry.Health<=0 || !routes)return;
@@ -471,7 +481,7 @@ class TuinEvilMarine : ScriptedMarine
     }
     Default
     {
-        Health 700;Speed 8;Radius 16;Height 56;PainChance 32;Mass 150;
+        Health 200;Speed 8;Radius 16;Height 56;PainChance 32;Mass 150;
         Tag "Evil Marine";Species "TuinEvilMarine";
         +CANUSEWALLS +CANPUSHWALLS +CANJUMP +INTERPOLATEANGLES
         -FRIENDLY -COUNTKILL

@@ -1,0 +1,34 @@
+version "4.10"
+class TuinCompanionRegression : EventHandler
+{
+ NNR_JohnMarine Buddy; Actor Dummy; Vector3 Start; int Before; int Failures;
+ void Check(String label,bool ok){if(!ok)Failures++;Console.Printf("ORIGINAL COMPANION %s: %s",ok?"PASS":"FAIL",label);}
+ override void WorldTick()
+ {
+  Actor pawn=players[0].mo;if(!pawn)return;
+  if(level.time==35)
+  {
+   let it=ThinkerIterator.Create('NNR_JohnMarine');Buddy=NNR_JohnMarine(it.Next());
+   Check("original actor spawned",Buddy!=null);if(!Buddy)return;
+   pawn.bINVULNERABLE=true;Start=Buddy.Pos;pawn.SetOrigin((208,128,0),false);
+   Check("all original weapon states present",Buddy.FindState('DKVenom') && Buddy.FindState('Shotgun') && Buddy.FindState('SuperShotgun') && Buddy.FindState('Chaingun') && Buddy.FindState('Rocket') && Buddy.FindState('Plasma') && Buddy.FindState('BFG'));
+  }
+  if(level.time==90 && Buddy)
+  {
+   Check("original AI physically moves behind player",(Buddy.Pos-Start).Length()>8);
+   pawn.SetOrigin((96,64,0),false);Buddy.SetOrigin((96,128,0),false);
+   Dummy=Actor.Spawn('DoomImp',(208,128,0),NO_REPLACE);
+   let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));h.InitializeMonster(Dummy);
+   let md=TuinRPGHandler.GetMonsterData(Dummy);md.MonsterRarity=0;md.AffixFlags=0;md.ScaledMaxHealth=10000;md.WardTics=0;
+   Dummy.A_SetHealth(10000);Dummy.bDORMANT=false;Dummy.bBUDDHA=true;Dummy.bDONTTHRUST=true;Dummy.SetState(Dummy.SpawnState);Dummy.Tics=-1;
+   Buddy.target=Dummy;Buddy.NextTargetScan=10000;Buddy.SetStateLabel('Shotgun');Before=Dummy.Health;
+  }
+  if(level.time==105 && Buddy)
+  {Buddy.SetStateLabel('SuperShotgun');}
+  if(level.time==120 && Buddy)
+  {Check("original shotgun attacks actually damage monster",Dummy.Health<Before);Buddy.SetStateLabel('DKVenom');}
+  if(level.time==150 && Buddy)TuinRPGHandler.SetServerInt('tuin_companion',0);
+  if(level.time==160)
+  {let it=ThinkerIterator.Create('NNR_JohnMarine');Check("option removes imported companion",it.Next()==null);Console.Printf("ORIGINAL COMPANION COMPLETE: %d FAILURES",Failures);}
+ }
+}

@@ -1,0 +1,49 @@
+version "4.10"
+class TuinBonusSpamRegression : EventHandler
+{
+    int Checks,Failures,GainSerial,ResistSerial;
+    void Check(String label,bool ok)
+    {Checks++;if(!ok)Failures++;Console.Printf("SPAM %s: %s",ok?"PASS":"FAIL",label);}
+    clearscope TuinBonusNotice Find(String key)
+    {
+        let feed=TuinBonusFeedback.Get(players[0].mo);
+        if(feed)for(int i=0;i<int(feed.Notices.Size());i++)if(feed.Notices[i].Key==key)return feed.Notices[i];return null;
+    }
+    override void WorldTick()
+    {
+        Actor pawn=players[0].mo;if(!pawn)return;
+        if(level.time==35)
+        {
+            TuinRPGHandler(EventHandler.Find('TuinRPGHandler')).SetServerInt('tuin_director_enabled',0);pawn.bINVULNERABLE=true;
+            for(int i=0;i<100;i++)TuinBonusFeedback.Show(pawn,"leech","LIFE LEECH",1,"HP",70,true,true);
+            TuinBonusFeedback.Show(pawn,"regen_hp","REGEN",2,"HP",70,true,true);
+            Check("one hundred leech ticks and regeneration merge into one hidden batch",Find("sustain_HP").PendingValue==102 && Find("sustain_HP").Serial==0 && TuinBonusFeedback.Get(pawn).Notices.Size()==1);
+            TuinBonusFeedback.Show(pawn,"regen_armor","REGEN",1,"ARMOR",70,true,true);
+            TuinBonusFeedback.Show(pawn,"gear_resist","EQUIPMENT",10,"% RESIST");ResistSerial=Find("gear_resist").Serial;
+            for(int i=0;i<100;i++)TuinBonusFeedback.Show(pawn,"gear_resist","EQUIPMENT",12,"% RESIST",70,true);
+            Check("routine resistance does not pulse for every hit",Find("gear_resist").Serial==ResistSerial);
+            TuinBonusFeedback.Show(pawn,"power_damage","LAST LAUGH",30,"% DMG",175,true,false,"ALL WEAPONS");
+            Check("important kill bonus stays immediate",Find("power_damage").Value==30 && !Find("power_damage").Quiet);
+        }
+        if(level.time==106)
+        {
+            Check("batch displays exact total once",Find("sustain_HP").Value==102 && Find("sustain_HP").PendingValue==0 && Find("sustain_HP").Serial==1 && Find("sustain_HP").Quiet);
+            GainSerial=Find("sustain_HP").Serial;
+            Check("one point armor tick stays quiet longer",Find("sustain_ARMOR").Serial==0);
+            for(int i=0;i<50;i++)TuinBonusFeedback.Show(pawn,"leech","LIFE LEECH",1,"HP",70,true,true);
+            Check("new hits do not change visible number or pulse",Find("sustain_HP").Value==102 && Find("sustain_HP").Serial==GainSerial && Find("sustain_HP").PendingValue==50);
+        }
+        if(level.time==175)Check("summary fades before next batch",Find("sustain_HP").ExpiresAt<level.time && Find("sustain_HP").Serial==GainSerial);
+        if(level.time==212)
+        {
+            Check("next batch contains only new gains",Find("sustain_HP").Value==50 && Find("sustain_HP").Serial==GainSerial+1);
+            Check("tiny armor gain eventually appears without being lost",Find("sustain_ARMOR").Value==1 && Find("sustain_ARMOR").Serial==1);
+        }
+        if(level.time==250)
+        {
+            TuinBonusFeedback.Show(pawn,"gear_resist","EQUIPMENT",12,"% RESIST");
+            Check("routine resistance can announce after cooldown",Find("gear_resist").Serial==ResistSerial+1);
+            Console.Printf("SPAM COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+        }
+    }
+}

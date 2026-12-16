@@ -1,0 +1,52 @@
+version "4.10"
+class TuinCompanionReactionRegression : EventHandler
+{
+ int Checks,Failures;ui bool Drew;TuinCompanionChatter Chat;
+ void Check(String title,bool ok){Checks++;if(!ok)Failures++;Console.Printf("REACTION %s: %s",ok?"PASS":"FAIL",title);}
+ override void WorldTick()
+ {
+  Actor pawn=players[0].mo;if(!pawn)return;
+  if(level.time==35)
+  {
+   pawn.bINVULNERABLE=true;Chat=TuinCompanionChatter(pawn.FindInventory('TuinCompanionChatter'));
+   Check("active companion has chatter state",Chat!=null);if(!Chat)return;
+   Chat.SyncMap();Chat.Events.Clear();Chat.EventMask=0;
+   bool lines=true;for(int kind=0;kind<8;kind++)for(int variant=0;variant<3;variant++)if(Chat.Reaction(kind,variant).Length()<10)lines=false;
+   Check("all eight milestones have three distinct reaction choices",lines);
+   let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+   int total=level.total_monsters,kills=level.killed_monsters,items=level.total_items,found=level.found_items,secrets=level.total_secrets,discovered=level.found_secrets;
+   level.total_monsters=level.killed_monsters=3;level.total_items=level.found_items=2;level.total_secrets=level.found_secrets=1;
+   for(int i=0;i<3;i++)h.CompletionAnnounced[i]=false;
+   h.UpdateCompletionMilestones();h.UpdateCompletionMilestones();
+   level.total_monsters=total;level.killed_monsters=kills;level.total_items=items;level.found_items=found;level.total_secrets=secrets;level.found_secrets=discovered;
+   Check("kills items and secrets queue once independently",Chat.Events.Size()==3 && Chat.Events[0]==0 && Chat.Events[1]==1 && Chat.Events[2]==2);
+   Chat.Events.Clear();Chat.EventMask=0;Chat.QueueEvent(4);
+   TuinRPGHandler(EventHandler.Find('TuinRPGHandler')).AnnounceMilestone(false);
+   Check("boss defeat uses real notification and cancels pending arrival",Chat.Events.Size()==1 && Chat.Events[0]==3);
+   Chat.QueueEvent(3);Check("duplicate boss event cannot flood queue",Chat.Events.Size()==1);
+   Chat.Say();Chat.QueueEvent(0);Check("important milestone smoothly fades idle chatter",Chat.MessageTicks==24 && !Chat.EventMessage);
+   Chat.Events.Clear();Chat.EventMask=0;Chat.MessageTicks=0;Chat.GapTicks=0;
+   Chat.QueueEvent(0);Chat.QueueEvent(1);Chat.QueueEvent(2);
+  }
+  if(level.time==38 && Chat)
+  {
+   Check("first event is displayed instead of idle dialogue",Chat.EventMessage && Chat.EventKind==0 && Chat.MessageTicks>270);
+   Check("other celebrations are retained",Chat.Events.Size()==2);
+   Chat.MessageTicks=1;
+  }
+  if(level.time==42 && Chat)Check("messages have breathing room",Chat.GapTicks>0 && Chat.MessageTicks==0);
+  if(level.time==115 && Chat)
+  {
+   Check("next queued celebration plays after gap",Chat.EventMessage && Chat.EventKind==1);
+   Chat.EventMap="PREVIOUS";Chat.SyncMap();
+   Check("new maps clear stale milestone queue",Chat.Events.Size()==0 && Chat.MessageTicks==0);
+   Console.Printf("REACTION COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+  }
+ }
+ override void RenderOverlay(RenderEvent e)
+ {
+  if(Drew || level.time<36 || !players[0].mo)return;
+  TuinCompanionChatter.Draw(players[0].mo,e.FracTic);Drew=true;
+  Console.Printf("REACTION UI PASS: milestone portrait dialogue draws safely");
+ }
+}

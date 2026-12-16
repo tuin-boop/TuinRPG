@@ -1,0 +1,103 @@
+version "4.10"
+class TuinBonusFeedbackRegression : EventHandler
+{
+    int Checks,Failures,FirstSerial,FirstExpiry;
+    ui int UIPhase;
+    ui TuinCombatHUD Preview;
+    Actor Victim;
+    clearscope static TuinBonusNotice Find(Actor pawn,String key)
+    {
+        let feed=TuinBonusFeedback.Get(pawn);
+        if(feed)for(int i=0;i<int(feed.Notices.Size());i++)if(feed.Notices[i].Key==key)return feed.Notices[i];
+        return null;
+    }
+    void Check(String label,bool ok)
+    {Checks++;if(!ok)Failures++;Console.Printf("BONUS %s: %s",ok?"PASS":"FAIL",label);}
+    void Equip(Actor pawn,class<Weapon> kind)
+    {
+        kind=(class<Weapon>)(Actor.GetReplacement(kind));pawn.GiveInventoryType(kind);
+        players[0].ReadyWeapon=Weapon(pawn.FindInventory(kind));
+    }
+    override void WorldTick()
+    {
+        Actor pawn=players[0].mo;if(!pawn)return;
+        let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+        let power=TuinSpherePower.Ensure(pawn);
+        if(level.time==35)
+        {
+            h.SetServerInt('tuin_director_enabled',0);TuinRPGHandler.GetPlayerData(pawn).ClearWeaponVariants();
+            Victim=Actor.Spawn('DoomImp',pawn.Pos+(80,0,0),NO_REPLACE);Victim.bDORMANT=true;
+            h.InitializeMonster(Victim);let md=TuinRPGHandler.GetMonsterData(Victim);md.ScaledMaxHealth=10000;Victim.A_SetHealth(10000);
+            Equip(pawn,'Pistol');power.ActivatePower(36);TuinSpherePower.Kill(pawn);
+            let notice=Find(pawn,"power_damage");
+            Check("kill immediately announces thirty percent damage for all weapons",notice && notice.Value==30 && notice.Detail=="ALL WEAPONS" && notice.ExpiresAt==level.time+175);
+            Check("announced kill damage matches applied multiplier",TuinSpherePower.Attack(pawn,Victim,100)==130);
+            FirstSerial=notice.Serial;FirstExpiry=notice.ExpiresAt;
+        }
+        if(level.time==45)
+        {
+            TuinSpherePower.Kill(pawn);let notice=Find(pawn,"power_damage");
+            Check("another kill refreshes duration and animation without stacking damage",notice.Value==30 && notice.Serial>FirstSerial && notice.ExpiresAt>FirstExpiry);
+        }
+        if(level.time==70)
+        {
+            power.EndPower();Check("ending power clears its live bonus",Find(pawn,"power_damage").ExpiresAt==0);
+            power.ActivatePower(21);Equip(pawn,'Pistol');
+            Check("titan fist does not buff pistol",TuinSpherePower.Attack(pawn,Victim,100)==100);
+            Equip(pawn,'Fist');Check("titan fist melee shows actual two hundred percent extra",TuinSpherePower.Attack(pawn,Victim,100)==300 && Find(pawn,"power_damage").Value==200 && Find(pawn,"power_damage").Detail=="FISTS & CHAINSAW");
+            power.ActivatePower(22);
+            Check("hellfire excludes ordinary damage",TuinSpherePower.Attack(pawn,Victim,100,'Normal')==100);
+            Check("hellfire only labels fire attack bonus",TuinSpherePower.Attack(pawn,Victim,100,'Fire')==135 && Find(pawn,"power_damage").Detail=="FIRE ATTACKS");
+            power.ActivatePower(18);TuinSpherePower.Kill(pawn);
+            Check("blood rush announces kill speed for four seconds",Find(pawn,"power_speed").Value==25 && Find(pawn,"power_speed").ExpiresAt==level.time+140);
+            power.ActivatePower(33);pawn.bINVULNERABLE=false;pawn.DamageMobj(null,null,1,'Normal',DMG_FORCED|DMG_NO_ARMOR);
+            Check("warcry announces after actual health damage",power.RageTics==175 && Find(pawn,"power_damage") && Find(pawn,"power_damage").Value==30 && Find(pawn,"power_damage").Detail=="ALL WEAPONS");
+            power.ActivatePower(30);pawn.GiveInventoryType('BlueArmor');let armor=pawn.FindInventory('BasicArmor');armor.Amount=0;
+            pawn.A_SetHealth(pawn.GetMaxHealth(true)-2);TuinSpherePower.Kill(pawn);
+            Check("on-kill heal batches two actual health instead of five advertised",Find(pawn,"sustain_HP").PendingValue==2);
+            Check("on-kill armor batches actual two points",Find(pawn,"sustain_ARMOR").PendingValue==2);
+            power.EndPower();let gear=TuinEquipment.Ensure(pawn);gear.Kind[2]=5;gear.Durability[2]=100;gear.Rarity[2]=0;
+            TuinEquipment.Attack(pawn,Victim,100);gear.DuelTime=level.time-1;TuinEquipment.Attack(pawn,Victim,100);
+            Check("equipment repeat hit reports exact stack",Find(pawn,"gear_duel") && Find(pawn,"gear_duel").Value==2);
+            gear.Kind[0]=19;gear.Durability[0]=100;armor.Amount=100;BasicArmor(armor).ArmorType='TuinGearArmor';gear.ShieldReady=0;
+            Check("aegis reports actual damage blocked",TuinEquipment.Defend(pawn,20,'Normal',0,null,null)==5 && Find(pawn,"gear_shield").Value==15);
+            power.ActivatePower(2);int expiry=Find(pawn,"power_damage").ExpiresAt;TuinSpherePower.Attack(pawn,Victim,100);
+            Check("always-on damage stays visible for full power lifetime",Find(pawn,"power_damage").ExpiresAt==expiry);
+            power.ActivatePower(27);Check("gun fire-rate bonus announces its scope",Find(pawn,"power_rate").Value==35 && Find(pawn,"power_rate").Detail=="GUNS / WITHIN CAP");
+            power.ActivatePower(31);Check("critical power announces its bonus",Find(pawn,"power_crit").Value==20);
+            int health=pawn.Health;TuinBonusFeedback.Gains(pawn,"no_gain","NO GAIN",health,TuinBonusFeedback.Armor(pawn));
+            Check("capped resources produce no false gain",Find(pawn,"no_gain_hp")==null && Find(pawn,"no_gain_armor")==null);
+            gear.Kind[0]=gear.Kind[2]=0;power.ActivatePower(36);TuinSpherePower.Kill(pawn);
+            Check("berserk scopes distinguish guns and melee",TuinSpherePower.AttackScope(27)=="GUNS" && TuinSpherePower.AttackScope(26)=="FISTS & CHAINSAW");
+            // Restore the pistol before native psprites tick. Swapping the test's
+            // ReadyWeapon alone must not run a Fluid pistol state on its fist.
+            Equip(pawn,'Pistol');
+        }
+        if(level.time==260)
+        {
+            Check("kill damage notice expires with timed buff",Find(pawn,"power_damage").ExpiresAt<=level.time && power.RushTics==0);
+            Console.Printf("BONUS COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+        }
+    }
+    override void RenderOverlay(RenderEvent e)
+    {
+        if(level.time<75 || UIPhase>=2)return;
+        if(!Preview)Preview=new('TuinCombatHUD');
+        Actor pawn=players[0].mo;let data=TuinRPGHandler.GetPlayerData(pawn);
+        if(UIPhase==0)
+        {
+            Preview.DrawBonuses(data,pawn,1.,.016,true);
+            for(int i=0;i<30;i++)Preview.DrawBonuses(data,pawn,1.,.016,false);
+            bool shown=false;
+            for(int i=6;i<18;i++)if(Preview.NewNumber[i]=="+30% DMG" && Preview.Visibility[i]>.5)shown=true;
+            Console.Printf("BONUS UI %s: animated thirty percent damage is visible",shown?"PASS":"FAIL");UIPhase=1;
+        }
+        else if(level.time>300)
+        {
+            for(int i=0;i<120;i++)Preview.DrawBonuses(data,pawn,1.,.016,false);
+            bool gone=true;for(int i=6;i<18;i++)if(Preview.Visibility[i]>.01)gone=false;
+            Console.Printf("BONUS UI %s: expired effects interpolate away",gone?"PASS":"FAIL");
+            Console.Printf("BONUS UI COMPLETE");UIPhase=2;
+        }
+    }
+}

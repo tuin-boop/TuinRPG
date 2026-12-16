@@ -1,0 +1,35 @@
+version "4.10"
+class TuinHeartCompanionRegression : EventHandler
+{
+ int Checks,Failures;Actor Dummy;int Before;
+ void Check(String text,bool ok){Checks++;if(!ok)Failures++;Console.Printf("HEART %s: %s",ok?"PASS":"FAIL",text);}
+ override void WorldTick()
+ {
+  Actor pawn=players[0].mo;if(!pawn)return;
+  if(level.time==35)
+  {
+   pawn.bINVULNERABLE=true;
+   let it=ThinkerIterator.Create('NNR_JohnMarine');let girl=TuinHeartCompanion(it.Next());
+   Check("new character replaces original companion",girl!=null);if(!girl)return;
+   Check("supplied directional sprite selected",girl.sprite==Actor.GetSpriteIndex('THCG') && girl.frame==0);
+   Check("melee and missile enter the heart attack",girl.MeleeState==girl.FindState('Melee') && girl.MissileState==girl.FindState('Missile') && girl.MissileState==girl.MeleeState);
+   for(int r=1;r<=8;r++)Check("direction texture exists",TexMan.CheckForTexture(String.Format("THCGA%d",r),TexMan.Type_Sprite).IsValid());
+   let heart=Actor.Spawn('TuinCompanionHeart',pawn.Pos+(0,0,500),NO_REPLACE);heart.target=girl;
+   int damage=heart.GetMissileDamage(7,1);Check("heart damage uses flat twenty to forty range",damage>=20 && damage<=40);
+   heart.Destroy();
+   pawn.bINVULNERABLE=false;int hp=pawn.Health;pawn.DamageMobj(girl,girl,70,'FriendMarineDamage');
+   Check("player protected from hearts",pawn.Health==hp);pawn.bINVULNERABLE=true;
+   Dummy=Actor.Spawn('DoomImp',(208,128,0),NO_REPLACE);
+   let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));h.InitializeMonster(Dummy);
+   let md=TuinRPGHandler.GetMonsterData(Dummy);md.MonsterRarity=0;md.AffixFlags=0;md.ScaledMaxHealth=10000;md.WardTics=0;
+   Dummy.A_SetHealth(10000);Dummy.bDONTTHRUST=true;Dummy.bDORMANT=false;Dummy.SetState(Dummy.SpawnState);Dummy.Tics=-1;
+   pawn.SetOrigin((96,64,0),false);girl.SetOrigin((96,128,0),false);
+   girl.target=Dummy;girl.NextTargetScan=10000;girl.SetStateLabel('Missile');Before=Dummy.Health;
+  }
+  if(level.time==55)
+  {
+   Check("heart actually hits hostile target",Dummy && Dummy.Health<Before);
+   Console.Printf("HEART COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+  }
+ }
+}

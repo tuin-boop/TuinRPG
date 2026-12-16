@@ -2,7 +2,7 @@
 
 <p align="center"><img src="src/graphics/TuinMenuTitle.png" alt="TuinRPG for Doom" width="720"></p>
 
-**v0.9.0 is the current main edition.** TuinRPG adds
+**v0.9.1 is the current main edition.** TuinRPG adds
 loot-driven RPG progression to Doom. Build around
 attributes, universal perks, permanent weapon specializations and weapon traits.
 
@@ -23,6 +23,8 @@ uzdoom.exe -iwad doom2.wad -file mymaps.wad myweaponmod.pk3 TuinRPG.pk3
 No external weapon mod is required. Load only one TuinRPG package:
 `TuinRPG_NoClasses.pk3` is the same edition under its earlier filename, not an addon.
 Do not load the legacy class package alongside it.
+The optional companion is included: remove the separate
+`Romero_Carmack_Companion_Control.pk3` from your load order to avoid duplicate classes.
 
 ## Features
 
@@ -38,6 +40,11 @@ Do not load the legacy class package alongside it.
 - Twenty timed sphere powers and sixteen Berserk powers with custom animated icons.
 - Merchant premium weapon/equipment offers, reservations and ammo-cache icons flying into your ammo display.
 - Rogue marine ambushes that learn your routes, doors, lifts and visited teleporters.
+- Optional pink heart-shooting companion, with original follow/recovery behavior and custom artwork.
+- Four-heart bursts with 20–40 flat damage, glowing trails and cosmetic impact hearts.
+- Companion portrait dialogue: 30 occasional lines plus 24 milestone reactions, coordinated with John's comments.
+- Rogue marine health starts at 200 at player level 1, adding 100 per additional level.
+- Chaingun shots cannot gib enemies; damage remains unchanged.
 - Ammo-pressure reinforcements at 25%, 50% and 75% kills, limited to three extra waves per map.
 - Blue animated menus, character dashboard, arsenal and single-page quick weapon grid.
 - Tilted current-weapon inspection and comparison panels for dropped weapons.

@@ -101,14 +101,14 @@ Sprite JOHNA8, 64, 128
 	Patch "graphics/JohnMerchant/A8.png", 0, 0
 }
 
-Sprite JCMAA1, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A1.png", 0, 0 }
-Sprite JCMAA2, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A2.png", 0, 0 }
-Sprite JCMAA3, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A3.png", 0, 0 }
-Sprite JCMAA4, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A4.png", 0, 0 }
-Sprite JCMAA5, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 118 Patch "graphics/CarmackMerchant/A5.png", 0, 0 }
-Sprite JCMAA6, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A6.png", 0, 0 }
-Sprite JCMAA7, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A7.png", 0, 0 }
-Sprite JCMAA8, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A8.png", 0, 0 }
+Sprite TCMKA1, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A1.png", 0, 0 }
+Sprite TCMKA2, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A2.png", 0, 0 }
+Sprite TCMKA3, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A3.png", 0, 0 }
+Sprite TCMKA4, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A4.png", 0, 0 }
+Sprite TCMKA5, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 118 Patch "graphics/CarmackMerchant/A5.png", 0, 0 }
+Sprite TCMKA6, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A6.png", 0, 0 }
+Sprite TCMKA7, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A7.png", 0, 0 }
+Sprite TCMKA8, 64, 128 { XScale 2.0 YScale 2.0 Offset 32, 126 Patch "graphics/CarmackMerchant/A8.png", 0, 0 }
 
 // Death Sentence's floating world marker. Keeping the generated source in the
 // graphics namespace lets this virtual sprite provide reliable centered offsets.
@@ -197,3 +197,5 @@ Graphic M_DOOM, 1115, 941
 	YScale 16
 	Patch "graphics/TuinMenuTitle.png", 0, 0
 }
+#include "CompanionTextures.txt"
+#include "HeartCompanionTextures.txt"

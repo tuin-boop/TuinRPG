@@ -1,0 +1,56 @@
+version "4.10"
+class TuinDialogueHealthRegression : EventHandler
+{
+ int Checks,Failures;TuinCompanionChatter Chat;
+ void Check(String title,bool ok){Checks++;if(!ok)Failures++;Console.Printf("TURN %s: %s",ok?"PASS":"FAIL",title);}
+ override void WorldTick()
+ {
+  Actor pawn=players[0].mo;if(!pawn)return;
+  let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+  if(level.time==35)
+  {
+   pawn.bINVULNERABLE=true;Chat=TuinCompanionChatter(pawn.FindInventory('TuinCompanionChatter'));
+   h.JohnDialogueQueue.Clear();h.JohnCommentTics[0]=h.JohnDialogueGap[0]=0;
+   Chat.GapTicks=0;Chat.Events.Clear();Chat.Say();
+   h.StartJohnMilestoneComment(0,20,1);h.StartJohnMilestoneComment(0,30,2);
+   Check("John queues while companion talks",h.JohnCommentTics[0]==0 && h.JohnDialogueQueue.Size()==2);
+   Chat.MessageTicks=Chat.GapTicks=0;h.UpdateJohnDialogue(0);
+   Check("John starts preserved first quote after companion",h.JohnCommentTics[0]==245 && h.JohnCommentQuote[0]==1 && h.JohnDialogueQueue.Size()==1);
+   Chat.QueueEvent(0);Chat.Tick();
+   Check("companion waits while John talks",Chat.MessageTicks==0 && Chat.Events.Size()==1);
+   h.StartJohnMilestoneComment(0,40,3);
+   Check("new John comment does not interrupt current quote",h.JohnCommentQuote[0]==1 && h.JohnDialogueQueue.Size()==2);
+   h.JohnCommentTics[0]=1;h.UpdateJohnDialogue(0);Chat.Tick();
+   Check("speaker handover has two second gap",h.JohnDialogueGap[0]==70 && Chat.MessageTicks==0);
+   h.JohnDialogueGap[0]=0;h.UpdateJohnDialogue(0);
+   Check("John queue stays in order",h.JohnCommentQuote[0]==2 && h.JohnDialogueQueue.Size()==1);
+   h.JohnDialogueQueue.Clear();h.JohnCommentTics[0]=h.JohnDialogueGap[0]=0;Chat.Tick();
+   Check("waiting companion reaction resumes",Chat.EventMessage && Chat.MessageTicks==280);
+   h.JohnCommentTics[0]=80;h.UpdateJohnDialogue(0);
+   Check("old overlapping save is repaired without losing John quote",h.JohnCommentTics[0]==0 && h.JohnDialogueQueue.Size()==1 && Chat.MessageTicks>0);
+   Check("level one starts at two hundred",TuinMarinePursuit.HealthForLevel(1)==200 && TuinMarinePursuit.HealthForLevel(0)==200);
+   Check("one hundred health per later level",TuinMarinePursuit.HealthForLevel(2)==300 && TuinMarinePursuit.HealthForLevel(5)==600 && TuinMarinePursuit.HealthForLevel(20)==2100);
+   let data=TuinRPGHandler.GetPlayerData(pawn);data.PlayerLevel=1;
+   let marine=TuinEvilMarine(Actor.Spawn('TuinEvilMarine',(128,192,0),NO_REPLACE));h.InitializeMonster(marine);
+   let md=h.GetMonsterData(marine);md.ScaledMaxHealth=1000;marine.A_SetHealth(500);marine.HealthRuleVersion=0;
+   marine.ApplyCurrentHealthRule(h);
+   Check("existing wounded marine preserves health percentage",md.ScaledMaxHealth==200 && marine.Health==100 && marine.HealthRuleVersion==1);
+   marine.ApplyCurrentHealthRule(h);Check("migration never heals repeatedly",marine.Health==100);
+   marine.Destroy();
+   if(!h.MarinePursuit)h.MarinePursuit=new('TuinMarinePursuit');h.MarinePursuit.Nodes.Clear();
+   Vector3 old=pawn.Pos;pawn.SetOrigin((736,128,128),false);h.MarinePursuit.Record(pawn,true);pawn.SetOrigin(old,false);
+   bool spawned=false;for(int i=0;i<32 && !spawned;i++)spawned=h.MarinePursuit.SpawnOne(h,pawn);
+   let it=ThinkerIterator.Create('TuinEvilMarine');let fresh=TuinEvilMarine(it.Next());
+   Check("real level one reinforcement has two hundred health",spawned && fresh && fresh.Health==200 && h.GetMonsterData(fresh).ScaledMaxHealth==200);
+   if(fresh)fresh.Destroy();
+   h.JohnDialogueQueue.Clear();h.JohnCommentTics[0]=h.JohnDialogueGap[0]=0;Chat.MessageTicks=0;Chat.GapTicks=70;
+  }
+  if(level.time==44)h.SetServerInt('tuin_companion',0);
+  if(level.time==46)
+  {
+   Check("disabled companion cannot block John on a stale gap",!h.DialogueBusy(0));
+   h.StartJohnMilestoneComment(0,50,4);Check("John speaks normally without companion",h.JohnCommentTics[0]>0);
+   Console.Printf("TURN COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+  }
+ }
+}

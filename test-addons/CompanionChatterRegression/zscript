@@ -1,0 +1,41 @@
+version "4.10"
+class TuinChatterRegression : EventHandler
+{
+ int Failures,Checks;ui bool Drew;Actor Heart;TuinCompanionChatter Chat;
+ void Check(String title,bool ok){Checks++;if(!ok)Failures++;Console.Printf("CHAT %s: %s",ok?"PASS":"FAIL",title);}
+ override void WorldTick()
+ {
+  Actor pawn=players[0].mo;if(!pawn)return;
+  if(level.time==35)
+  {
+   pawn.bINVULNERABLE=true;Chat=TuinCompanionChatter(pawn.FindInventory('TuinCompanionChatter'));
+   Check("chatter attaches to owner",Chat!=null);if(!Chat)return;
+   bool bounds=true;for(int i=0;i<100;i++){int delay=Chat.Delay();if(delay<6300 || delay>10500)bounds=false;}
+   Check("all delays are three to five minutes",bounds);
+   bool used[30];bool unique=true;
+   for(int i=0;i<30;i++){Chat.Say();if(used[Chat.LineIndex] || Chat.Line(Chat.LineIndex).Length()==0)unique=false;used[Chat.LineIndex]=true;}
+   Check("thirty distinct lines before any repeat",unique && Chat.Bag.Size()==0);
+   int previous=Chat.LineIndex;Chat.Say();Check("new cycle never repeats immediately",Chat.LineIndex!=previous);
+   Chat.MessageTicks=0;Chat.Remaining=2;
+   Heart=Actor.Spawn('TuinCompanionHeart',pawn.Pos+(0,0,500),NO_REPLACE);Heart.Vel=(1,0,0);
+   int damage=Heart.GetMissileDamage(7,1);Check("heart damage stays in flat twenty to forty range",damage>=20 && damage<=40);
+   let spark=GetDefaultByType('TuinHeartSpark');Check("sparks cannot collide or deal damage",!spark.bSOLID && !spark.bSHOOTABLE && spark.bNOINTERACTION && spark.Damage==0);
+  }
+  if(level.time==42 && Chat)
+  {
+   Check("countdown creates readable eight second message",Chat.MessageTicks>260 && Chat.Remaining>=6300);
+   let it=ThinkerIterator.Create('TuinHeartSpark');Check("flying heart emits trail",it.Next()!=null);
+   Heart.Destroy();let burst=Actor.Spawn('TuinCompanionHeart',players[0].mo.Pos+(0,0,500),NO_REPLACE);burst.SetState(burst.FindState('Death'));
+   it=ThinkerIterator.Create('TuinHeartSpark');int count=0;while(it.Next())count++;
+   Check("impact creates six cosmetic hearts",count>=6);
+  }
+  if(level.time==70)
+  {let it=ThinkerIterator.Create('TuinHeartSpark');Check("cosmetic sparks expire promptly",it.Next()==null);Console.Printf("CHAT COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);}
+ }
+ override void RenderOverlay(RenderEvent e)
+ {
+  if(Drew || level.time<43 || !players[0].mo)return;
+  let chat=TuinCompanionChatter(players[0].mo.FindInventory('TuinCompanionChatter'));if(!chat || chat.MessageTicks<=0)return;
+  TuinCompanionChatter.Draw(players[0].mo,e.FracTic);Drew=true;Console.Printf("CHAT UI PASS: portrait and wrapped dialogue draw safely");
+ }
+}

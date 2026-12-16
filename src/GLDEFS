@@ -1,0 +1,8 @@
+#include "CompanionGLDefs.txt"
+
+pointlight TuinHeartGlow { color 1.0 0.12 0.5 size 32 offset 0 0 0 }
+object TuinCompanionHeart
+{
+ frame THRTA { light TuinHeartGlow }
+ frame THRTB { light TuinHeartGlow }
+}

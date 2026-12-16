@@ -1,0 +1,10 @@
+Sprite THRTA0, 65, 58 { Offset 32,29 Patch "graphics/HeartCompanion/Heart.png",0,0 }
+Sprite THRTB0, 65, 62 { Offset 32,31 Patch "graphics/HeartCompanion/Burst.png",0,0 }
+Sprite THCGA1, 64, 128 { Offset 32,120 Patch "graphics/HeartCompanion/View1.png",0,0 }
+Sprite THCGA2, 64, 128 { Offset 32,120 Patch "graphics/HeartCompanion/View2.png",0,0 }
+Sprite THCGA3, 64, 128 { Offset 32,120 Patch "graphics/HeartCompanion/View3.png",0,0 }
+Sprite THCGA4, 64, 128 { Offset 32,120 Patch "graphics/HeartCompanion/View4.png",0,0 }
+Sprite THCGA5, 64, 128 { Offset 32,120 Patch "graphics/HeartCompanion/View5.png",0,0 }
+Sprite THCGA6, 64, 128 { Offset 32,120 Patch "graphics/HeartCompanion/View6.png",0,0 }
+Sprite THCGA7, 64, 128 { Offset 32,120 Patch "graphics/HeartCompanion/View7.png",0,0 }
+Sprite THCGA8, 64, 128 { Offset 32,120 Patch "graphics/HeartCompanion/View8.png",0,0 }

@@ -105,6 +105,77 @@ damage stacking. Only world pickups are replaced; existing saved pickups keep th
 | Bloodthorns | Reflect 40% of nearby melee damage. |
 | Last Laugh | Kills grant +30% damage for 5 seconds. |
 
+## Optional companion
+
+Open **TuinRPG > Settings > Companion** and select **On**. It is off by default
+and needs no password or separate addon. One friendly companion follows the
+first living player, fights visible enemies and safely teleports nearby when
+left behind. Players and the companion cannot damage one another. When knocked
+down it uses the original addon's recovery behavior. Turning the option off dismisses it.
+The option works in existing games and saves; deathmatch disables the companion.
+The companion uses the supplied pink character and heart artwork. She retains
+the original addon's movement and recovery, but fires only hearts: **four-shot
+bursts**, with **six ticks between hearts** (half the stock plasma rifle's firing
+rate within a burst), followed by a short pause. Each heart deals **20–40 flat
+damage**, without Doom's usual projectile damage multiplier.
+She uses the supplied directional walking poses and has no separate firing pose
+or Romero voice lines. Do not load the separate Romero/Carmack companion addon
+alongside this integrated copy.
+**Companion Movement** chooses the original addon's roaming or close-follow
+mode. Close-follow is selected by default so the companion walks behind you
+even between fights. Both modes use the supplied actor's unchanged code.
+
+While active, she occasionally comments through a portrait card at the upper
+right, placed beside the minimap when needed. There are **30 original cute and
+Doom-themed lines**, shuffled without repeats until all have been used. Each
+message lasts eight seconds; the next comes after **3–5 minutes of active play**.
+The countdown and unused-line bag are saved with the player and carried between
+maps. Chatter pauses while she is disabled or knocked down.
+
+She also reacts to **all kills, all items, all secrets, boss arrival and boss
+defeat**, plus reaching halfway through the enemies, finding the first secret
+and gaining a level. Each moment has three original lines. Most reactions are
+limited to once per map; separate boss defeats can trigger again. Milestone
+messages queue with two seconds between them and fade ordinary chatter out
+first. Events and per-map progress are saved; stale map reactions are cleared
+when you move to another map.
+
+Her dialogue and John's milestone comments share the screen one speaker at a
+time, with a two-second handover pause. Waiting John comments preserve their
+quote and order; companion reactions wait until he finishes. Old saves with
+both portraits active move John's line into the waiting queue.
+
+Her projectiles have a pink glow, a short trail of tiny hearts and a six-heart
+impact burst. These particles are cosmetic and expire quickly; damage remains
+at **20–40 per heart** with no extra explosion damage.
+
+Chaingun bullets cannot cause extreme/gib deaths, including heavily boosted
+shots and the FluidWeapons chaingun. Damage is unchanged; other weapons retain
+their normal gib behavior.
+
+## Combat bonus feedback
+
+Combat bonuses use the tilted animated lettering at the middle right. Kill-triggered
+Berserk damage, kill speed, Warcry, low-health boosts, equipment stacks, shields,
+reflection, regeneration, healing, armor and ammo gains now report their effects.
+Only real resource gains appear: a capped heal never claims extra HP. Repeated
+triggers refresh their effect and animate the number; timed effects ease away
+when they expire. **Last Laugh** shows **+30% DMG / ALL WEAPONS** after a kill;
+its five-second bonus refreshes rather than stacking to +60%.
+
+Small resource gains are grouped into one quiet summary per resource. Life leech,
+regeneration and on-kill healing share **HEALING**; armor recovery, ammo sustain
+and extra coins each have their own total. These update at most once per three
+seconds after the initial two-second batch; tiny gains can gather for five seconds.
+Routine resistance, reflection and slow notices have a six-second cooldown.
+Kill bonuses, stack gains, Aegis blocks and fatal-hit saves still announce promptly.
+
+Berserk pickups and the active-power display state their scope. Titan Fist and
+Steel Fist damage apply to **fists and chainsaw**; Hellfire applies to **fire attacks**;
+Adrenaline speeds up **guns**. Other offensive Berserk bonuses, including Warcry,
+Predator and Last Laugh, apply to **all weapons** when their stated conditions are met.
+Steel Fist's incoming-damage reduction protects you regardless of the weapon held.
+
 ## Merchant inventory and reservations
 
 Romero and Carmack use a blue shop screen with clickable inventory rows, item
@@ -144,6 +215,10 @@ At **85% of the map's original monster kills**, the director makes one **50% rol
 On success, **1–3 tough evil marines** arrive after a red, tilted
 **ROGUE MARINES INBOUND** warning. At most three can be alive at once.
 Their armor randomly uses Doom's classic PvP colors: green, gray, brown or red.
+Health starts at **200 at player level 1**, then increases by **100 per additional
+player level** (level 2: 300, level 5: 600, level 20: 2,100). Co-op uses the
+highest active player level at spawn. Existing marines migrate once, retaining
+their remaining health percentage.
 Squad members cannot damage one another. Bullets and plasma ignore their own
 species, and marines hold fire when a teammate is directly in the firing line.
 

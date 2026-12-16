@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.9.1
+
+- Added an optional heart-shooting companion under public TuinRPG settings, off by default. Uses the supplied character/portrait art and the original companion addon's follow/recovery code, with roaming and close-follow modes.
+- Hearts fire in four-shot bursts, six ticks apart, with a short recovery pause. Each heart deals 20–40 flat damage without the normal projectile multiplier. Added pink lighting, tiny-heart trails and six-heart cosmetic impact bursts.
+- Added 30 original cute/Doom-themed portrait lines every 3–5 active minutes and 24 milestone reactions for full kills/items/secrets, boss arrival/defeat, halfway kills, the first secret and a level-up. Saved timing and line bags prevent repeats and survive map changes.
+- John and the companion wait for one another, preserving queued lines and adding a short handover pause. Repaired overlapping dialogue from older saves.
+- Rogue marines start with 200 HP at player level 1 and gain 100 per additional level. Existing marines migrate once, retaining their remaining health percentage.
+- Chaingun impacts no longer select extreme/gib deaths, without reducing damage or changing shotgun/rocket behavior. Tested with stock weapons and FluidWeapons plus NashGore.
+- Extended tilted feedback to power/equipment effects and clarified Berserk melee/fire/gun/all-weapon scope. Batched small healing, armor, ammo and coin gains into quieter summaries; routine resistance/reflection/slow notices have a six-second cooldown.
+- Restored the 3D boss chest and all eight lid-animation frames alongside companion models. Isolated custom Carmack merchant sprites so the companion pack's older artwork cannot replace them, including in existing saves.
+- Updated the README, quick guide and companion attribution. The integrated companion does not require the separate addon; do not load both.
 
 ## 0.9.0
 

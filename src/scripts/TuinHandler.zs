@@ -321,6 +321,7 @@ class TuinRPGHandler : EventHandler
 			{
 				CompletionAnnounced[i]=true;
 				CompletionBannerStart[i]=NextBannerSlot();
+                TuinCompanionChatter.Notify(i);
 			}
 	}
 	void RecordCoinMilestone(Actor pawn, int collected)
@@ -361,6 +362,7 @@ class TuinRPGHandler : EventHandler
 		{
 			BossArrivalBannerStart = 0; // A quick kill supersedes the arrival challenge.
 			BossBannerStart = start;
+            TuinCompanionChatter.Notify(3);
 			if (JohnBannerStart > level.Time) JohnBannerStart = start + 112;
 		}
 	}
@@ -393,6 +395,8 @@ class TuinRPGHandler : EventHandler
 	int JohnCommentTics[TUIN_MAX_PLAYERS];
 	int JohnCommentQuote[TUIN_MAX_PLAYERS];
 	int JohnCommentPercent[TUIN_MAX_PLAYERS];
+    int JohnDialogueGap[TUIN_MAX_PLAYERS];
+    Array<TuinJohnDialogueRequest> JohnDialogueQueue;
 	string TargetName[TUIN_MAX_PLAYERS];
 	string TargetAffixes[TUIN_MAX_PLAYERS];
 	bool TargetDeathSentence[TUIN_MAX_PLAYERS];
@@ -3136,6 +3140,8 @@ class TuinRPGHandler : EventHandler
 
 	void ApplyWeaponPerkAmmoUse(int playerNumber, Actor pawn, TuinPlayerData data)
 	{
+        if(pawn && pawn.player && WeaponFamily(pawn.player.ReadyWeapon)==5)
+            pawn.player.ReadyWeapon.bNOEXTREMEDEATH=true;
 		ApplyBFGPerkAmmo(pawn, data);
 		if (!pawn || !pawn.player || !data || ClassesEnabled() || !HasWeaponPerk(data, 5)) return;
 		Weapon weapon = pawn.player.ReadyWeapon;
@@ -3649,6 +3655,16 @@ class TuinRPGHandler : EventHandler
         if(victim is 'Cyberdemon' || victim is 'SpiderMastermind')return true;
         let data=GetMonsterData(victim);
         return !ClassesEnabled() && data && data.MonsterRarity>=6;
+    }
+    static void PreventChaingunGibs(Actor source,Actor inflictor,Name type)
+    {
+        if(!source || !source.player || !inflictor || inflictor==source || !TuinWeaponTraits.Direct(type))return;
+        let stamp=TuinTraitProjectileStamp(inflictor.FindInventory('TuinTraitProjectileStamp'));
+        int family;
+        if(stamp && stamp.Initialized)family=stamp.ShotFamily;
+        else if(inflictor.bMISSILE)return; // A rocket landing after switching is still a rocket.
+        else family=WeaponFamily(source.player.ReadyWeapon);
+        if(family==5){inflictor.bNOEXTREMEDEATH=true;inflictor.bEXTREMEDEATH=false;}
     }
     static int ApplyRapidBFGDamage(Actor source,Actor inflictor,Name type,int damage)
     {
@@ -4384,16 +4400,62 @@ class TuinRPGHandler : EventHandler
 	void StartJohnMilestoneComment(int playerNumber, int percent, int forcedQuote = -1)
 	{
 		if (playerNumber < 0 || playerNumber >= TUIN_MAX_PLAYERS) return;
+        int quote;
 		if (forcedQuote >= 0)
-			JohnCommentQuote[playerNumber] = clamp(forcedQuote, 0, 49);
+            quote = clamp(forcedQuote, 0, 49);
 		else if (!ClassesEnabled())
 		{
 			// Quotes 29-42 discuss the six classes and their abilities. The
 			// compatibility edition samples only the general gameplay remarks.
 			int generalQuote = Random[TuinJohnMilestones](0, 35);
-			JohnCommentQuote[playerNumber] = generalQuote <= 28 ? generalQuote : generalQuote + 14;
+            quote = generalQuote <= 28 ? generalQuote : generalQuote + 14;
 		}
-		else JohnCommentQuote[playerNumber] = Random[TuinJohnMilestones](0, 49);
+        else quote = Random[TuinJohnMilestones](0, 49);
+        if(DialogueBusy(playerNumber) || HasPendingJohn(playerNumber))
+        {QueueJohn(playerNumber,percent,quote);return;}
+        PlayJohnComment(playerNumber,percent,quote);
+    }
+    clearscope bool HasPendingJohn(int playerNumber)
+    {
+        for(int i=0;i<int(JohnDialogueQueue.Size());i++)if(JohnDialogueQueue[i].Player==playerNumber)return true;
+        return false;
+    }
+    clearscope bool DialogueBusy(int playerNumber)
+    {
+        let pawn=players[playerNumber].mo;
+        let chat=pawn?TuinCompanionChatter(pawn.FindInventory('TuinCompanionChatter')):null;
+        return JohnCommentTics[playerNumber]>0 || JohnDialogueGap[playerNumber]>0 ||
+            (CVInt('tuin_companion',0) && chat && (chat.MessageTicks>0 || chat.GapTicks>0));
+    }
+    void QueueJohn(int playerNumber,int percent,int quote)
+    {
+        int count=0;
+        for(int i=0;i<int(JohnDialogueQueue.Size());i++)if(JohnDialogueQueue[i].Player==playerNumber)
+        {count++;if(JohnDialogueQueue[i].Percent==percent && JohnDialogueQueue[i].Quote==quote)return;}
+        if(count>=8)return;
+        let request=new('TuinJohnDialogueRequest');request.Player=playerNumber;request.Percent=percent;request.Quote=quote;
+        JohnDialogueQueue.Push(request);
+    }
+    void UpdateJohnDialogue(int playerNumber)
+    {
+        let pawn=players[playerNumber].mo;
+        let chat=pawn?TuinCompanionChatter(pawn.FindInventory('TuinCompanionChatter')):null;
+        // Repair a save made before turn-taking, when both portraits could be live.
+        if(JohnCommentTics[playerNumber]>0 && chat && chat.MessageTicks>0 && CVInt('tuin_companion',0))
+        {QueueJohn(playerNumber,JohnCommentPercent[playerNumber],JohnCommentQuote[playerNumber]);JohnCommentTics[playerNumber]=0;}
+        if(JohnCommentTics[playerNumber]>0)
+        {if(--JohnCommentTics[playerNumber]==0)JohnDialogueGap[playerNumber]=70;return;}
+        if(JohnDialogueGap[playerNumber]>0){JohnDialogueGap[playerNumber]--;return;}
+        if(DialogueBusy(playerNumber))return;
+        for(int i=0;i<int(JohnDialogueQueue.Size());i++)if(JohnDialogueQueue[i].Player==playerNumber)
+        {
+            let request=JohnDialogueQueue[i];JohnDialogueQueue.Delete(i);
+            PlayJohnComment(playerNumber,request.Percent,request.Quote);return;
+        }
+    }
+    void PlayJohnComment(int playerNumber,int percent,int quote)
+    {
+        JohnCommentQuote[playerNumber]=quote;
 		JohnCommentPercent[playerNumber] = percent;
 		JohnCommentTics[playerNumber] = 245;
 		// This is a screen-local UI event, so use the engine's direct sound route.
@@ -5364,7 +5426,10 @@ class TuinRPGHandler : EventHandler
 		data.UpdateRarityGlow();
 		FinaleBoss = candidate;
 		if (announce && !ClassesEnabled())
+        {
 			BossArrivalBannerStart = NextBannerSlot();
+            TuinCompanionChatter.Notify(4);
+        }
 
 		for (int playerNumber = 0; playerNumber < TUIN_MAX_PLAYERS; playerNumber++)
 		{
@@ -6413,7 +6478,8 @@ class TuinRPGHandler : EventHandler
 		MonsterLevelsSynchronized = false;
 		DirectorCheckpoint = 0;
 		for (int family = 0; family < 4; family++) DirectorEmergencyAmmoUsed[family] = false;
-		for (int i = 0; i < TUIN_MAX_PLAYERS; i++)
+            JohnDialogueQueue.Clear();
+            for (int i = 0; i < TUIN_MAX_PLAYERS; i++)
 		{
 			DirectorDamageTaken[i] = 0;
 			DirectorTrailValid[i] = false;
@@ -6485,6 +6551,7 @@ class TuinRPGHandler : EventHandler
 				DirectorTrailValid[i] = false;
 				JohnCommentMilestone[i] = 0;
 				JohnCommentTics[i] = 0;
+                JohnDialogueGap[i] = 0;
 			}
 			PreviousLoadedCampaignMap = CurrentLoadedCampaignMap;
 			CurrentLoadedCampaignMap = level.LevelNum;
@@ -6977,7 +7044,8 @@ class TuinRPGHandler : EventHandler
 		{
 			let gear=TuinEquipment.Get(e.Thing);if(gear)gear.Hurt(e.Damage);
 			let power=TuinSpherePower.Get(e.Thing);
-			if(power && power.Active(33) && e.Damage>0)power.RageTics=175;
+            if(power && power.Active(33) && e.Damage>0)
+            {power.RageTics=175;TuinBonusFeedback.Show(e.Thing,"power_damage",TuinSpherePower.PowerName(33),30,"% DMG",min(power.Remaining,175),true,false,"ALL WEAPONS");}
 		}
 		if (!ClassesEnabled() && e.Thing.player && e.DamageType == 'Poison')
 		{
@@ -7383,8 +7451,12 @@ class TuinRPGHandler : EventHandler
 						attackData.LeechHealingRemainder;
 					int healing = int(exactHealing);
 					attackData.LeechHealingRemainder = exactHealing - healing;
-					if (healing > 0)
-						leechPlayer.A_SetHealth(min(maximumHealth, leechPlayer.Health + healing));
+                    if (healing > 0)
+                    {
+                        int before=leechPlayer.Health;
+                        leechPlayer.A_SetHealth(min(maximumHealth, leechPlayer.Health + healing));
+                        TuinBonusFeedback.Show(leechPlayer,"leech","LIFE LEECH",leechPlayer.Health-before,"HP",70,true,true);
+                    }
 				}
 			}
 		}
@@ -7405,6 +7477,8 @@ class TuinRPGHandler : EventHandler
 		{
 			data.CurrentXP -= XPRequired(data.PlayerLevel);
 			data.PlayerLevel++;
+            let companionChat=TuinCompanionChatter(data.Owner.FindInventory('TuinCompanionChatter'));
+            if(companionChat)companionChat.QueueEvent(6);
 			if (data.PlayerLevel == 15) AnnounceHeavyMilestone(playerNumber);
 			data.UnspentStatPoints++;
 			int gainedPerks = PerkPointsAtLevel(data.PlayerLevel);
@@ -8179,7 +8253,7 @@ class TuinRPGHandler : EventHandler
 			if (playerData && playerData.LifeRevivePending) UpdateLifeRevive(i, players[i].mo, playerData);
 			if (playerData && playerData.LifeGraceTics > 0) playerData.LifeGraceTics--;
 			if (playerData && playerData.LifeReviveFadeTics > 0) playerData.LifeReviveFadeTics--;
-			if (JohnCommentTics[i] > 0) JohnCommentTics[i]--;
+            UpdateJohnDialogue(i);
 			if ((level.Time % 35) == 0) ApplyAmmoCapacity(players[i].mo, playerData);
 			ApplyWeaponPerkAmmoUse(i, players[i].mo, playerData);
 			TuinWeaponTraits.Tick(playerData);
@@ -8313,6 +8387,7 @@ class TuinRPGHandler : EventHandler
 		}
 		UpdateHellDirector();
         UpdateAmmoPressureDirector();
+        TuinCompanion.Reconcile();
         if(!ClassesEnabled())
         {
             if(!AmmoWaves)AmmoWaves=new('TuinAmmoWaves');
@@ -9566,6 +9641,7 @@ class TuinRPGHandler : EventHandler
 		if(!menuactive)TuinEquipment.DrawPickup(players[pnum].mo,e.FracTic);
 		if(!menuactive)TuinSpherePower.Draw(players[pnum].mo,e.FracTic);
         if(!menuactive && AmmoCacheFX)AmmoCacheFX.Draw();
+        if(!menuactive)TuinCompanionChatter.Draw(players[pnum].mo,e.FracTic);
 		int sw = Screen.GetWidth();
 		int sh = Screen.GetHeight();
 		Font font = SmallFont;

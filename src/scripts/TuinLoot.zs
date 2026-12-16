@@ -714,10 +714,16 @@ class TuinJohnShopNPC : Actor
 // states so it remains readable in Doom and compatible with gore/voxel packs.
 class TuinCarmackShopNPC : TuinJohnShopNPC
 {
+    override void Tick()
+    {
+        Super.Tick();
+        // Old saves may have serialized the companion pack's shared JCMA sprite.
+        sprite=GetSpriteIndex('TCMK');frame=0;
+    }
 	States
 	{
 	Spawn:
-		JCMA A -1;
+        TCMK A -1;
 		Stop;
 	}
 }

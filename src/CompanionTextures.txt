@@ -1,0 +1,3800 @@
+Sprite YOHNA1, 101, 182
+{
+ XScale 3.25000000
+ YScale 3.25000000
+ Offset 52, 182
+ Patch "PATCHES/johnaligned/walk0_0.png", 0, 0
+ {}
+}
+
+Sprite YOHNA2, 100, 178
+{
+ XScale 3.17857143
+ YScale 3.17857143
+ Offset 54, 178
+ Patch "PATCHES/johnaligned/walk0_1.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNA3, 104, 181
+{
+ XScale 3.23214286
+ YScale 3.23214286
+ Offset 56, 181
+ Patch "PATCHES/johnaligned/walk0_2.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNA4, 102, 179
+{
+ XScale 3.19642857
+ YScale 3.19642857
+ Offset 55, 179
+ Patch "PATCHES/johnaligned/walk0_3.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNA5, 99, 180
+{
+ XScale 3.21428571
+ YScale 3.21428571
+ Offset 47, 180
+ Patch "PATCHES/johnaligned/walk0_4.png", 0, 0
+ {}
+}
+
+Sprite YOHNA6, 102, 179
+{
+ XScale 3.19642857
+ YScale 3.19642857
+ Offset 47, 179
+ Patch "PATCHES/johnaligned/walk0_3.png", 0, 0
+ {}
+}
+
+Sprite YOHNA7, 104, 181
+{
+ XScale 3.23214286
+ YScale 3.23214286
+ Offset 48, 181
+ Patch "PATCHES/johnaligned/walk0_2.png", 0, 0
+ {}
+}
+
+Sprite YOHNA8, 100, 178
+{
+ XScale 3.17857143
+ YScale 3.17857143
+ Offset 46, 178
+ Patch "PATCHES/johnaligned/walk0_1.png", 0, 0
+ {}
+}
+
+Sprite YOHNB1, 100, 180
+{
+ XScale 3.21428571
+ YScale 3.21428571
+ Offset 50, 180
+ Patch "PATCHES/johnaligned/walk1_0.png", 0, 0
+ {}
+}
+
+Sprite YOHNB2, 102, 180
+{
+ XScale 3.21428571
+ YScale 3.21428571
+ Offset 55, 180
+ Patch "PATCHES/johnaligned/walk1_1.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNB3, 105, 182
+{
+ XScale 3.25000000
+ YScale 3.25000000
+ Offset 62, 182
+ Patch "PATCHES/johnaligned/walk1_2.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNB4, 98, 181
+{
+ XScale 3.23214286
+ YScale 3.23214286
+ Offset 58, 181
+ Patch "PATCHES/johnaligned/walk1_3.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNB5, 99, 183
+{
+ XScale 3.26785714
+ YScale 3.26785714
+ Offset 46, 183
+ Patch "PATCHES/johnaligned/walk1_4.png", 0, 0
+ {}
+}
+
+Sprite YOHNB6, 98, 181
+{
+ XScale 3.23214286
+ YScale 3.23214286
+ Offset 40, 181
+ Patch "PATCHES/johnaligned/walk1_3.png", 0, 0
+ {}
+}
+
+Sprite YOHNB7, 105, 182
+{
+ XScale 3.25000000
+ YScale 3.25000000
+ Offset 43, 182
+ Patch "PATCHES/johnaligned/walk1_2.png", 0, 0
+ {}
+}
+
+Sprite YOHNB8, 102, 180
+{
+ XScale 3.21428571
+ YScale 3.21428571
+ Offset 47, 180
+ Patch "PATCHES/johnaligned/walk1_1.png", 0, 0
+ {}
+}
+
+Sprite YOHNC1, 101, 180
+{
+ XScale 3.21428571
+ YScale 3.21428571
+ Offset 51, 180
+ Patch "PATCHES/johnaligned/walk2_0.png", 0, 0
+ {}
+}
+
+Sprite YOHNC2, 104, 179
+{
+ XScale 3.19642857
+ YScale 3.19642857
+ Offset 60, 179
+ Patch "PATCHES/johnaligned/walk2_1.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNC3, 105, 181
+{
+ XScale 3.23214286
+ YScale 3.23214286
+ Offset 58, 181
+ Patch "PATCHES/johnaligned/walk2_2.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNC4, 100, 178
+{
+ XScale 3.17857143
+ YScale 3.17857143
+ Offset 53, 178
+ Patch "PATCHES/johnaligned/walk2_3.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNC5, 99, 180
+{
+ XScale 3.21428571
+ YScale 3.21428571
+ Offset 52, 180
+ Patch "PATCHES/johnaligned/walk0_4.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNC6, 100, 178
+{
+ XScale 3.17857143
+ YScale 3.17857143
+ Offset 47, 178
+ Patch "PATCHES/johnaligned/walk2_3.png", 0, 0
+ {}
+}
+
+Sprite YOHNC7, 105, 181
+{
+ XScale 3.23214286
+ YScale 3.23214286
+ Offset 47, 181
+ Patch "PATCHES/johnaligned/walk2_2.png", 0, 0
+ {}
+}
+
+Sprite YOHNC8, 104, 179
+{
+ XScale 3.19642857
+ YScale 3.19642857
+ Offset 44, 179
+ Patch "PATCHES/johnaligned/walk2_1.png", 0, 0
+ {}
+}
+
+Sprite YOHND1, 101, 175
+{
+ XScale 3.12500000
+ YScale 3.12500000
+ Offset 51, 175
+ Patch "PATCHES/johnaligned/walk3_0.png", 0, 0
+ {}
+}
+
+Sprite YOHND2, 104, 175
+{
+ XScale 3.12500000
+ YScale 3.12500000
+ Offset 58, 175
+ Patch "PATCHES/johnaligned/walk3_1.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHND3, 105, 174
+{
+ XScale 3.10714286
+ YScale 3.10714286
+ Offset 61, 174
+ Patch "PATCHES/johnaligned/walk3_2.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHND4, 100, 176
+{
+ XScale 3.14285714
+ YScale 3.14285714
+ Offset 56, 176
+ Patch "PATCHES/johnaligned/walk3_3.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHND5, 99, 183
+{
+ XScale 3.26785714
+ YScale 3.26785714
+ Offset 53, 183
+ Patch "PATCHES/johnaligned/walk1_4.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHND6, 100, 176
+{
+ XScale 3.14285714
+ YScale 3.14285714
+ Offset 44, 176
+ Patch "PATCHES/johnaligned/walk3_3.png", 0, 0
+ {}
+}
+
+Sprite YOHND7, 105, 174
+{
+ XScale 3.10714286
+ YScale 3.10714286
+ Offset 44, 174
+ Patch "PATCHES/johnaligned/walk3_2.png", 0, 0
+ {}
+}
+
+Sprite YOHND8, 104, 175
+{
+ XScale 3.12500000
+ YScale 3.12500000
+ Offset 46, 175
+ Patch "PATCHES/johnaligned/walk3_1.png", 0, 0
+ {}
+}
+
+Sprite YOHNG1, 131, 163
+{
+ XScale 2.91071429
+ YScale 2.91071429
+ Offset 65, 163
+ Patch "PATCHES/johnaligned/walk5_0.png", 0, 0
+ {}
+}
+
+Sprite YOHNG2, 129, 161
+{
+ XScale 2.87500000
+ YScale 2.87500000
+ Offset 59, 161
+ Patch "PATCHES/johnaligned/walk5_1.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNG3, 137, 163
+{
+ XScale 2.91071429
+ YScale 2.91071429
+ Offset 63, 163
+ Patch "PATCHES/johnaligned/walk5_2.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNG4, 126, 164
+{
+ XScale 2.92857143
+ YScale 2.92857143
+ Offset 54, 164
+ Patch "PATCHES/johnaligned/walk5_3.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNG5, 124, 162
+{
+ XScale 2.89285714
+ YScale 2.89285714
+ Offset 74, 162
+ Patch "PATCHES/johnaligned/walk5_4.png", 0, 0
+ {}
+}
+
+Sprite YOHNG6, 126, 164
+{
+ XScale 2.92857143
+ YScale 2.92857143
+ Offset 72, 164
+ Patch "PATCHES/johnaligned/walk5_3.png", 0, 0
+ {}
+}
+
+Sprite YOHNG7, 137, 163
+{
+ XScale 2.91071429
+ YScale 2.91071429
+ Offset 74, 163
+ Patch "PATCHES/johnaligned/walk5_2.png", 0, 0
+ {}
+}
+
+Sprite YOHNG8, 129, 161
+{
+ XScale 2.87500000
+ YScale 2.87500000
+ Offset 70, 161
+ Patch "PATCHES/johnaligned/walk5_1.png", 0, 0
+ {}
+}
+
+Sprite YOHNE1, 196, 345
+{
+ XScale 6.16071429
+ YScale 6.16071429
+ Offset 97, 345
+ Patch "PATCHES/johnaligned/aim0_0.png", 0, 0
+ {}
+}
+
+Sprite YOHNE2, 208, 345
+{
+ XScale 6.16071429
+ YScale 6.16071429
+ Offset 108, 345
+ Patch "PATCHES/johnaligned/aim0_1.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNE3, 267, 345
+{
+ XScale 6.16071429
+ YScale 6.16071429
+ Offset 167, 345
+ Patch "PATCHES/johnaligned/aim0_2.png", 0, 0
+ {}
+}
+
+Sprite YOHNE4, 233, 345
+{
+ XScale 6.16071429
+ YScale 6.16071429
+ Offset 132, 345
+ Patch "PATCHES/johnaligned/aim0_3.png", 0, 0
+ {}
+}
+
+Sprite YOHNE5, 194, 345
+{
+ XScale 6.16071429
+ YScale 6.16071429
+ Offset 96, 345
+ Patch "PATCHES/johnaligned/aim0_4.png", 0, 0
+ {}
+}
+
+Sprite YOHNE6, 233, 345
+{
+ XScale 6.16071429
+ YScale 6.16071429
+ Offset 101, 345
+ Patch "PATCHES/johnaligned/aim0_3.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNE7, 267, 345
+{
+ XScale 6.16071429
+ YScale 6.16071429
+ Offset 100, 345
+ Patch "PATCHES/johnaligned/aim0_2.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNE8, 208, 345
+{
+ XScale 6.16071429
+ YScale 6.16071429
+ Offset 100, 345
+ Patch "PATCHES/johnaligned/aim0_1.png", 0, 0
+ {}
+}
+
+Sprite YOHNF1, 196, 338
+{
+ XScale 6.03571429
+ YScale 6.03571429
+ Offset 97, 338
+ Patch "PATCHES/johnaligned/aim1_0.png", 0, 0
+ {}
+}
+
+Sprite YOHNF2, 258, 338
+{
+ XScale 6.03571429
+ YScale 6.03571429
+ Offset 158, 338
+ Patch "PATCHES/johnaligned/aim1_1.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNF3, 310, 338
+{
+ XScale 6.03571429
+ YScale 6.03571429
+ Offset 210, 338
+ Patch "PATCHES/johnaligned/aim1_2.png", 0, 0
+ {}
+}
+
+Sprite YOHNF4, 274, 338
+{
+ XScale 6.03571429
+ YScale 6.03571429
+ Offset 172, 338
+ Patch "PATCHES/johnaligned/aim1_3.png", 0, 0
+ {}
+}
+
+Sprite YOHNF5, 194, 338
+{
+ XScale 6.03571429
+ YScale 6.03571429
+ Offset 96, 338
+ Patch "PATCHES/johnaligned/aim1_4.png", 0, 0
+ {}
+}
+
+Sprite YOHNF6, 274, 338
+{
+ XScale 6.03571429
+ YScale 6.03571429
+ Offset 102, 338
+ Patch "PATCHES/johnaligned/aim1_3.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNF7, 310, 338
+{
+ XScale 6.03571429
+ YScale 6.03571429
+ Offset 100, 338
+ Patch "PATCHES/johnaligned/aim1_2.png", 0, 0
+ { FlipX }
+}
+
+Sprite YOHNF8, 258, 338
+{
+ XScale 6.03571429
+ YScale 6.03571429
+ Offset 100, 338
+ Patch "PATCHES/johnaligned/aim1_1.png", 0, 0
+ {}
+}
+
+Sprite YOHNI0, 252, 383
+{
+ XScale 6.83928571
+ YScale 6.83928571
+ Offset 126, 383
+ Patch "PATCHES/johnaligned/fall0.png", 0, 0
+ {}
+}
+
+Sprite YOHNJ0, 259, 346
+{
+ XScale 6.83928571
+ YScale 6.83928571
+ Offset 129, 346
+ Patch "PATCHES/johnaligned/fall1.png", 0, 0
+ {}
+}
+
+Sprite YOHNK0, 321, 272
+{
+ XScale 6.83928571
+ YScale 6.83928571
+ Offset 160, 272
+ Patch "PATCHES/johnaligned/fall2.png", 0, 0
+ {}
+}
+
+Sprite YOHNL0, 354, 177
+{
+ XScale 6.83928571
+ YScale 6.83928571
+ Offset 177, 177
+ Patch "PATCHES/johnaligned/fall3.png", 0, 0
+ {}
+}
+
+Sprite YOHNM0, 390, 141
+{
+ XScale 6.83928571
+ YScale 6.83928571
+ Offset 195, 141
+ Patch "PATCHES/johnaligned/fall4.png", 0, 0
+ {}
+}
+
+Sprite YOHNN0, 379, 110
+{
+ XScale 6.83928571
+ YScale 6.83928571
+ Offset 189, 110
+ Patch "PATCHES/johnaligned/fall5.png", 0, 0
+ {}
+}
+
+Sprite JCLSA1, 102, 203
+{
+ XScale 3.62500000
+ YScale 3.62500000
+ Offset 50, 203
+ Patch "PATCHES/classicjohn/row0-view0.png", 0, 0 {}
+}
+
+Sprite JCLSA2, 112, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 61, 202
+ Patch "PATCHES/classicjohn/row0-view1.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSA3, 132, 203
+{
+ XScale 3.62500000
+ YScale 3.62500000
+ Offset 78, 203
+ Patch "PATCHES/classicjohn/row0-view2.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSA4, 113, 203
+{
+ XScale 3.62500000
+ YScale 3.62500000
+ Offset 65, 203
+ Patch "PATCHES/classicjohn/row0-view3.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSA5, 99, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 50, 202
+ Patch "PATCHES/classicjohn/row0-view4.png", 0, 0 {}
+}
+
+Sprite JCLSA6, 113, 203
+{
+ XScale 3.62500000
+ YScale 3.62500000
+ Offset 48, 203
+ Patch "PATCHES/classicjohn/row0-view3.png", 0, 0 {}
+}
+
+Sprite JCLSA7, 132, 203
+{
+ XScale 3.62500000
+ YScale 3.62500000
+ Offset 54, 203
+ Patch "PATCHES/classicjohn/row0-view2.png", 0, 0 {}
+}
+
+Sprite JCLSA8, 112, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 51, 202
+ Patch "PATCHES/classicjohn/row0-view1.png", 0, 0 {}
+}
+
+Sprite JCLSB1, 101, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 50, 202
+ Patch "PATCHES/classicjohn/row1-view0.png", 0, 0 {}
+}
+
+Sprite JCLSB2, 112, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 60, 202
+ Patch "PATCHES/classicjohn/row1-view1.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSB3, 130, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 76, 201
+ Patch "PATCHES/classicjohn/row1-view2.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSB4, 112, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 64, 202
+ Patch "PATCHES/classicjohn/row1-view3.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSB5, 99, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 50, 204
+ Patch "PATCHES/classicjohn/row1-view4.png", 0, 0 {}
+}
+
+Sprite JCLSB6, 112, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 48, 202
+ Patch "PATCHES/classicjohn/row1-view3.png", 0, 0 {}
+}
+
+Sprite JCLSB7, 130, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 54, 201
+ Patch "PATCHES/classicjohn/row1-view2.png", 0, 0 {}
+}
+
+Sprite JCLSB8, 112, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 52, 202
+ Patch "PATCHES/classicjohn/row1-view1.png", 0, 0 {}
+}
+
+Sprite JCLSC1, 101, 205
+{
+ XScale 3.66071429
+ YScale 3.66071429
+ Offset 50, 205
+ Patch "PATCHES/classicjohn/row2-view0.png", 0, 0 {}
+}
+
+Sprite JCLSC2, 112, 205
+{
+ XScale 3.66071429
+ YScale 3.66071429
+ Offset 58, 205
+ Patch "PATCHES/classicjohn/row2-view1.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSC3, 127, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 77, 204
+ Patch "PATCHES/classicjohn/row2-view2.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSC4, 114, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 64, 204
+ Patch "PATCHES/classicjohn/row2-view3.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSC5, 99, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 49, 202
+ Patch "PATCHES/classicjohn/row0-view4.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSC6, 114, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 50, 204
+ Patch "PATCHES/classicjohn/row2-view3.png", 0, 0 {}
+}
+
+Sprite JCLSC7, 127, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 50, 204
+ Patch "PATCHES/classicjohn/row2-view2.png", 0, 0 {}
+}
+
+Sprite JCLSC8, 112, 205
+{
+ XScale 3.66071429
+ YScale 3.66071429
+ Offset 54, 205
+ Patch "PATCHES/classicjohn/row2-view1.png", 0, 0 {}
+}
+
+Sprite JCLSD1, 102, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 51, 204
+ Patch "PATCHES/classicjohn/row3-view0.png", 0, 0 {}
+}
+
+Sprite JCLSD2, 113, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 62, 204
+ Patch "PATCHES/classicjohn/row3-view1.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSD3, 128, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 76, 204
+ Patch "PATCHES/classicjohn/row3-view2.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSD4, 114, 205
+{
+ XScale 3.66071429
+ YScale 3.66071429
+ Offset 66, 205
+ Patch "PATCHES/classicjohn/row3-view3.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSD5, 99, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 49, 204
+ Patch "PATCHES/classicjohn/row1-view4.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSD6, 114, 205
+{
+ XScale 3.66071429
+ YScale 3.66071429
+ Offset 48, 205
+ Patch "PATCHES/classicjohn/row3-view3.png", 0, 0 {}
+}
+
+Sprite JCLSD7, 128, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 52, 204
+ Patch "PATCHES/classicjohn/row3-view2.png", 0, 0 {}
+}
+
+Sprite JCLSD8, 113, 204
+{
+ XScale 3.64285714
+ YScale 3.64285714
+ Offset 51, 204
+ Patch "PATCHES/classicjohn/row3-view1.png", 0, 0 {}
+}
+
+Sprite JCLSE1, 98, 187
+{
+ XScale 3.33928571
+ YScale 3.33928571
+ Offset 49, 187
+ Patch "PATCHES/classicjohn/row4-view0.png", 0, 0 {}
+}
+
+Sprite JCLSE2, 127, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 77, 184
+ Patch "PATCHES/classicjohn/row4-view1.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSE3, 147, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 94, 184
+ Patch "PATCHES/classicjohn/row4-view2.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSE4, 106, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 56, 184
+ Patch "PATCHES/classicjohn/row4-view3.png", 0, 0 {}
+}
+
+Sprite JCLSE5, 102, 187
+{
+ XScale 3.33928571
+ YScale 3.33928571
+ Offset 52, 187
+ Patch "PATCHES/classicjohn/row4-view4.png", 0, 0 {}
+}
+
+Sprite JCLSE6, 106, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 50, 184
+ Patch "PATCHES/classicjohn/row4-view3.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSE7, 147, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 53, 184
+ Patch "PATCHES/classicjohn/row4-view2.png", 0, 0 {}
+}
+
+Sprite JCLSE8, 127, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 50, 184
+ Patch "PATCHES/classicjohn/row4-view1.png", 0, 0 {}
+}
+
+Sprite JCLSF1, 99, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 51, 184
+ Patch "PATCHES/classicjohn/row5-view0.png", 0, 0 {}
+}
+
+Sprite JCLSF2, 144, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 94, 185
+ Patch "PATCHES/classicjohn/row5-view1.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSF3, 182, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 128, 184
+ Patch "PATCHES/classicjohn/row5-view2.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSF4, 109, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 58, 185
+ Patch "PATCHES/classicjohn/row5-view3.png", 0, 0 {}
+}
+
+Sprite JCLSF5, 108, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 54, 184
+ Patch "PATCHES/classicjohn/row5-view4.png", 0, 0 {}
+}
+
+Sprite JCLSF6, 109, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 51, 185
+ Patch "PATCHES/classicjohn/row5-view3.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSF7, 182, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 54, 184
+ Patch "PATCHES/classicjohn/row5-view2.png", 0, 0 {}
+}
+
+Sprite JCLSF8, 144, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 50, 185
+ Patch "PATCHES/classicjohn/row5-view1.png", 0, 0 {}
+}
+
+Sprite JCLSG1, 105, 212
+{
+ XScale 3.78571429
+ YScale 3.78571429
+ Offset 52, 212
+ Patch "PATCHES/classicjohn/row6-view0.png", 0, 0 {}
+}
+
+Sprite JCLSG2, 117, 210
+{
+ XScale 3.75000000
+ YScale 3.75000000
+ Offset 53, 210
+ Patch "PATCHES/classicjohn/row6-view1.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSG3, 95, 210
+{
+ XScale 3.75000000
+ YScale 3.75000000
+ Offset 51, 210
+ Patch "PATCHES/classicjohn/row6-view2.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSG4, 102, 209
+{
+ XScale 3.73214286
+ YScale 3.73214286
+ Offset 50, 209
+ Patch "PATCHES/classicjohn/row6-view3.png", 0, 0 { FlipX }
+}
+
+Sprite JCLSG5, 102, 205
+{
+ XScale 3.66071429
+ YScale 3.66071429
+ Offset 52, 205
+ Patch "PATCHES/classicjohn/row6-view4.png", 0, 0 {}
+}
+
+Sprite JCLSG6, 102, 209
+{
+ XScale 3.73214286
+ YScale 3.73214286
+ Offset 52, 209
+ Patch "PATCHES/classicjohn/row6-view3.png", 0, 0 {}
+}
+
+Sprite JCLSG7, 95, 210
+{
+ XScale 3.75000000
+ YScale 3.75000000
+ Offset 44, 210
+ Patch "PATCHES/classicjohn/row6-view2.png", 0, 0 {}
+}
+
+Sprite JCLSG8, 117, 210
+{
+ XScale 3.75000000
+ YScale 3.75000000
+ Offset 64, 210
+ Patch "PATCHES/classicjohn/row6-view1.png", 0, 0 {}
+}
+
+Sprite JCLSI0, 242, 367
+{
+ XScale 6.55357143
+ YScale 6.55357143
+ Offset 121, 367
+ Patch "PATCHES/classicjohn/fall0.png", 0, 0 {}
+}
+
+Sprite JCLSJ0, 240, 325
+{
+ XScale 6.55357143
+ YScale 6.55357143
+ Offset 120, 325
+ Patch "PATCHES/classicjohn/fall1.png", 0, 0 {}
+}
+
+Sprite JCLSK0, 934, 629
+{ XScale 21.01662562 YScale 21.01662562 Offset 467, 627
+ Patch "PATCHES/deathfixed/JCLS/K.png", 0, 0 {}
+}
+
+Sprite JCLSL0, 977, 480
+{ XScale 18.11541194 YScale 18.11541194 Offset 488, 478
+ Patch "PATCHES/deathfixed/JCLS/L.png", 0, 0 {}
+}
+
+Sprite JCLSM0, 380, 148
+{
+ XScale 6.55357143
+ YScale 6.55357143
+ Offset 190, 148
+ Patch "PATCHES/classicjohn/fall4.png", 0, 0 {}
+}
+
+Sprite JCLSN0, 394, 105
+{
+ XScale 6.55357143
+ YScale 6.55357143
+ Offset 197, 105
+ Patch "PATCHES/classicjohn/fall5.png", 0, 0 {}
+}
+
+Sprite JCMAA1, 100, 198
+{
+ XScale 3.53571429
+ YScale 3.53571429
+ Offset 50, 198
+ Patch "PATCHES/carmack/0-0.png", 0, 0 {}
+}
+
+Sprite JCMAA2, 122, 198
+{
+ XScale 3.53571429
+ YScale 3.53571429
+ Offset 61, 198
+ Patch "PATCHES/carmack/0-1.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAA3, 132, 198
+{
+ XScale 3.53571429
+ YScale 3.53571429
+ Offset 66, 198
+ Patch "PATCHES/carmack/0-2.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAA4, 111, 198
+{
+ XScale 3.53571429
+ YScale 3.53571429
+ Offset 55, 198
+ Patch "PATCHES/carmack/0-3.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAA5, 92, 199
+{
+ XScale 3.55357143
+ YScale 3.55357143
+ Offset 46, 199
+ Patch "PATCHES/carmack/0-4.png", 0, 0 {}
+}
+
+Sprite JCMAA6, 111, 198
+{
+ XScale 3.53571429
+ YScale 3.53571429
+ Offset 55, 198
+ Patch "PATCHES/carmack/0-3.png", 0, 0 {}
+}
+
+Sprite JCMAA7, 132, 198
+{
+ XScale 3.53571429
+ YScale 3.53571429
+ Offset 66, 198
+ Patch "PATCHES/carmack/0-2.png", 0, 0 {}
+}
+
+Sprite JCMAA8, 122, 198
+{
+ XScale 3.53571429
+ YScale 3.53571429
+ Offset 61, 198
+ Patch "PATCHES/carmack/0-1.png", 0, 0 {}
+}
+
+Sprite JCMAB1, 98, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 49, 202
+ Patch "PATCHES/carmack/1-0.png", 0, 0 {}
+}
+
+Sprite JCMAB2, 122, 200
+{
+ XScale 3.57142857
+ YScale 3.57142857
+ Offset 61, 200
+ Patch "PATCHES/carmack/1-1.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAB3, 134, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 67, 201
+ Patch "PATCHES/carmack/1-2.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAB4, 108, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 54, 201
+ Patch "PATCHES/carmack/1-3.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAB5, 94, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 47, 201
+ Patch "PATCHES/carmack/1-4.png", 0, 0 {}
+}
+
+Sprite JCMAB6, 108, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 54, 201
+ Patch "PATCHES/carmack/1-3.png", 0, 0 {}
+}
+
+Sprite JCMAB7, 134, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 67, 201
+ Patch "PATCHES/carmack/1-2.png", 0, 0 {}
+}
+
+Sprite JCMAB8, 122, 200
+{
+ XScale 3.57142857
+ YScale 3.57142857
+ Offset 61, 200
+ Patch "PATCHES/carmack/1-1.png", 0, 0 {}
+}
+
+Sprite JCMAC1, 99, 205
+{
+ XScale 3.66071429
+ YScale 3.66071429
+ Offset 49, 205
+ Patch "PATCHES/carmack/2-0.png", 0, 0 {}
+}
+
+Sprite JCMAC2, 121, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 60, 201
+ Patch "PATCHES/carmack/2-1.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAC3, 137, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 68, 201
+ Patch "PATCHES/carmack/2-2.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAC4, 112, 205
+{
+ XScale 3.66071429
+ YScale 3.66071429
+ Offset 56, 205
+ Patch "PATCHES/carmack/2-3.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAC5, 92, 199
+{
+ XScale 3.55357143
+ YScale 3.55357143
+ Offset 46, 199
+ Patch "PATCHES/carmack/0-4.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAC6, 112, 205
+{
+ XScale 3.66071429
+ YScale 3.66071429
+ Offset 56, 205
+ Patch "PATCHES/carmack/2-3.png", 0, 0 {}
+}
+
+Sprite JCMAC7, 137, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 68, 201
+ Patch "PATCHES/carmack/2-2.png", 0, 0 {}
+}
+
+Sprite JCMAC8, 121, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 60, 201
+ Patch "PATCHES/carmack/2-1.png", 0, 0 {}
+}
+
+Sprite JCMAD1, 99, 197
+{
+ XScale 3.51785714
+ YScale 3.51785714
+ Offset 49, 197
+ Patch "PATCHES/carmack/3-0.png", 0, 0 {}
+}
+
+Sprite JCMAD2, 123, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 61, 201
+ Patch "PATCHES/carmack/3-1.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAD3, 136, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 68, 202
+ Patch "PATCHES/carmack/3-2.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAD4, 116, 198
+{
+ XScale 3.53571429
+ YScale 3.53571429
+ Offset 58, 198
+ Patch "PATCHES/carmack/3-3.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAD5, 94, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 47, 201
+ Patch "PATCHES/carmack/1-4.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAD6, 116, 198
+{
+ XScale 3.53571429
+ YScale 3.53571429
+ Offset 58, 198
+ Patch "PATCHES/carmack/3-3.png", 0, 0 {}
+}
+
+Sprite JCMAD7, 136, 202
+{
+ XScale 3.60714286
+ YScale 3.60714286
+ Offset 68, 202
+ Patch "PATCHES/carmack/3-2.png", 0, 0 {}
+}
+
+Sprite JCMAD8, 123, 201
+{
+ XScale 3.58928571
+ YScale 3.58928571
+ Offset 61, 201
+ Patch "PATCHES/carmack/3-1.png", 0, 0 {}
+}
+
+Sprite JCMAE1, 90, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 45, 184
+ Patch "PATCHES/carmack/4-0.png", 0, 0 {}
+}
+
+Sprite JCMAE2, 147, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 73, 184
+ Patch "PATCHES/carmack/4-1.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAE3, 164, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 82, 185
+ Patch "PATCHES/carmack/4-2.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAE4, 124, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 62, 185
+ Patch "PATCHES/carmack/4-3.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAE5, 87, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 43, 185
+ Patch "PATCHES/carmack/4-4.png", 0, 0 {}
+}
+
+Sprite JCMAE6, 124, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 62, 185
+ Patch "PATCHES/carmack/4-3.png", 0, 0 {}
+}
+
+Sprite JCMAE7, 164, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 82, 185
+ Patch "PATCHES/carmack/4-2.png", 0, 0 {}
+}
+
+Sprite JCMAE8, 147, 184
+{
+ XScale 3.28571429
+ YScale 3.28571429
+ Offset 73, 184
+ Patch "PATCHES/carmack/4-1.png", 0, 0 {}
+}
+
+Sprite JCMAF1, 86, 187
+{
+ XScale 3.33928571
+ YScale 3.33928571
+ Offset 43, 187
+ Patch "PATCHES/carmack/5-0.png", 0, 0 {}
+}
+
+Sprite JCMAF2, 154, 186
+{
+ XScale 3.32142857
+ YScale 3.32142857
+ Offset 77, 186
+ Patch "PATCHES/carmack/5-1.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAF3, 152, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 76, 185
+ Patch "PATCHES/carmack/5-2.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAF4, 180, 183
+{
+ XScale 3.26785714
+ YScale 3.26785714
+ Offset 90, 183
+ Patch "PATCHES/carmack/5-3.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAF5, 85, 186
+{
+ XScale 3.32142857
+ YScale 3.32142857
+ Offset 42, 186
+ Patch "PATCHES/carmack/5-4.png", 0, 0 {}
+}
+
+Sprite JCMAF6, 180, 183
+{
+ XScale 3.26785714
+ YScale 3.26785714
+ Offset 90, 183
+ Patch "PATCHES/carmack/5-3.png", 0, 0 {}
+}
+
+Sprite JCMAF7, 152, 185
+{
+ XScale 3.30357143
+ YScale 3.30357143
+ Offset 76, 185
+ Patch "PATCHES/carmack/5-2.png", 0, 0 {}
+}
+
+Sprite JCMAF8, 154, 186
+{
+ XScale 3.32142857
+ YScale 3.32142857
+ Offset 77, 186
+ Patch "PATCHES/carmack/5-1.png", 0, 0 {}
+}
+
+Sprite JCMAG1, 112, 159
+{
+ XScale 2.83928571
+ YScale 2.83928571
+ Offset 56, 159
+ Patch "PATCHES/carmack/6-0.png", 0, 0 {}
+}
+
+Sprite JCMAG2, 140, 167
+{
+ XScale 2.98214286
+ YScale 2.98214286
+ Offset 70, 167
+ Patch "PATCHES/carmack/6-1.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAG3, 130, 166
+{
+ XScale 2.96428571
+ YScale 2.96428571
+ Offset 65, 166
+ Patch "PATCHES/carmack/6-2.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAG4, 110, 167
+{
+ XScale 2.98214286
+ YScale 2.98214286
+ Offset 55, 167
+ Patch "PATCHES/carmack/6-3.png", 0, 0 { FlipX }
+}
+
+Sprite JCMAG5, 105, 164
+{
+ XScale 2.92857143
+ YScale 2.92857143
+ Offset 52, 164
+ Patch "PATCHES/carmack/6-4.png", 0, 0 {}
+}
+
+Sprite JCMAG6, 110, 167
+{
+ XScale 2.98214286
+ YScale 2.98214286
+ Offset 55, 167
+ Patch "PATCHES/carmack/6-3.png", 0, 0 {}
+}
+
+Sprite JCMAG7, 130, 166
+{
+ XScale 2.96428571
+ YScale 2.96428571
+ Offset 65, 166
+ Patch "PATCHES/carmack/6-2.png", 0, 0 {}
+}
+
+Sprite JCMAG8, 140, 167
+{
+ XScale 2.98214286
+ YScale 2.98214286
+ Offset 70, 167
+ Patch "PATCHES/carmack/6-1.png", 0, 0 {}
+}
+
+Sprite JCMAI0, 128, 147
+{ XScale 3.53571429 YScale 3.53571429 Offset 64, 145
+ Patch "PATCHES/deathfixed/JCMA/I.png", 0, 0 {}
+}
+
+Sprite JCMAJ0, 170, 135
+{ XScale 3.53571429 YScale 3.53571429 Offset 85, 133
+ Patch "PATCHES/deathfixed/JCMA/J.png", 0, 0 {}
+}
+
+Sprite JCMAK0, 162, 117
+{ XScale 3.53571429 YScale 3.53571429 Offset 81, 115
+ Patch "PATCHES/deathfixed/JCMA/K.png", 0, 0 {}
+}
+
+Sprite JCMAL0, 186, 94
+{ XScale 3.53571429 YScale 3.53571429 Offset 93, 92
+ Patch "PATCHES/deathfixed/JCMA/L.png", 0, 0 {}
+}
+
+Sprite JCMAM0, 188, 76
+{ XScale 3.53571429 YScale 3.53571429 Offset 94, 74
+ Patch "PATCHES/deathfixed/JCMA/M.png", 0, 0 {}
+}
+
+Sprite JCMAN0, 188, 76
+{ XScale 3.53571429 YScale 3.53571429 Offset 94, 74
+ Patch "PATCHES/deathfixed/JCMA/N.png", 0, 0 {}
+}
+
+Graphic CMLEFT, 1254, 1254
+{
+ XScale 27.26086957
+ YScale 25.59183673
+ Patch "PATCHES/carmackfaces/CMLEFT.png", 0, 0
+}
+
+Graphic CMCENTR, 1254, 1254
+{
+ XScale 27.26086957
+ YScale 25.59183673
+ Patch "PATCHES/carmackfaces/CMCENTR.png", 0, 0
+}
+
+Graphic CMRIGHT, 1254, 1254
+{
+ XScale 27.26086957
+ YScale 25.59183673
+ Patch "PATCHES/carmackfaces/CMRIGHT.png", 0, 0
+}
+
+Sprite JR05A1, 97, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 48, 190
+ Patch "PATCHES/romero2005/0-0.png", 0, 0 {}
+}
+
+Sprite JR05A2, 103, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 51, 191
+ Patch "PATCHES/romero2005/0-1.png", 0, 0 { FlipX }
+}
+
+Sprite JR05A3, 114, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 57, 191
+ Patch "PATCHES/romero2005/0-2.png", 0, 0 { FlipX }
+}
+
+Sprite JR05A4, 98, 193
+{ XScale 3.44642857 YScale 3.44642857 Offset 49, 193
+ Patch "PATCHES/romero2005/0-3.png", 0, 0 { FlipX }
+}
+
+Sprite JR05A5, 97, 194
+{ XScale 3.46428571 YScale 3.46428571 Offset 48, 194
+ Patch "PATCHES/romero2005/0-4.png", 0, 0 {}
+}
+
+Sprite JR05A6, 98, 193
+{ XScale 3.44642857 YScale 3.44642857 Offset 49, 193
+ Patch "PATCHES/romero2005/0-3.png", 0, 0 {}
+}
+
+Sprite JR05A7, 114, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 57, 191
+ Patch "PATCHES/romero2005/0-2.png", 0, 0 {}
+}
+
+Sprite JR05A8, 103, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 51, 191
+ Patch "PATCHES/romero2005/0-1.png", 0, 0 {}
+}
+
+Sprite JR05B1, 98, 187
+{ XScale 3.33928571 YScale 3.33928571 Offset 49, 187
+ Patch "PATCHES/romero2005/1-0.png", 0, 0 {}
+}
+
+Sprite JR05B2, 106, 185
+{ XScale 3.30357143 YScale 3.30357143 Offset 53, 185
+ Patch "PATCHES/romero2005/1-1.png", 0, 0 { FlipX }
+}
+
+Sprite JR05B3, 116, 187
+{ XScale 3.33928571 YScale 3.33928571 Offset 58, 187
+ Patch "PATCHES/romero2005/1-2.png", 0, 0 { FlipX }
+}
+
+Sprite JR05B4, 100, 184
+{ XScale 3.28571429 YScale 3.28571429 Offset 50, 184
+ Patch "PATCHES/romero2005/1-3.png", 0, 0 { FlipX }
+}
+
+Sprite JR05B5, 97, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 48, 190
+ Patch "PATCHES/romero2005/1-4.png", 0, 0 {}
+}
+
+Sprite JR05B6, 100, 184
+{ XScale 3.28571429 YScale 3.28571429 Offset 50, 184
+ Patch "PATCHES/romero2005/1-3.png", 0, 0 {}
+}
+
+Sprite JR05B7, 116, 187
+{ XScale 3.33928571 YScale 3.33928571 Offset 58, 187
+ Patch "PATCHES/romero2005/1-2.png", 0, 0 {}
+}
+
+Sprite JR05B8, 106, 185
+{ XScale 3.30357143 YScale 3.30357143 Offset 53, 185
+ Patch "PATCHES/romero2005/1-1.png", 0, 0 {}
+}
+
+Sprite JR05C1, 98, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 49, 191
+ Patch "PATCHES/romero2005/2-0.png", 0, 0 {}
+}
+
+Sprite JR05C2, 107, 193
+{ XScale 3.44642857 YScale 3.44642857 Offset 53, 193
+ Patch "PATCHES/romero2005/2-1.png", 0, 0 { FlipX }
+}
+
+Sprite JR05C3, 114, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 57, 191
+ Patch "PATCHES/romero2005/2-2.png", 0, 0 { FlipX }
+}
+
+Sprite JR05C4, 100, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 50, 189
+ Patch "PATCHES/romero2005/2-3.png", 0, 0 { FlipX }
+}
+
+Sprite JR05C5, 97, 194
+{ XScale 3.46428571 YScale 3.46428571 Offset 48, 194
+ Patch "PATCHES/romero2005/0-4.png", 0, 0 { FlipX }
+}
+
+Sprite JR05C6, 100, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 50, 189
+ Patch "PATCHES/romero2005/2-3.png", 0, 0 {}
+}
+
+Sprite JR05C7, 114, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 57, 191
+ Patch "PATCHES/romero2005/2-2.png", 0, 0 {}
+}
+
+Sprite JR05C8, 107, 193
+{ XScale 3.44642857 YScale 3.44642857 Offset 53, 193
+ Patch "PATCHES/romero2005/2-1.png", 0, 0 {}
+}
+
+Sprite JR05D1, 96, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 186
+ Patch "PATCHES/romero2005/3-0.png", 0, 0 {}
+}
+
+Sprite JR05D2, 106, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 53, 188
+ Patch "PATCHES/romero2005/3-1.png", 0, 0 { FlipX }
+}
+
+Sprite JR05D3, 114, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 57, 189
+ Patch "PATCHES/romero2005/3-2.png", 0, 0 { FlipX }
+}
+
+Sprite JR05D4, 97, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 48, 188
+ Patch "PATCHES/romero2005/3-3.png", 0, 0 { FlipX }
+}
+
+Sprite JR05D5, 97, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 48, 190
+ Patch "PATCHES/romero2005/1-4.png", 0, 0 { FlipX }
+}
+
+Sprite JR05D6, 97, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 48, 188
+ Patch "PATCHES/romero2005/3-3.png", 0, 0 {}
+}
+
+Sprite JR05D7, 114, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 57, 189
+ Patch "PATCHES/romero2005/3-2.png", 0, 0 {}
+}
+
+Sprite JR05D8, 106, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 53, 188
+ Patch "PATCHES/romero2005/3-1.png", 0, 0 {}
+}
+
+Sprite JR05E1, 97, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 48, 182
+ Patch "PATCHES/romero2005/4-0.png", 0, 0 {}
+}
+
+Sprite JR05E2, 130, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 65, 180
+ Patch "PATCHES/romero2005/4-1.png", 0, 0 { FlipX }
+}
+
+Sprite JR05E3, 142, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 71, 182
+ Patch "PATCHES/romero2005/4-2.png", 0, 0 { FlipX }
+}
+
+Sprite JR05E4, 129, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 64, 182
+ Patch "PATCHES/romero2005/4-3.png", 0, 0 { FlipX }
+}
+
+Sprite JR05E5, 97, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 48, 182
+ Patch "PATCHES/romero2005/4-4.png", 0, 0 {}
+}
+
+Sprite JR05E6, 129, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 64, 182
+ Patch "PATCHES/romero2005/4-3.png", 0, 0 {}
+}
+
+Sprite JR05E7, 142, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 71, 182
+ Patch "PATCHES/romero2005/4-2.png", 0, 0 {}
+}
+
+Sprite JR05E8, 130, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 65, 180
+ Patch "PATCHES/romero2005/4-1.png", 0, 0 {}
+}
+
+Sprite JR05F1, 98, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 49, 181
+ Patch "PATCHES/romero2005/5-0.png", 0, 0 {}
+}
+
+Sprite JR05F2, 150, 179
+{ XScale 3.19642857 YScale 3.19642857 Offset 75, 179
+ Patch "PATCHES/romero2005/5-1.png", 0, 0 { FlipX }
+}
+
+Sprite JR05F3, 160, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 80, 182
+ Patch "PATCHES/romero2005/5-2.png", 0, 0 { FlipX }
+}
+
+Sprite JR05F4, 136, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 68, 181
+ Patch "PATCHES/romero2005/5-3.png", 0, 0 { FlipX }
+}
+
+Sprite JR05F5, 100, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 50, 181
+ Patch "PATCHES/romero2005/5-4.png", 0, 0 {}
+}
+
+Sprite JR05F6, 136, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 68, 181
+ Patch "PATCHES/romero2005/5-3.png", 0, 0 {}
+}
+
+Sprite JR05F7, 160, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 80, 182
+ Patch "PATCHES/romero2005/5-2.png", 0, 0 {}
+}
+
+Sprite JR05F8, 150, 179
+{ XScale 3.19642857 YScale 3.19642857 Offset 75, 179
+ Patch "PATCHES/romero2005/5-1.png", 0, 0 {}
+}
+
+Sprite JR05G1, 96, 173
+{ XScale 3.08928571 YScale 3.08928571 Offset 48, 173
+ Patch "PATCHES/romero2005/6-0.png", 0, 0 {}
+}
+
+Sprite JR05G2, 111, 167
+{ XScale 2.98214286 YScale 2.98214286 Offset 55, 167
+ Patch "PATCHES/romero2005/6-1.png", 0, 0 { FlipX }
+}
+
+Sprite JR05G3, 134, 164
+{ XScale 2.92857143 YScale 2.92857143 Offset 67, 164
+ Patch "PATCHES/romero2005/6-2.png", 0, 0 { FlipX }
+}
+
+Sprite JR05G4, 133, 164
+{ XScale 2.92857143 YScale 2.92857143 Offset 66, 164
+ Patch "PATCHES/romero2005/6-3.png", 0, 0 { FlipX }
+}
+
+Sprite JR05G5, 127, 161
+{ XScale 2.87500000 YScale 2.87500000 Offset 63, 161
+ Patch "PATCHES/romero2005/6-4.png", 0, 0 {}
+}
+
+Sprite JR05G6, 133, 164
+{ XScale 2.92857143 YScale 2.92857143 Offset 66, 164
+ Patch "PATCHES/romero2005/6-3.png", 0, 0 {}
+}
+
+Sprite JR05G7, 134, 164
+{ XScale 2.92857143 YScale 2.92857143 Offset 67, 164
+ Patch "PATCHES/romero2005/6-2.png", 0, 0 {}
+}
+
+Sprite JR05G8, 111, 167
+{ XScale 2.98214286 YScale 2.98214286 Offset 55, 167
+ Patch "PATCHES/romero2005/6-1.png", 0, 0 {}
+}
+
+Sprite JR05I0, 102, 163
+{ XScale 3.39285714 YScale 3.39285714 Offset 51, 161
+ Patch "PATCHES/deathfixed/JR05/I.png", 0, 0 {}
+}
+
+Sprite JR05J0, 142, 151
+{ XScale 3.39285714 YScale 3.39285714 Offset 71, 149
+ Patch "PATCHES/deathfixed/JR05/J.png", 0, 0 {}
+}
+
+Sprite JR05K0, 183, 121
+{ XScale 3.39285714 YScale 3.39285714 Offset 91, 119
+ Patch "PATCHES/deathfixed/JR05/K.png", 0, 0 {}
+}
+
+Sprite JR05L0, 202, 90
+{ XScale 3.39285714 YScale 3.39285714 Offset 101, 88
+ Patch "PATCHES/deathfixed/JR05/L.png", 0, 0 {}
+}
+
+Sprite JR05M0, 208, 75
+{ XScale 3.39285714 YScale 3.39285714 Offset 104, 73
+ Patch "PATCHES/deathfixed/JR05/M.png", 0, 0 {}
+}
+
+Sprite JR05N0, 208, 75
+{ XScale 3.39285714 YScale 3.39285714 Offset 104, 73
+ Patch "PATCHES/deathfixed/JR05/N.png", 0, 0 {}
+}
+
+Sprite JC06A1, 89, 192
+{ XScale 3.42857143 YScale 3.42857143 Offset 44, 192
+ Patch "PATCHES/carmack2006/0-0.png", 0, 0 {}
+}
+
+Sprite JC06A2, 106, 195
+{ XScale 3.48214286 YScale 3.48214286 Offset 53, 195
+ Patch "PATCHES/carmack2006/0-1.png", 0, 0 { FlipX }
+}
+
+Sprite JC06A3, 101, 193
+{ XScale 3.44642857 YScale 3.44642857 Offset 50, 193
+ Patch "PATCHES/carmack2006/0-2.png", 0, 0 { FlipX }
+}
+
+Sprite JC06A4, 92, 195
+{ XScale 3.48214286 YScale 3.48214286 Offset 46, 195
+ Patch "PATCHES/carmack2006/0-3.png", 0, 0 { FlipX }
+}
+
+Sprite JC06A5, 91, 194
+{ XScale 3.46428571 YScale 3.46428571 Offset 45, 194
+ Patch "PATCHES/carmack2006/0-4.png", 0, 0 {}
+}
+
+Sprite JC06A6, 92, 195
+{ XScale 3.48214286 YScale 3.48214286 Offset 46, 195
+ Patch "PATCHES/carmack2006/0-3.png", 0, 0 {}
+}
+
+Sprite JC06A7, 101, 193
+{ XScale 3.44642857 YScale 3.44642857 Offset 50, 193
+ Patch "PATCHES/carmack2006/0-2.png", 0, 0 {}
+}
+
+Sprite JC06A8, 106, 195
+{ XScale 3.48214286 YScale 3.48214286 Offset 53, 195
+ Patch "PATCHES/carmack2006/0-1.png", 0, 0 {}
+}
+
+Sprite JC06B1, 87, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 43, 190
+ Patch "PATCHES/carmack2006/1-0.png", 0, 0 {}
+}
+
+Sprite JC06B2, 106, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 53, 188
+ Patch "PATCHES/carmack2006/1-1.png", 0, 0 { FlipX }
+}
+
+Sprite JC06B3, 105, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 52, 186
+ Patch "PATCHES/carmack2006/1-2.png", 0, 0 { FlipX }
+}
+
+Sprite JC06B4, 92, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 46, 188
+ Patch "PATCHES/carmack2006/1-3.png", 0, 0 { FlipX }
+}
+
+Sprite JC06B5, 91, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 190
+ Patch "PATCHES/carmack2006/1-4.png", 0, 0 {}
+}
+
+Sprite JC06B6, 92, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 46, 188
+ Patch "PATCHES/carmack2006/1-3.png", 0, 0 {}
+}
+
+Sprite JC06B7, 105, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 52, 186
+ Patch "PATCHES/carmack2006/1-2.png", 0, 0 {}
+}
+
+Sprite JC06B8, 106, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 53, 188
+ Patch "PATCHES/carmack2006/1-1.png", 0, 0 {}
+}
+
+Sprite JC06C1, 88, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 44, 191
+ Patch "PATCHES/carmack2006/2-0.png", 0, 0 {}
+}
+
+Sprite JC06C2, 105, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 52, 191
+ Patch "PATCHES/carmack2006/2-1.png", 0, 0 { FlipX }
+}
+
+Sprite JC06C3, 105, 187
+{ XScale 3.33928571 YScale 3.33928571 Offset 52, 187
+ Patch "PATCHES/carmack2006/2-2.png", 0, 0 { FlipX }
+}
+
+Sprite JC06C4, 91, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 191
+ Patch "PATCHES/carmack2006/2-3.png", 0, 0 { FlipX }
+}
+
+Sprite JC06C5, 91, 194
+{ XScale 3.46428571 YScale 3.46428571 Offset 45, 194
+ Patch "PATCHES/carmack2006/0-4.png", 0, 0 { FlipX }
+}
+
+Sprite JC06C6, 91, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 191
+ Patch "PATCHES/carmack2006/2-3.png", 0, 0 {}
+}
+
+Sprite JC06C7, 105, 187
+{ XScale 3.33928571 YScale 3.33928571 Offset 52, 187
+ Patch "PATCHES/carmack2006/2-2.png", 0, 0 {}
+}
+
+Sprite JC06C8, 105, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 52, 191
+ Patch "PATCHES/carmack2006/2-1.png", 0, 0 {}
+}
+
+Sprite JC06D1, 89, 192
+{ XScale 3.42857143 YScale 3.42857143 Offset 44, 192
+ Patch "PATCHES/carmack2006/3-0.png", 0, 0 {}
+}
+
+Sprite JC06D2, 113, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 56, 189
+ Patch "PATCHES/carmack2006/3-1.png", 0, 0 { FlipX }
+}
+
+Sprite JC06D3, 109, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 54, 186
+ Patch "PATCHES/carmack2006/3-2.png", 0, 0 { FlipX }
+}
+
+Sprite JC06D4, 93, 192
+{ XScale 3.42857143 YScale 3.42857143 Offset 46, 192
+ Patch "PATCHES/carmack2006/3-3.png", 0, 0 { FlipX }
+}
+
+Sprite JC06D5, 91, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 190
+ Patch "PATCHES/carmack2006/1-4.png", 0, 0 { FlipX }
+}
+
+Sprite JC06D6, 93, 192
+{ XScale 3.42857143 YScale 3.42857143 Offset 46, 192
+ Patch "PATCHES/carmack2006/3-3.png", 0, 0 {}
+}
+
+Sprite JC06D7, 109, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 54, 186
+ Patch "PATCHES/carmack2006/3-2.png", 0, 0 {}
+}
+
+Sprite JC06D8, 113, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 56, 189
+ Patch "PATCHES/carmack2006/3-1.png", 0, 0 {}
+}
+
+Sprite JC06E1, 91, 183
+{ XScale 3.26785714 YScale 3.26785714 Offset 45, 183
+ Patch "PATCHES/carmack2006/4-0.png", 0, 0 {}
+}
+
+Sprite JC06E2, 131, 183
+{ XScale 3.26785714 YScale 3.26785714 Offset 65, 183
+ Patch "PATCHES/carmack2006/4-1.png", 0, 0 { FlipX }
+}
+
+Sprite JC06E3, 146, 183
+{ XScale 3.26785714 YScale 3.26785714 Offset 73, 183
+ Patch "PATCHES/carmack2006/4-2.png", 0, 0 { FlipX }
+}
+
+Sprite JC06E4, 121, 177
+{ XScale 3.16071429 YScale 3.16071429 Offset 60, 177
+ Patch "PATCHES/carmack2006/4-3.png", 0, 0 { FlipX }
+}
+
+Sprite JC06E5, 101, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 50, 186
+ Patch "PATCHES/carmack2006/4-4.png", 0, 0 {}
+}
+
+Sprite JC06E6, 121, 177
+{ XScale 3.16071429 YScale 3.16071429 Offset 60, 177
+ Patch "PATCHES/carmack2006/4-3.png", 0, 0 {}
+}
+
+Sprite JC06E7, 146, 183
+{ XScale 3.26785714 YScale 3.26785714 Offset 73, 183
+ Patch "PATCHES/carmack2006/4-2.png", 0, 0 {}
+}
+
+Sprite JC06E8, 131, 183
+{ XScale 3.26785714 YScale 3.26785714 Offset 65, 183
+ Patch "PATCHES/carmack2006/4-1.png", 0, 0 {}
+}
+
+Sprite JC06F1, 94, 183
+{ XScale 3.26785714 YScale 3.26785714 Offset 47, 183
+ Patch "PATCHES/carmack2006/5-0.png", 0, 0 {}
+}
+
+Sprite JC06F2, 163, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 81, 181
+ Patch "PATCHES/carmack2006/5-1.png", 0, 0 { FlipX }
+}
+
+Sprite JC06F3, 180, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 90, 182
+ Patch "PATCHES/carmack2006/5-2.png", 0, 0 { FlipX }
+}
+
+Sprite JC06F4, 157, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 78, 181
+ Patch "PATCHES/carmack2006/5-3.png", 0, 0 { FlipX }
+}
+
+Sprite JC06F5, 101, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 50, 186
+ Patch "PATCHES/carmack2006/4-4.png", 0, 0 {}
+}
+
+Sprite JC06F6, 157, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 78, 181
+ Patch "PATCHES/carmack2006/5-3.png", 0, 0 {}
+}
+
+Sprite JC06F7, 180, 182
+{ XScale 3.25000000 YScale 3.25000000 Offset 90, 182
+ Patch "PATCHES/carmack2006/5-2.png", 0, 0 {}
+}
+
+Sprite JC06F8, 163, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 81, 181
+ Patch "PATCHES/carmack2006/5-1.png", 0, 0 {}
+}
+
+Sprite JC06G1, 93, 179
+{ XScale 3.19642857 YScale 3.19642857 Offset 46, 179
+ Patch "PATCHES/carmack2006/6-0.png", 0, 0 {}
+}
+
+Sprite JC06G2, 89, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 44, 180
+ Patch "PATCHES/carmack2006/6-1.png", 0, 0 { FlipX }
+}
+
+Sprite JC06G3, 94, 177
+{ XScale 3.16071429 YScale 3.16071429 Offset 47, 177
+ Patch "PATCHES/carmack2006/6-2.png", 0, 0 { FlipX }
+}
+
+Sprite JC06G4, 87, 175
+{ XScale 3.12500000 YScale 3.12500000 Offset 43, 175
+ Patch "PATCHES/carmack2006/6-3.png", 0, 0 { FlipX }
+}
+
+Sprite JC06G5, 89, 170
+{ XScale 3.03571429 YScale 3.03571429 Offset 44, 170
+ Patch "PATCHES/carmack2006/6-4.png", 0, 0 {}
+}
+
+Sprite JC06G6, 87, 175
+{ XScale 3.12500000 YScale 3.12500000 Offset 43, 175
+ Patch "PATCHES/carmack2006/6-3.png", 0, 0 {}
+}
+
+Sprite JC06G7, 94, 177
+{ XScale 3.16071429 YScale 3.16071429 Offset 47, 177
+ Patch "PATCHES/carmack2006/6-2.png", 0, 0 {}
+}
+
+Sprite JC06G8, 89, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 44, 180
+ Patch "PATCHES/carmack2006/6-1.png", 0, 0 {}
+}
+
+Sprite JC06I0, 128, 164
+{ XScale 3.42857143 YScale 3.42857143 Offset 64, 162
+ Patch "PATCHES/deathfixed/JC06/I.png", 0, 0 {}
+}
+
+Sprite JC06J0, 159, 146
+{ XScale 3.42857143 YScale 3.42857143 Offset 79, 144
+ Patch "PATCHES/deathfixed/JC06/J.png", 0, 0 {}
+}
+
+Sprite JC06K0, 173, 131
+{ XScale 3.42857143 YScale 3.42857143 Offset 86, 129
+ Patch "PATCHES/deathfixed/JC06/K.png", 0, 0 {}
+}
+
+Sprite JC06L0, 185, 103
+{ XScale 3.42857143 YScale 3.42857143 Offset 92, 101
+ Patch "PATCHES/deathfixed/JC06/L.png", 0, 0 {}
+}
+
+Sprite JC06M0, 679, 276
+{ XScale 11.28919861 YScale 11.28919861 Offset 339, 274
+ Patch "PATCHES/deathfixed/JC06/M.png", 0, 0 {}
+}
+
+Sprite JC06N0, 679, 276
+{ XScale 11.28919861 YScale 11.28919861 Offset 339, 274
+ Patch "PATCHES/deathfixed/JC06/N.png", 0, 0 {}
+}
+
+Sprite SWMKA1, 91, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 190
+ Patch "PATCHES/swolemack/0-0.png", 0, 0 {}
+}
+
+Sprite SWMKA2, 106, 192
+{ XScale 3.42857143 YScale 3.42857143 Offset 53, 192
+ Patch "PATCHES/swolemack/0-1.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKA3, 101, 192
+{ XScale 3.42857143 YScale 3.42857143 Offset 50, 192
+ Patch "PATCHES/swolemack/0-2.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKA4, 94, 193
+{ XScale 3.44642857 YScale 3.44642857 Offset 47, 193
+ Patch "PATCHES/swolemack/0-3.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKA5, 92, 194
+{ XScale 3.46428571 YScale 3.46428571 Offset 46, 194
+ Patch "PATCHES/swolemack/0-4.png", 0, 0 {}
+}
+
+Sprite SWMKA6, 94, 193
+{ XScale 3.44642857 YScale 3.44642857 Offset 47, 193
+ Patch "PATCHES/swolemack/0-3.png", 0, 0 {}
+}
+
+Sprite SWMKA7, 101, 192
+{ XScale 3.42857143 YScale 3.42857143 Offset 50, 192
+ Patch "PATCHES/swolemack/0-2.png", 0, 0 {}
+}
+
+Sprite SWMKA8, 106, 192
+{ XScale 3.42857143 YScale 3.42857143 Offset 53, 192
+ Patch "PATCHES/swolemack/0-1.png", 0, 0 {}
+}
+
+Sprite SWMKB1, 89, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 44, 188
+ Patch "PATCHES/swolemack/1-0.png", 0, 0 {}
+}
+
+Sprite SWMKB2, 108, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 54, 188
+ Patch "PATCHES/swolemack/1-1.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKB3, 105, 185
+{ XScale 3.30357143 YScale 3.30357143 Offset 52, 185
+ Patch "PATCHES/swolemack/1-2.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKB4, 93, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 46, 188
+ Patch "PATCHES/swolemack/1-3.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKB5, 91, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 190
+ Patch "PATCHES/swolemack/1-4.png", 0, 0 {}
+}
+
+Sprite SWMKB6, 93, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 46, 188
+ Patch "PATCHES/swolemack/1-3.png", 0, 0 {}
+}
+
+Sprite SWMKB7, 105, 185
+{ XScale 3.30357143 YScale 3.30357143 Offset 52, 185
+ Patch "PATCHES/swolemack/1-2.png", 0, 0 {}
+}
+
+Sprite SWMKB8, 108, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 54, 188
+ Patch "PATCHES/swolemack/1-1.png", 0, 0 {}
+}
+
+Sprite SWMKC1, 90, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 191
+ Patch "PATCHES/swolemack/2-0.png", 0, 0 {}
+}
+
+Sprite SWMKC2, 107, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 53, 191
+ Patch "PATCHES/swolemack/2-1.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKC3, 105, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 52, 188
+ Patch "PATCHES/swolemack/2-2.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKC4, 91, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 190
+ Patch "PATCHES/swolemack/2-3.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKC5, 92, 194
+{ XScale 3.46428571 YScale 3.46428571 Offset 46, 194
+ Patch "PATCHES/swolemack/0-4.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKC6, 91, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 190
+ Patch "PATCHES/swolemack/2-3.png", 0, 0 {}
+}
+
+Sprite SWMKC7, 105, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 52, 188
+ Patch "PATCHES/swolemack/2-2.png", 0, 0 {}
+}
+
+Sprite SWMKC8, 107, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 53, 191
+ Patch "PATCHES/swolemack/2-1.png", 0, 0 {}
+}
+
+Sprite SWMKD1, 90, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 191
+ Patch "PATCHES/swolemack/3-0.png", 0, 0 {}
+}
+
+Sprite SWMKD2, 114, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 57, 188
+ Patch "PATCHES/swolemack/3-1.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKD3, 107, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 53, 186
+ Patch "PATCHES/swolemack/3-2.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKD4, 93, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 46, 190
+ Patch "PATCHES/swolemack/3-3.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKD5, 91, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 190
+ Patch "PATCHES/swolemack/1-4.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKD6, 93, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 46, 190
+ Patch "PATCHES/swolemack/3-3.png", 0, 0 {}
+}
+
+Sprite SWMKD7, 107, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 53, 186
+ Patch "PATCHES/swolemack/3-2.png", 0, 0 {}
+}
+
+Sprite SWMKD8, 114, 188
+{ XScale 3.35714286 YScale 3.35714286 Offset 57, 188
+ Patch "PATCHES/swolemack/3-1.png", 0, 0 {}
+}
+
+Sprite SWMKE1, 92, 184
+{ XScale 3.28571429 YScale 3.28571429 Offset 46, 184
+ Patch "PATCHES/swolemack/4-0.png", 0, 0 {}
+}
+
+Sprite SWMKE2, 132, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 66, 181
+ Patch "PATCHES/swolemack/4-1.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKE3, 147, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 73, 180
+ Patch "PATCHES/swolemack/4-2.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKE4, 122, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 61, 180
+ Patch "PATCHES/swolemack/4-3.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKE5, 100, 187
+{ XScale 3.33928571 YScale 3.33928571 Offset 50, 187
+ Patch "PATCHES/swolemack/4-4.png", 0, 0 {}
+}
+
+Sprite SWMKE6, 122, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 61, 180
+ Patch "PATCHES/swolemack/4-3.png", 0, 0 {}
+}
+
+Sprite SWMKE7, 147, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 73, 180
+ Patch "PATCHES/swolemack/4-2.png", 0, 0 {}
+}
+
+Sprite SWMKE8, 132, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 66, 181
+ Patch "PATCHES/swolemack/4-1.png", 0, 0 {}
+}
+
+Sprite SWMKF1, 96, 183
+{ XScale 3.26785714 YScale 3.26785714 Offset 48, 183
+ Patch "PATCHES/swolemack/5-0.png", 0, 0 {}
+}
+
+Sprite SWMKF2, 172, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 86, 180
+ Patch "PATCHES/swolemack/5-1.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKF3, 185, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 92, 181
+ Patch "PATCHES/swolemack/5-2.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKF4, 165, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 82, 181
+ Patch "PATCHES/swolemack/5-3.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKF5, 100, 187
+{ XScale 3.33928571 YScale 3.33928571 Offset 50, 187
+ Patch "PATCHES/swolemack/4-4.png", 0, 0 {}
+}
+
+Sprite SWMKF6, 165, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 82, 181
+ Patch "PATCHES/swolemack/5-3.png", 0, 0 {}
+}
+
+Sprite SWMKF7, 185, 181
+{ XScale 3.23214286 YScale 3.23214286 Offset 92, 181
+ Patch "PATCHES/swolemack/5-2.png", 0, 0 {}
+}
+
+Sprite SWMKF8, 172, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 86, 180
+ Patch "PATCHES/swolemack/5-1.png", 0, 0 {}
+}
+
+Sprite SWMKG1, 95, 179
+{ XScale 3.19642857 YScale 3.19642857 Offset 47, 179
+ Patch "PATCHES/swolemack/6-0.png", 0, 0 {}
+}
+
+Sprite SWMKG2, 88, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 44, 180
+ Patch "PATCHES/swolemack/6-1.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKG3, 88, 177
+{ XScale 3.16071429 YScale 3.16071429 Offset 44, 177
+ Patch "PATCHES/swolemack/6-2.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKG4, 85, 175
+{ XScale 3.12500000 YScale 3.12500000 Offset 42, 175
+ Patch "PATCHES/swolemack/6-3.png", 0, 0 { FlipX }
+}
+
+Sprite SWMKG5, 89, 173
+{ XScale 3.08928571 YScale 3.08928571 Offset 44, 173
+ Patch "PATCHES/swolemack/6-4.png", 0, 0 {}
+}
+
+Sprite SWMKG6, 85, 175
+{ XScale 3.12500000 YScale 3.12500000 Offset 42, 175
+ Patch "PATCHES/swolemack/6-3.png", 0, 0 {}
+}
+
+Sprite SWMKG7, 88, 177
+{ XScale 3.16071429 YScale 3.16071429 Offset 44, 177
+ Patch "PATCHES/swolemack/6-2.png", 0, 0 {}
+}
+
+Sprite SWMKG8, 88, 180
+{ XScale 3.21428571 YScale 3.21428571 Offset 44, 180
+ Patch "PATCHES/swolemack/6-1.png", 0, 0 {}
+}
+
+Sprite SWMKI0, 129, 164
+{ XScale 3.39285714 YScale 3.39285714 Offset 64, 162
+ Patch "PATCHES/deathfixed/SWMK/I.png", 0, 0 {}
+}
+
+Sprite SWMKJ0, 159, 144
+{ XScale 3.39285714 YScale 3.39285714 Offset 79, 142
+ Patch "PATCHES/deathfixed/SWMK/J.png", 0, 0 {}
+}
+
+Sprite SWMKK0, 171, 131
+{ XScale 3.39285714 YScale 3.39285714 Offset 85, 129
+ Patch "PATCHES/deathfixed/SWMK/K.png", 0, 0 {}
+}
+
+Sprite SWMKL0, 183, 105
+{ XScale 3.39285714 YScale 3.39285714 Offset 91, 103
+ Patch "PATCHES/deathfixed/SWMK/L.png", 0, 0 {}
+}
+
+Sprite SWMKM0, 677, 282
+{ XScale 11.19310223 YScale 11.19310223 Offset 338, 280
+ Patch "PATCHES/deathfixed/SWMK/M.png", 0, 0 {}
+}
+
+Sprite SWMKN0, 677, 282
+{ XScale 11.19310223 YScale 11.19310223 Offset 338, 280
+ Patch "PATCHES/deathfixed/SWMK/N.png", 0, 0 {}
+}
+
+// Jay Wilbur sprites
+Sprite JAYWA1, 94, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 190
+ Patch "PATCHES/jaywilbur/0-0.png", 0, 0 {}
+}
+Sprite JAYWA2, 113, 193
+{ XScale 3.39285714 YScale 3.39285714 Offset 56, 193
+ Patch "PATCHES/jaywilbur/0-1.png", 0, 0 { FlipX }
+}
+Sprite JAYWA3, 104, 192
+{ XScale 3.39285714 YScale 3.39285714 Offset 52, 192
+ Patch "PATCHES/jaywilbur/0-2.png", 0, 0 { FlipX }
+}
+Sprite JAYWA4, 97, 192
+{ XScale 3.39285714 YScale 3.39285714 Offset 48, 192
+ Patch "PATCHES/jaywilbur/0-3.png", 0, 0 { FlipX }
+}
+Sprite JAYWA5, 96, 194
+{ XScale 3.39285714 YScale 3.39285714 Offset 48, 194
+ Patch "PATCHES/jaywilbur/0-4.png", 0, 0 {}
+}
+Sprite JAYWA6, 97, 192
+{ XScale 3.39285714 YScale 3.39285714 Offset 48, 192
+ Patch "PATCHES/jaywilbur/0-3.png", 0, 0 {}
+}
+Sprite JAYWA7, 104, 192
+{ XScale 3.39285714 YScale 3.39285714 Offset 52, 192
+ Patch "PATCHES/jaywilbur/0-2.png", 0, 0 {}
+}
+Sprite JAYWA8, 113, 193
+{ XScale 3.39285714 YScale 3.39285714 Offset 56, 193
+ Patch "PATCHES/jaywilbur/0-1.png", 0, 0 {}
+}
+Sprite JAYWB1, 94, 189
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 189
+ Patch "PATCHES/jaywilbur/1-0.png", 0, 0 {}
+}
+Sprite JAYWB2, 111, 187
+{ XScale 3.39285714 YScale 3.39285714 Offset 55, 187
+ Patch "PATCHES/jaywilbur/1-1.png", 0, 0 { FlipX }
+}
+Sprite JAYWB3, 110, 187
+{ XScale 3.39285714 YScale 3.39285714 Offset 55, 187
+ Patch "PATCHES/jaywilbur/1-2.png", 0, 0 { FlipX }
+}
+Sprite JAYWB4, 95, 187
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 187
+ Patch "PATCHES/jaywilbur/1-3.png", 0, 0 { FlipX }
+}
+Sprite JAYWB5, 96, 191
+{ XScale 3.39285714 YScale 3.39285714 Offset 48, 191
+ Patch "PATCHES/jaywilbur/1-4.png", 0, 0 {}
+}
+Sprite JAYWB6, 95, 187
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 187
+ Patch "PATCHES/jaywilbur/1-3.png", 0, 0 {}
+}
+Sprite JAYWB7, 110, 187
+{ XScale 3.39285714 YScale 3.39285714 Offset 55, 187
+ Patch "PATCHES/jaywilbur/1-2.png", 0, 0 {}
+}
+Sprite JAYWB8, 111, 187
+{ XScale 3.39285714 YScale 3.39285714 Offset 55, 187
+ Patch "PATCHES/jaywilbur/1-1.png", 0, 0 {}
+}
+Sprite JAYWC1, 94, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 190
+ Patch "PATCHES/jaywilbur/2-0.png", 0, 0 {}
+}
+Sprite JAYWC2, 111, 191
+{ XScale 3.39285714 YScale 3.39285714 Offset 55, 191
+ Patch "PATCHES/jaywilbur/2-1.png", 0, 0 { FlipX }
+}
+Sprite JAYWC3, 108, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 54, 190
+ Patch "PATCHES/jaywilbur/2-2.png", 0, 0 { FlipX }
+}
+Sprite JAYWC4, 93, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 46, 188
+ Patch "PATCHES/jaywilbur/2-3.png", 0, 0 { FlipX }
+}
+Sprite JAYWC5, 96, 192
+{ XScale 3.39285714 YScale 3.39285714 Offset 48, 192
+ Patch "PATCHES/jaywilbur/2-4.png", 0, 0 {}
+}
+Sprite JAYWC6, 93, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 46, 188
+ Patch "PATCHES/jaywilbur/2-3.png", 0, 0 {}
+}
+Sprite JAYWC7, 108, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 54, 190
+ Patch "PATCHES/jaywilbur/2-2.png", 0, 0 {}
+}
+Sprite JAYWC8, 111, 191
+{ XScale 3.39285714 YScale 3.39285714 Offset 55, 191
+ Patch "PATCHES/jaywilbur/2-1.png", 0, 0 {}
+}
+Sprite JAYWD1, 94, 189
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 189
+ Patch "PATCHES/jaywilbur/3-0.png", 0, 0 {}
+}
+Sprite JAYWD2, 117, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 58, 188
+ Patch "PATCHES/jaywilbur/3-1.png", 0, 0 { FlipX }
+}
+Sprite JAYWD3, 110, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 55, 188
+ Patch "PATCHES/jaywilbur/3-2.png", 0, 0 { FlipX }
+}
+Sprite JAYWD4, 93, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 46, 190
+ Patch "PATCHES/jaywilbur/3-3.png", 0, 0 { FlipX }
+}
+Sprite JAYWD5, 96, 191
+{ XScale 3.39285714 YScale 3.39285714 Offset 48, 191
+ Patch "PATCHES/jaywilbur/3-4.png", 0, 0 {}
+}
+Sprite JAYWD6, 93, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 46, 190
+ Patch "PATCHES/jaywilbur/3-3.png", 0, 0 {}
+}
+Sprite JAYWD7, 110, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 55, 188
+ Patch "PATCHES/jaywilbur/3-2.png", 0, 0 {}
+}
+Sprite JAYWD8, 117, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 58, 188
+ Patch "PATCHES/jaywilbur/3-1.png", 0, 0 {}
+}
+Sprite JAYWE1, 95, 186
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 186
+ Patch "PATCHES/jaywilbur/4-0.png", 0, 0 {}
+}
+Sprite JAYWE2, 135, 184
+{ XScale 3.39285714 YScale 3.39285714 Offset 67, 184
+ Patch "PATCHES/jaywilbur/4-1.png", 0, 0 { FlipX }
+}
+Sprite JAYWE3, 149, 183
+{ XScale 3.39285714 YScale 3.39285714 Offset 74, 183
+ Patch "PATCHES/jaywilbur/4-2.png", 0, 0 { FlipX }
+}
+Sprite JAYWE4, 124, 186
+{ XScale 3.39285714 YScale 3.39285714 Offset 62, 186
+ Patch "PATCHES/jaywilbur/4-3.png", 0, 0 { FlipX }
+}
+Sprite JAYWE5, 104, 187
+{ XScale 3.39285714 YScale 3.39285714 Offset 52, 187
+ Patch "PATCHES/jaywilbur/4-4.png", 0, 0 {}
+}
+Sprite JAYWE6, 124, 186
+{ XScale 3.39285714 YScale 3.39285714 Offset 62, 186
+ Patch "PATCHES/jaywilbur/4-3.png", 0, 0 {}
+}
+Sprite JAYWE7, 149, 183
+{ XScale 3.39285714 YScale 3.39285714 Offset 74, 183
+ Patch "PATCHES/jaywilbur/4-2.png", 0, 0 {}
+}
+Sprite JAYWE8, 135, 184
+{ XScale 3.39285714 YScale 3.39285714 Offset 67, 184
+ Patch "PATCHES/jaywilbur/4-1.png", 0, 0 {}
+}
+Sprite JAYWF1, 99, 184
+{ XScale 3.39285714 YScale 3.39285714 Offset 49, 184
+ Patch "PATCHES/jaywilbur/5-0.png", 0, 0 {}
+}
+Sprite JAYWF2, 174, 180
+{ XScale 3.39285714 YScale 3.39285714 Offset 87, 180
+ Patch "PATCHES/jaywilbur/5-1.png", 0, 0 { FlipX }
+}
+Sprite JAYWF3, 186, 183
+{ XScale 3.39285714 YScale 3.39285714 Offset 93, 183
+ Patch "PATCHES/jaywilbur/5-2.png", 0, 0 { FlipX }
+}
+Sprite JAYWF4, 167, 181
+{ XScale 3.39285714 YScale 3.39285714 Offset 83, 181
+ Patch "PATCHES/jaywilbur/5-3.png", 0, 0 { FlipX }
+}
+Sprite JAYWF5, 104, 187
+{ XScale 3.39285714 YScale 3.39285714 Offset 52, 187
+ Patch "PATCHES/jaywilbur/4-4.png", 0, 0 {}
+}
+Sprite JAYWF6, 167, 181
+{ XScale 3.39285714 YScale 3.39285714 Offset 83, 181
+ Patch "PATCHES/jaywilbur/5-3.png", 0, 0 {}
+}
+Sprite JAYWF7, 186, 183
+{ XScale 3.39285714 YScale 3.39285714 Offset 93, 183
+ Patch "PATCHES/jaywilbur/5-2.png", 0, 0 {}
+}
+Sprite JAYWF8, 174, 180
+{ XScale 3.39285714 YScale 3.39285714 Offset 87, 180
+ Patch "PATCHES/jaywilbur/5-1.png", 0, 0 {}
+}
+Sprite JAYWG1, 95, 177
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 177
+ Patch "PATCHES/jaywilbur/6-0.png", 0, 0 {}
+}
+Sprite JAYWG2, 91, 180
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 180
+ Patch "PATCHES/jaywilbur/6-1.png", 0, 0 { FlipX }
+}
+Sprite JAYWG3, 87, 177
+{ XScale 3.39285714 YScale 3.39285714 Offset 43, 177
+ Patch "PATCHES/jaywilbur/6-2.png", 0, 0 { FlipX }
+}
+Sprite JAYWG4, 89, 176
+{ XScale 3.39285714 YScale 3.39285714 Offset 44, 176
+ Patch "PATCHES/jaywilbur/6-3.png", 0, 0 { FlipX }
+}
+Sprite JAYWG5, 90, 174
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 174
+ Patch "PATCHES/jaywilbur/6-4.png", 0, 0 {}
+}
+Sprite JAYWG6, 89, 176
+{ XScale 3.39285714 YScale 3.39285714 Offset 44, 176
+ Patch "PATCHES/jaywilbur/6-3.png", 0, 0 {}
+}
+Sprite JAYWG7, 87, 177
+{ XScale 3.39285714 YScale 3.39285714 Offset 43, 177
+ Patch "PATCHES/jaywilbur/6-2.png", 0, 0 {}
+}
+Sprite JAYWG8, 91, 180
+{ XScale 3.39285714 YScale 3.39285714 Offset 45, 180
+ Patch "PATCHES/jaywilbur/6-1.png", 0, 0 {}
+}
+Sprite JAYWI0, 132, 161
+{ XScale 3.39285714 YScale 3.39285714 Offset 66, 159
+ Patch "PATCHES/deathfixed/JAYW/I.png", 0, 0 {}
+}
+
+Sprite JAYWJ0, 163, 145
+{ XScale 3.39285714 YScale 3.39285714 Offset 81, 143
+ Patch "PATCHES/deathfixed/JAYW/J.png", 0, 0 {}
+}
+
+Sprite JAYWK0, 174, 132
+{ XScale 3.39285714 YScale 3.39285714 Offset 87, 130
+ Patch "PATCHES/deathfixed/JAYW/K.png", 0, 0 {}
+}
+
+Sprite JAYWL0, 183, 109
+{ XScale 3.39285714 YScale 3.39285714 Offset 91, 107
+ Patch "PATCHES/deathfixed/JAYW/L.png", 0, 0 {}
+}
+
+Sprite JAYWM0, 683, 292
+{ XScale 11.18325242 YScale 11.18325242 Offset 341, 290
+ Patch "PATCHES/deathfixed/JAYW/M.png", 0, 0 {}
+}
+
+Sprite JAYWN0, 683, 292
+{ XScale 11.18325242 YScale 11.18325242 Offset 341, 290
+ Patch "PATCHES/deathfixed/JAYW/N.png", 0, 0 {}
+}
+
+Graphic JAYTALLY,46,49 { XScale 1.4375 YScale 1.4375 Patch "GRAPHICS/JAYFACE.png",0,0 }
+
+// Tom Hall sprites
+Sprite TOMHA1, 94, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 47, 191
+ Patch "PATCHES/tomhall/0-0.png", 0, 0 {}
+}
+Sprite TOMHA2, 113, 195
+{ XScale 3.41071429 YScale 3.41071429 Offset 56, 195
+ Patch "PATCHES/tomhall/0-1.png", 0, 0 { FlipX }
+}
+Sprite TOMHA3, 109, 194
+{ XScale 3.41071429 YScale 3.41071429 Offset 54, 194
+ Patch "PATCHES/tomhall/0-2.png", 0, 0 { FlipX }
+}
+Sprite TOMHA4, 98, 196
+{ XScale 3.41071429 YScale 3.41071429 Offset 49, 196
+ Patch "PATCHES/tomhall/0-3.png", 0, 0 { FlipX }
+}
+Sprite TOMHA5, 95, 195
+{ XScale 3.41071429 YScale 3.41071429 Offset 47, 195
+ Patch "PATCHES/tomhall/0-4.png", 0, 0 {}
+}
+Sprite TOMHA6, 98, 196
+{ XScale 3.41071429 YScale 3.41071429 Offset 49, 196
+ Patch "PATCHES/tomhall/0-3.png", 0, 0 {}
+}
+Sprite TOMHA7, 109, 194
+{ XScale 3.41071429 YScale 3.41071429 Offset 54, 194
+ Patch "PATCHES/tomhall/0-2.png", 0, 0 {}
+}
+Sprite TOMHA8, 113, 195
+{ XScale 3.41071429 YScale 3.41071429 Offset 56, 195
+ Patch "PATCHES/tomhall/0-1.png", 0, 0 {}
+}
+Sprite TOMHB1, 94, 190
+{ XScale 3.41071429 YScale 3.41071429 Offset 47, 190
+ Patch "PATCHES/tomhall/1-0.png", 0, 0 {}
+}
+Sprite TOMHB2, 112, 190
+{ XScale 3.41071429 YScale 3.41071429 Offset 56, 190
+ Patch "PATCHES/tomhall/1-1.png", 0, 0 { FlipX }
+}
+Sprite TOMHB3, 113, 188
+{ XScale 3.41071429 YScale 3.41071429 Offset 56, 188
+ Patch "PATCHES/tomhall/1-2.png", 0, 0 { FlipX }
+}
+Sprite TOMHB4, 99, 194
+{ XScale 3.41071429 YScale 3.41071429 Offset 49, 194
+ Patch "PATCHES/tomhall/1-3.png", 0, 0 { FlipX }
+}
+Sprite TOMHB5, 96, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 48, 191
+ Patch "PATCHES/tomhall/1-4.png", 0, 0 {}
+}
+Sprite TOMHB6, 99, 194
+{ XScale 3.41071429 YScale 3.41071429 Offset 49, 194
+ Patch "PATCHES/tomhall/1-3.png", 0, 0 {}
+}
+Sprite TOMHB7, 113, 188
+{ XScale 3.41071429 YScale 3.41071429 Offset 56, 188
+ Patch "PATCHES/tomhall/1-2.png", 0, 0 {}
+}
+Sprite TOMHB8, 112, 190
+{ XScale 3.41071429 YScale 3.41071429 Offset 56, 190
+ Patch "PATCHES/tomhall/1-1.png", 0, 0 {}
+}
+Sprite TOMHC1, 95, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 47, 191
+ Patch "PATCHES/tomhall/2-0.png", 0, 0 {}
+}
+Sprite TOMHC2, 112, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 56, 191
+ Patch "PATCHES/tomhall/2-1.png", 0, 0 { FlipX }
+}
+Sprite TOMHC3, 109, 189
+{ XScale 3.41071429 YScale 3.41071429 Offset 54, 189
+ Patch "PATCHES/tomhall/2-2.png", 0, 0 { FlipX }
+}
+Sprite TOMHC4, 99, 192
+{ XScale 3.41071429 YScale 3.41071429 Offset 49, 192
+ Patch "PATCHES/tomhall/2-3.png", 0, 0 { FlipX }
+}
+Sprite TOMHC5, 96, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 48, 191
+ Patch "PATCHES/tomhall/2-4.png", 0, 0 {}
+}
+Sprite TOMHC6, 99, 192
+{ XScale 3.41071429 YScale 3.41071429 Offset 49, 192
+ Patch "PATCHES/tomhall/2-3.png", 0, 0 {}
+}
+Sprite TOMHC7, 109, 189
+{ XScale 3.41071429 YScale 3.41071429 Offset 54, 189
+ Patch "PATCHES/tomhall/2-2.png", 0, 0 {}
+}
+Sprite TOMHC8, 112, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 56, 191
+ Patch "PATCHES/tomhall/2-1.png", 0, 0 {}
+}
+Sprite TOMHD1, 95, 191
+{ XScale 3.41071429 YScale 3.41071429 Offset 47, 191
+ Patch "PATCHES/tomhall/3-0.png", 0, 0 {}
+}
+Sprite TOMHD2, 122, 190
+{ XScale 3.41071429 YScale 3.41071429 Offset 61, 190
+ Patch "PATCHES/tomhall/3-1.png", 0, 0 { FlipX }
+}
+Sprite TOMHD3, 110, 189
+{ XScale 3.41071429 YScale 3.41071429 Offset 55, 189
+ Patch "PATCHES/tomhall/3-2.png", 0, 0 { FlipX }
+}
+Sprite TOMHD4, 99, 192
+{ XScale 3.41071429 YScale 3.41071429 Offset 49, 192
+ Patch "PATCHES/tomhall/3-3.png", 0, 0 { FlipX }
+}
+Sprite TOMHD5, 96, 192
+{ XScale 3.41071429 YScale 3.41071429 Offset 48, 192
+ Patch "PATCHES/tomhall/3-4.png", 0, 0 {}
+}
+Sprite TOMHD6, 99, 192
+{ XScale 3.41071429 YScale 3.41071429 Offset 49, 192
+ Patch "PATCHES/tomhall/3-3.png", 0, 0 {}
+}
+Sprite TOMHD7, 110, 189
+{ XScale 3.41071429 YScale 3.41071429 Offset 55, 189
+ Patch "PATCHES/tomhall/3-2.png", 0, 0 {}
+}
+Sprite TOMHD8, 122, 190
+{ XScale 3.41071429 YScale 3.41071429 Offset 61, 190
+ Patch "PATCHES/tomhall/3-1.png", 0, 0 {}
+}
+Sprite TOMHE1, 97, 186
+{ XScale 3.41071429 YScale 3.41071429 Offset 48, 186
+ Patch "PATCHES/tomhall/4-0.png", 0, 0 {}
+}
+Sprite TOMHE2, 136, 186
+{ XScale 3.41071429 YScale 3.41071429 Offset 68, 186
+ Patch "PATCHES/tomhall/4-1.png", 0, 0 { FlipX }
+}
+Sprite TOMHE3, 149, 185
+{ XScale 3.41071429 YScale 3.41071429 Offset 74, 185
+ Patch "PATCHES/tomhall/4-2.png", 0, 0 { FlipX }
+}
+Sprite TOMHE4, 125, 187
+{ XScale 3.41071429 YScale 3.41071429 Offset 62, 187
+ Patch "PATCHES/tomhall/4-3.png", 0, 0 { FlipX }
+}
+Sprite TOMHE5, 105, 190
+{ XScale 3.41071429 YScale 3.41071429 Offset 52, 190
+ Patch "PATCHES/tomhall/4-4.png", 0, 0 {}
+}
+Sprite TOMHE6, 125, 187
+{ XScale 3.41071429 YScale 3.41071429 Offset 62, 187
+ Patch "PATCHES/tomhall/4-3.png", 0, 0 {}
+}
+Sprite TOMHE7, 149, 185
+{ XScale 3.41071429 YScale 3.41071429 Offset 74, 185
+ Patch "PATCHES/tomhall/4-2.png", 0, 0 {}
+}
+Sprite TOMHE8, 136, 186
+{ XScale 3.41071429 YScale 3.41071429 Offset 68, 186
+ Patch "PATCHES/tomhall/4-1.png", 0, 0 {}
+}
+Sprite TOMHF1, 101, 185
+{ XScale 3.41071429 YScale 3.41071429 Offset 50, 185
+ Patch "PATCHES/tomhall/5-0.png", 0, 0 {}
+}
+Sprite TOMHF2, 174, 184
+{ XScale 3.41071429 YScale 3.41071429 Offset 87, 184
+ Patch "PATCHES/tomhall/5-1.png", 0, 0 { FlipX }
+}
+Sprite TOMHF3, 190, 184
+{ XScale 3.41071429 YScale 3.41071429 Offset 95, 184
+ Patch "PATCHES/tomhall/5-2.png", 0, 0 { FlipX }
+}
+Sprite TOMHF4, 168, 184
+{ XScale 3.41071429 YScale 3.41071429 Offset 84, 184
+ Patch "PATCHES/tomhall/5-3.png", 0, 0 { FlipX }
+}
+Sprite TOMHF5, 105, 190
+{ XScale 3.41071429 YScale 3.41071429 Offset 52, 190
+ Patch "PATCHES/tomhall/4-4.png", 0, 0 {}
+}
+Sprite TOMHF6, 168, 184
+{ XScale 3.41071429 YScale 3.41071429 Offset 84, 184
+ Patch "PATCHES/tomhall/5-3.png", 0, 0 {}
+}
+Sprite TOMHF7, 190, 184
+{ XScale 3.41071429 YScale 3.41071429 Offset 95, 184
+ Patch "PATCHES/tomhall/5-2.png", 0, 0 {}
+}
+Sprite TOMHF8, 174, 184
+{ XScale 3.41071429 YScale 3.41071429 Offset 87, 184
+ Patch "PATCHES/tomhall/5-1.png", 0, 0 {}
+}
+Sprite TOMHG1, 96, 178
+{ XScale 3.41071429 YScale 3.41071429 Offset 48, 178
+ Patch "PATCHES/tomhall/6-0.png", 0, 0 {}
+}
+Sprite TOMHG2, 91, 181
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 181
+ Patch "PATCHES/tomhall/6-1.png", 0, 0 { FlipX }
+}
+Sprite TOMHG3, 90, 179
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 179
+ Patch "PATCHES/tomhall/6-2.png", 0, 0 { FlipX }
+}
+Sprite TOMHG4, 90, 177
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 177
+ Patch "PATCHES/tomhall/6-3.png", 0, 0 { FlipX }
+}
+Sprite TOMHG5, 91, 176
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 176
+ Patch "PATCHES/tomhall/6-4.png", 0, 0 {}
+}
+Sprite TOMHG6, 90, 177
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 177
+ Patch "PATCHES/tomhall/6-3.png", 0, 0 {}
+}
+Sprite TOMHG7, 90, 179
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 179
+ Patch "PATCHES/tomhall/6-2.png", 0, 0 {}
+}
+Sprite TOMHG8, 91, 181
+{ XScale 3.41071429 YScale 3.41071429 Offset 45, 181
+ Patch "PATCHES/tomhall/6-1.png", 0, 0 {}
+}
+Sprite TOMHI0, 133, 161
+{ XScale 3.41071429 YScale 3.41071429 Offset 66, 159
+ Patch "PATCHES/deathfixed/TOMH/I.png", 0, 0 {}
+}
+
+Sprite TOMHJ0, 168, 147
+{ XScale 3.41071429 YScale 3.41071429 Offset 84, 145
+ Patch "PATCHES/deathfixed/TOMH/J.png", 0, 0 {}
+}
+
+Sprite TOMHK0, 179, 135
+{ XScale 3.41071429 YScale 3.41071429 Offset 89, 133
+ Patch "PATCHES/deathfixed/TOMH/K.png", 0, 0 {}
+}
+
+Sprite TOMHL0, 184, 106
+{ XScale 3.41071429 YScale 3.41071429 Offset 92, 104
+ Patch "PATCHES/deathfixed/TOMH/L.png", 0, 0 {}
+}
+
+Sprite TOMHM0, 677, 283
+{ XScale 11.25201332 YScale 11.25201332 Offset 338, 281
+ Patch "PATCHES/deathfixed/TOMH/M.png", 0, 0 {}
+}
+
+Sprite TOMHN0, 677, 283
+{ XScale 11.25201332 YScale 11.25201332 Offset 338, 281
+ Patch "PATCHES/deathfixed/TOMH/N.png", 0, 0 {}
+}
+
+Graphic TOMTALLY,46,49 { XScale 1.4375 YScale 1.4375 Patch "GRAPHICS/TOMFACE.png",0,0 }
+
+// Full-detail Jay and Tom portraits
+Graphic JAYLEFT, 1254, 1254
+{ XScale 27.26086957 YScale 25.59183673
+ Patch "PATCHES/jayfaces/JAYLEFT.png", 0, 0
+}
+Graphic JAYFACE, 1254, 1254
+{ XScale 27.26086957 YScale 25.59183673
+ Patch "PATCHES/jayfaces/JAYFACE.png", 0, 0
+}
+Graphic JAYRIGHT, 1254, 1254
+{ XScale 27.26086957 YScale 25.59183673
+ Patch "PATCHES/jayfaces/JAYRIGHT.png", 0, 0
+}
+Graphic TOMLEFT, 1254, 1254
+{ XScale 27.26086957 YScale 25.59183673
+ Patch "PATCHES/tomfaces/TOMLEFT.png", 0, 0
+}
+Graphic TOMFACE, 1254, 1254
+{ XScale 27.26086957 YScale 25.59183673
+ Patch "PATCHES/tomfaces/TOMFACE.png", 0, 0
+}
+Graphic TOMRIGHT, 1254, 1254
+{ XScale 27.26086957 YScale 25.59183673
+ Patch "PATCHES/tomfaces/TOMRIGHT.png", 0, 0
+}
+// End full-detail portraits
+
+// Present-day Tom assets
+Sprite TMPRA1, 94, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 47, 186
+ Patch "PATCHES/tompresent/0-0.png", 0, 0 {}
+}
+Sprite TMPRA2, 116, 189
+{ XScale 3.32142857 YScale 3.32142857 Offset 58, 189
+ Patch "PATCHES/tompresent/0-1.png", 0, 0 { FlipX }
+}
+Sprite TMPRA3, 112, 191
+{ XScale 3.32142857 YScale 3.32142857 Offset 56, 191
+ Patch "PATCHES/tompresent/0-2.png", 0, 0 { FlipX }
+}
+Sprite TMPRA4, 98, 191
+{ XScale 3.32142857 YScale 3.32142857 Offset 49, 191
+ Patch "PATCHES/tompresent/0-3.png", 0, 0 { FlipX }
+}
+Sprite TMPRA5, 97, 191
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 191
+ Patch "PATCHES/tompresent/0-4.png", 0, 0 {}
+}
+Sprite TMPRA6, 98, 191
+{ XScale 3.32142857 YScale 3.32142857 Offset 49, 191
+ Patch "PATCHES/tompresent/0-3.png", 0, 0 {}
+}
+Sprite TMPRA7, 112, 191
+{ XScale 3.32142857 YScale 3.32142857 Offset 56, 191
+ Patch "PATCHES/tompresent/0-2.png", 0, 0 {}
+}
+Sprite TMPRA8, 116, 189
+{ XScale 3.32142857 YScale 3.32142857 Offset 58, 189
+ Patch "PATCHES/tompresent/0-1.png", 0, 0 {}
+}
+Sprite TMPRB1, 94, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 47, 186
+ Patch "PATCHES/tompresent/1-0.png", 0, 0 {}
+}
+Sprite TMPRB2, 114, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 57, 186
+ Patch "PATCHES/tompresent/1-1.png", 0, 0 { FlipX }
+}
+Sprite TMPRB3, 116, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 58, 185
+ Patch "PATCHES/tompresent/1-2.png", 0, 0 { FlipX }
+}
+Sprite TMPRB4, 97, 189
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 189
+ Patch "PATCHES/tompresent/1-3.png", 0, 0 { FlipX }
+}
+Sprite TMPRB5, 97, 187
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 187
+ Patch "PATCHES/tompresent/1-4.png", 0, 0 {}
+}
+Sprite TMPRB6, 97, 189
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 189
+ Patch "PATCHES/tompresent/1-3.png", 0, 0 {}
+}
+Sprite TMPRB7, 116, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 58, 185
+ Patch "PATCHES/tompresent/1-2.png", 0, 0 {}
+}
+Sprite TMPRB8, 114, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 57, 186
+ Patch "PATCHES/tompresent/1-1.png", 0, 0 {}
+}
+Sprite TMPRC1, 94, 184
+{ XScale 3.32142857 YScale 3.32142857 Offset 47, 184
+ Patch "PATCHES/tompresent/2-0.png", 0, 0 {}
+}
+Sprite TMPRC2, 113, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 56, 185
+ Patch "PATCHES/tompresent/2-1.png", 0, 0 { FlipX }
+}
+Sprite TMPRC3, 114, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 57, 185
+ Patch "PATCHES/tompresent/2-2.png", 0, 0 { FlipX }
+}
+Sprite TMPRC4, 97, 188
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 188
+ Patch "PATCHES/tompresent/2-3.png", 0, 0 { FlipX }
+}
+Sprite TMPRC5, 98, 189
+{ XScale 3.32142857 YScale 3.32142857 Offset 49, 189
+ Patch "PATCHES/tompresent/2-4.png", 0, 0 {}
+}
+Sprite TMPRC6, 97, 188
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 188
+ Patch "PATCHES/tompresent/2-3.png", 0, 0 {}
+}
+Sprite TMPRC7, 114, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 57, 185
+ Patch "PATCHES/tompresent/2-2.png", 0, 0 {}
+}
+Sprite TMPRC8, 113, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 56, 185
+ Patch "PATCHES/tompresent/2-1.png", 0, 0 {}
+}
+Sprite TMPRD1, 94, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 47, 186
+ Patch "PATCHES/tompresent/1-0.png", 0, 0 {}
+}
+Sprite TMPRD2, 114, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 57, 186
+ Patch "PATCHES/tompresent/1-1.png", 0, 0 { FlipX }
+}
+Sprite TMPRD3, 116, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 58, 185
+ Patch "PATCHES/tompresent/1-2.png", 0, 0 { FlipX }
+}
+Sprite TMPRD4, 97, 189
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 189
+ Patch "PATCHES/tompresent/1-3.png", 0, 0 { FlipX }
+}
+Sprite TMPRD5, 97, 187
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 187
+ Patch "PATCHES/tompresent/1-4.png", 0, 0 {}
+}
+Sprite TMPRD6, 97, 189
+{ XScale 3.32142857 YScale 3.32142857 Offset 48, 189
+ Patch "PATCHES/tompresent/1-3.png", 0, 0 {}
+}
+Sprite TMPRD7, 116, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 58, 185
+ Patch "PATCHES/tompresent/1-2.png", 0, 0 {}
+}
+Sprite TMPRD8, 114, 186
+{ XScale 3.32142857 YScale 3.32142857 Offset 57, 186
+ Patch "PATCHES/tompresent/1-1.png", 0, 0 {}
+}
+Sprite TMPRE1, 93, 189
+{ XScale 3.32142857 YScale 3.32142857 Offset 46, 189
+ Patch "PATCHES/tompresent/3-0.png", 0, 0 {}
+}
+Sprite TMPRE2, 126, 188
+{ XScale 3.32142857 YScale 3.32142857 Offset 63, 188
+ Patch "PATCHES/tompresent/3-1.png", 0, 0 { FlipX }
+}
+Sprite TMPRE3, 118, 188
+{ XScale 3.32142857 YScale 3.32142857 Offset 59, 188
+ Patch "PATCHES/tompresent/3-2.png", 0, 0 { FlipX }
+}
+Sprite TMPRE4, 101, 188
+{ XScale 3.32142857 YScale 3.32142857 Offset 50, 188
+ Patch "PATCHES/tompresent/3-3.png", 0, 0 { FlipX }
+}
+Sprite TMPRE5, 99, 190
+{ XScale 3.32142857 YScale 3.32142857 Offset 49, 190
+ Patch "PATCHES/tompresent/3-4.png", 0, 0 {}
+}
+Sprite TMPRE6, 101, 188
+{ XScale 3.32142857 YScale 3.32142857 Offset 50, 188
+ Patch "PATCHES/tompresent/3-3.png", 0, 0 {}
+}
+Sprite TMPRE7, 118, 188
+{ XScale 3.32142857 YScale 3.32142857 Offset 59, 188
+ Patch "PATCHES/tompresent/3-2.png", 0, 0 {}
+}
+Sprite TMPRE8, 126, 188
+{ XScale 3.32142857 YScale 3.32142857 Offset 63, 188
+ Patch "PATCHES/tompresent/3-1.png", 0, 0 {}
+}
+Sprite TMPRF1, 102, 187
+{ XScale 3.32142857 YScale 3.32142857 Offset 51, 187
+ Patch "PATCHES/tompresent/4-0.png", 0, 0 {}
+}
+Sprite TMPRF2, 177, 184
+{ XScale 3.32142857 YScale 3.32142857 Offset 88, 184
+ Patch "PATCHES/tompresent/4-1.png", 0, 0 { FlipX }
+}
+Sprite TMPRF3, 190, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 95, 185
+ Patch "PATCHES/tompresent/4-2.png", 0, 0 { FlipX }
+}
+Sprite TMPRF4, 170, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 85, 185
+ Patch "PATCHES/tompresent/4-3.png", 0, 0 { FlipX }
+}
+Sprite TMPRF5, 99, 190
+{ XScale 3.32142857 YScale 3.32142857 Offset 49, 190
+ Patch "PATCHES/tompresent/3-4.png", 0, 0 {}
+}
+Sprite TMPRF6, 170, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 85, 185
+ Patch "PATCHES/tompresent/4-3.png", 0, 0 {}
+}
+Sprite TMPRF7, 190, 185
+{ XScale 3.32142857 YScale 3.32142857 Offset 95, 185
+ Patch "PATCHES/tompresent/4-2.png", 0, 0 {}
+}
+Sprite TMPRF8, 177, 184
+{ XScale 3.32142857 YScale 3.32142857 Offset 88, 184
+ Patch "PATCHES/tompresent/4-1.png", 0, 0 {}
+}
+Sprite TMPRG1, 100, 184
+{ XScale 3.32142857 YScale 3.32142857 Offset 50, 184
+ Patch "PATCHES/tompresent/5-0.png", 0, 0 {}
+}
+Sprite TMPRG2, 93, 179
+{ XScale 3.32142857 YScale 3.32142857 Offset 46, 179
+ Patch "PATCHES/tompresent/5-1.png", 0, 0 { FlipX }
+}
+Sprite TMPRG3, 98, 179
+{ XScale 3.32142857 YScale 3.32142857 Offset 49, 179
+ Patch "PATCHES/tompresent/5-2.png", 0, 0 { FlipX }
+}
+Sprite TMPRG4, 92, 180
+{ XScale 3.32142857 YScale 3.32142857 Offset 46, 180
+ Patch "PATCHES/tompresent/5-3.png", 0, 0 { FlipX }
+}
+Sprite TMPRG5, 91, 180
+{ XScale 3.32142857 YScale 3.32142857 Offset 45, 180
+ Patch "PATCHES/tompresent/5-4.png", 0, 0 {}
+}
+Sprite TMPRG6, 92, 180
+{ XScale 3.32142857 YScale 3.32142857 Offset 46, 180
+ Patch "PATCHES/tompresent/5-3.png", 0, 0 {}
+}
+Sprite TMPRG7, 98, 179
+{ XScale 3.32142857 YScale 3.32142857 Offset 49, 179
+ Patch "PATCHES/tompresent/5-2.png", 0, 0 {}
+}
+Sprite TMPRG8, 93, 179
+{ XScale 3.32142857 YScale 3.32142857 Offset 46, 179
+ Patch "PATCHES/tompresent/5-1.png", 0, 0 {}
+}
+Sprite TMPRI0, 142, 159
+{ XScale 3.32142857 YScale 3.32142857 Offset 71, 157
+ Patch "PATCHES/deathfixed/TMPR/I.png", 0, 0 {}
+}
+
+Sprite TMPRJ0, 170, 147
+{ XScale 3.32142857 YScale 3.32142857 Offset 85, 145
+ Patch "PATCHES/deathfixed/TMPR/J.png", 0, 0 {}
+}
+
+Sprite TMPRK0, 172, 134
+{ XScale 3.32142857 YScale 3.32142857 Offset 86, 132
+ Patch "PATCHES/deathfixed/TMPR/K.png", 0, 0 {}
+}
+
+Sprite TMPRL0, 186, 112
+{ XScale 3.32142857 YScale 3.32142857 Offset 93, 110
+ Patch "PATCHES/deathfixed/TMPR/L.png", 0, 0 {}
+}
+
+Sprite TMPRM0, 692, 309
+{ XScale 10.93369788 YScale 10.93369788 Offset 346, 307
+ Patch "PATCHES/deathfixed/TMPR/M.png", 0, 0 {}
+}
+
+Sprite TMPRN0, 692, 309
+{ XScale 10.93369788 YScale 10.93369788 Offset 346, 307
+ Patch "PATCHES/deathfixed/TMPR/N.png", 0, 0 {}
+}
+
+Graphic TMPLEFT, 724, 724
+{ XScale 15.73913043 YScale 14.77551020
+ Patch "PATCHES/tompresent/TMPLEFT.png", 0, 0
+}
+Graphic TMPFACE, 724, 724
+{ XScale 15.73913043 YScale 14.77551020
+ Patch "PATCHES/tompresent/TMPFACE.png", 0, 0
+}
+Graphic TMPRIGHT, 724, 724
+{ XScale 15.73913043 YScale 14.77551020
+ Patch "PATCHES/tompresent/TMPRIGHT.png", 0, 0
+}
+// End present-day Tom assets
+
+// Young Adrian assets
+Sprite ADRNA1, 99, 193
+{ XScale 3.37500000 YScale 3.37500000 Offset 49, 191
+ Patch "PATCHES/adrian/0-0.png", 0, 0 {}
+}
+Sprite ADRNA2, 118, 197
+{ XScale 3.37500000 YScale 3.37500000 Offset 59, 195
+ Patch "PATCHES/adrian/0-1.png", 0, 0 { FlipX }
+}
+Sprite ADRNA3, 116, 199
+{ XScale 3.37500000 YScale 3.37500000 Offset 58, 197
+ Patch "PATCHES/adrian/0-2.png", 0, 0 { FlipX }
+}
+Sprite ADRNA4, 104, 200
+{ XScale 3.37500000 YScale 3.37500000 Offset 52, 198
+ Patch "PATCHES/adrian/0-3.png", 0, 0 { FlipX }
+}
+Sprite ADRNA5, 101, 200
+{ XScale 3.37500000 YScale 3.37500000 Offset 50, 198
+ Patch "PATCHES/adrian/0-4.png", 0, 0 {}
+}
+Sprite ADRNA6, 104, 200
+{ XScale 3.37500000 YScale 3.37500000 Offset 52, 198
+ Patch "PATCHES/adrian/0-3.png", 0, 0 {}
+}
+Sprite ADRNA7, 116, 199
+{ XScale 3.37500000 YScale 3.37500000 Offset 58, 197
+ Patch "PATCHES/adrian/0-2.png", 0, 0 {}
+}
+Sprite ADRNA8, 118, 197
+{ XScale 3.37500000 YScale 3.37500000 Offset 59, 195
+ Patch "PATCHES/adrian/0-1.png", 0, 0 {}
+}
+Sprite ADRNB1, 99, 192
+{ XScale 3.37500000 YScale 3.37500000 Offset 49, 190
+ Patch "PATCHES/adrian/1-0.png", 0, 0 {}
+}
+Sprite ADRNB2, 118, 194
+{ XScale 3.37500000 YScale 3.37500000 Offset 59, 192
+ Patch "PATCHES/adrian/1-1.png", 0, 0 { FlipX }
+}
+Sprite ADRNB3, 117, 193
+{ XScale 3.37500000 YScale 3.37500000 Offset 58, 191
+ Patch "PATCHES/adrian/1-2.png", 0, 0 { FlipX }
+}
+Sprite ADRNB4, 105, 197
+{ XScale 3.37500000 YScale 3.37500000 Offset 52, 195
+ Patch "PATCHES/adrian/1-3.png", 0, 0 { FlipX }
+}
+Sprite ADRNB5, 101, 195
+{ XScale 3.37500000 YScale 3.37500000 Offset 50, 193
+ Patch "PATCHES/adrian/1-4.png", 0, 0 {}
+}
+Sprite ADRNB6, 105, 197
+{ XScale 3.37500000 YScale 3.37500000 Offset 52, 195
+ Patch "PATCHES/adrian/1-3.png", 0, 0 {}
+}
+Sprite ADRNB7, 117, 193
+{ XScale 3.37500000 YScale 3.37500000 Offset 58, 191
+ Patch "PATCHES/adrian/1-2.png", 0, 0 {}
+}
+Sprite ADRNB8, 118, 194
+{ XScale 3.37500000 YScale 3.37500000 Offset 59, 192
+ Patch "PATCHES/adrian/1-1.png", 0, 0 {}
+}
+Sprite ADRNC1, 100, 194
+{ XScale 3.37500000 YScale 3.37500000 Offset 50, 192
+ Patch "PATCHES/adrian/2-0.png", 0, 0 {}
+}
+Sprite ADRNC2, 118, 195
+{ XScale 3.37500000 YScale 3.37500000 Offset 59, 193
+ Patch "PATCHES/adrian/2-1.png", 0, 0 { FlipX }
+}
+Sprite ADRNC3, 114, 196
+{ XScale 3.37500000 YScale 3.37500000 Offset 57, 194
+ Patch "PATCHES/adrian/2-2.png", 0, 0 { FlipX }
+}
+Sprite ADRNC4, 105, 196
+{ XScale 3.37500000 YScale 3.37500000 Offset 52, 194
+ Patch "PATCHES/adrian/2-3.png", 0, 0 { FlipX }
+}
+Sprite ADRNC5, 101, 195
+{ XScale 3.37500000 YScale 3.37500000 Offset 50, 193
+ Patch "PATCHES/adrian/2-4.png", 0, 0 {}
+}
+Sprite ADRNC6, 105, 196
+{ XScale 3.37500000 YScale 3.37500000 Offset 52, 194
+ Patch "PATCHES/adrian/2-3.png", 0, 0 {}
+}
+Sprite ADRNC7, 114, 196
+{ XScale 3.37500000 YScale 3.37500000 Offset 57, 194
+ Patch "PATCHES/adrian/2-2.png", 0, 0 {}
+}
+Sprite ADRNC8, 118, 195
+{ XScale 3.37500000 YScale 3.37500000 Offset 59, 193
+ Patch "PATCHES/adrian/2-1.png", 0, 0 {}
+}
+Sprite ADRND1, 100, 193
+{ XScale 3.37500000 YScale 3.37500000 Offset 50, 191
+ Patch "PATCHES/adrian/3-0.png", 0, 0 {}
+}
+Sprite ADRND2, 126, 195
+{ XScale 3.37500000 YScale 3.37500000 Offset 63, 193
+ Patch "PATCHES/adrian/3-1.png", 0, 0 { FlipX }
+}
+Sprite ADRND3, 114, 193
+{ XScale 3.37500000 YScale 3.37500000 Offset 57, 191
+ Patch "PATCHES/adrian/3-2.png", 0, 0 { FlipX }
+}
+Sprite ADRND4, 105, 196
+{ XScale 3.37500000 YScale 3.37500000 Offset 52, 194
+ Patch "PATCHES/adrian/3-3.png", 0, 0 { FlipX }
+}
+Sprite ADRND5, 101, 196
+{ XScale 3.37500000 YScale 3.37500000 Offset 50, 194
+ Patch "PATCHES/adrian/3-4.png", 0, 0 {}
+}
+Sprite ADRND6, 105, 196
+{ XScale 3.37500000 YScale 3.37500000 Offset 52, 194
+ Patch "PATCHES/adrian/3-3.png", 0, 0 {}
+}
+Sprite ADRND7, 114, 193
+{ XScale 3.37500000 YScale 3.37500000 Offset 57, 191
+ Patch "PATCHES/adrian/3-2.png", 0, 0 {}
+}
+Sprite ADRND8, 126, 195
+{ XScale 3.37500000 YScale 3.37500000 Offset 63, 193
+ Patch "PATCHES/adrian/3-1.png", 0, 0 {}
+}
+Sprite ADRNE1, 103, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 51, 187
+ Patch "PATCHES/adrian/4-0.png", 0, 0 {}
+}
+Sprite ADRNE2, 140, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 70, 187
+ Patch "PATCHES/adrian/4-1.png", 0, 0 { FlipX }
+}
+Sprite ADRNE3, 155, 188
+{ XScale 3.37500000 YScale 3.37500000 Offset 77, 186
+ Patch "PATCHES/adrian/4-2.png", 0, 0 { FlipX }
+}
+Sprite ADRNE4, 132, 191
+{ XScale 3.37500000 YScale 3.37500000 Offset 66, 189
+ Patch "PATCHES/adrian/4-3.png", 0, 0 { FlipX }
+}
+Sprite ADRNE5, 109, 194
+{ XScale 3.37500000 YScale 3.37500000 Offset 54, 192
+ Patch "PATCHES/adrian/4-4.png", 0, 0 {}
+}
+Sprite ADRNE6, 132, 191
+{ XScale 3.37500000 YScale 3.37500000 Offset 66, 189
+ Patch "PATCHES/adrian/4-3.png", 0, 0 {}
+}
+Sprite ADRNE7, 155, 188
+{ XScale 3.37500000 YScale 3.37500000 Offset 77, 186
+ Patch "PATCHES/adrian/4-2.png", 0, 0 {}
+}
+Sprite ADRNE8, 140, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 70, 187
+ Patch "PATCHES/adrian/4-1.png", 0, 0 {}
+}
+Sprite ADRNF1, 106, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 53, 187
+ Patch "PATCHES/adrian/5-0.png", 0, 0 {}
+}
+Sprite ADRNF2, 179, 188
+{ XScale 3.37500000 YScale 3.37500000 Offset 89, 186
+ Patch "PATCHES/adrian/5-1.png", 0, 0 { FlipX }
+}
+Sprite ADRNF3, 195, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 97, 187
+ Patch "PATCHES/adrian/5-2.png", 0, 0 { FlipX }
+}
+Sprite ADRNF4, 176, 188
+{ XScale 3.37500000 YScale 3.37500000 Offset 88, 186
+ Patch "PATCHES/adrian/5-3.png", 0, 0 { FlipX }
+}
+Sprite ADRNF5, 109, 194
+{ XScale 3.37500000 YScale 3.37500000 Offset 54, 192
+ Patch "PATCHES/adrian/4-4.png", 0, 0 {}
+}
+Sprite ADRNF6, 176, 188
+{ XScale 3.37500000 YScale 3.37500000 Offset 88, 186
+ Patch "PATCHES/adrian/5-3.png", 0, 0 {}
+}
+Sprite ADRNF7, 195, 189
+{ XScale 3.37500000 YScale 3.37500000 Offset 97, 187
+ Patch "PATCHES/adrian/5-2.png", 0, 0 {}
+}
+Sprite ADRNF8, 179, 188
+{ XScale 3.37500000 YScale 3.37500000 Offset 89, 186
+ Patch "PATCHES/adrian/5-1.png", 0, 0 {}
+}
+Sprite ADRNG1, 100, 182
+{ XScale 3.37500000 YScale 3.37500000 Offset 50, 180
+ Patch "PATCHES/adrian/6-0.png", 0, 0 {}
+}
+Sprite ADRNG2, 95, 185
+{ XScale 3.37500000 YScale 3.37500000 Offset 47, 183
+ Patch "PATCHES/adrian/6-1.png", 0, 0 { FlipX }
+}
+Sprite ADRNG3, 96, 184
+{ XScale 3.37500000 YScale 3.37500000 Offset 48, 182
+ Patch "PATCHES/adrian/6-2.png", 0, 0 { FlipX }
+}
+Sprite ADRNG4, 94, 183
+{ XScale 3.37500000 YScale 3.37500000 Offset 47, 181
+ Patch "PATCHES/adrian/6-3.png", 0, 0 { FlipX }
+}
+Sprite ADRNG5, 95, 181
+{ XScale 3.37500000 YScale 3.37500000 Offset 47, 179
+ Patch "PATCHES/adrian/6-4.png", 0, 0 {}
+}
+Sprite ADRNG6, 94, 183
+{ XScale 3.37500000 YScale 3.37500000 Offset 47, 181
+ Patch "PATCHES/adrian/6-3.png", 0, 0 {}
+}
+Sprite ADRNG7, 96, 184
+{ XScale 3.37500000 YScale 3.37500000 Offset 48, 182
+ Patch "PATCHES/adrian/6-2.png", 0, 0 {}
+}
+Sprite ADRNG8, 95, 185
+{ XScale 3.37500000 YScale 3.37500000 Offset 47, 183
+ Patch "PATCHES/adrian/6-1.png", 0, 0 {}
+}
+Sprite ADRNI0, 132, 161
+{ XScale 3.37500000 YScale 3.37500000 Offset 66, 159
+ Patch "PATCHES/adrian/7-0.png", 0, 0 {}
+}
+Sprite ADRNJ0, 165, 147
+{ XScale 3.37500000 YScale 3.37500000 Offset 82, 145
+ Patch "PATCHES/adrian/7-1.png", 0, 0 {}
+}
+Sprite ADRNK0, 178, 133
+{ XScale 3.37500000 YScale 3.37500000 Offset 89, 131
+ Patch "PATCHES/adrian/7-2.png", 0, 0 {}
+}
+Sprite ADRNL0, 183, 105
+{ XScale 3.37500000 YScale 3.37500000 Offset 91, 103
+ Patch "PATCHES/adrian/7-3.png", 0, 0 {}
+}
+Sprite ADRNM0, 207, 86
+{ XScale 3.37500000 YScale 3.37500000 Offset 103, 84
+ Patch "PATCHES/adrian/7-4.png", 0, 0 {}
+}
+Sprite ADRNN0, 207, 86
+{ XScale 3.37500000 YScale 3.37500000 Offset 103, 84
+ Patch "PATCHES/adrian/7-4.png", 0, 0 {}
+}
+Graphic ADRLEFT, 1254, 1254
+{ XScale 27.26086957 YScale 25.59183673
+ Patch "PATCHES/adrianfaces/ADRLEFT.png", 0, 0
+}
+Graphic ADRFACE, 1254, 1254
+{ XScale 27.26086957 YScale 25.59183673
+ Patch "PATCHES/adrianfaces/ADRFACE.png", 0, 0
+}
+Graphic ADRRIGHT, 1254, 1254
+{ XScale 27.26086957 YScale 25.59183673
+ Patch "PATCHES/adrianfaces/ADRRIGHT.png", 0, 0
+}
+// End Young Adrian assets
+
+// Present Adrian assets
+Sprite ADRPA1, 100, 194
+{ XScale 3.39285714 YScale 3.39285714 Offset 50, 192
+ Patch "PATCHES/adrianpresent/0-0.png", 0, 0 {}
+}
+Sprite ADRPA2, 119, 197
+{ XScale 3.39285714 YScale 3.39285714 Offset 59, 195
+ Patch "PATCHES/adrianpresent/0-1.png", 0, 0 { FlipX }
+}
+Sprite ADRPA3, 117, 199
+{ XScale 3.39285714 YScale 3.39285714 Offset 58, 197
+ Patch "PATCHES/adrianpresent/0-2.png", 0, 0 { FlipX }
+}
+Sprite ADRPA4, 107, 201
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 199
+ Patch "PATCHES/adrianpresent/0-3.png", 0, 0 { FlipX }
+}
+Sprite ADRPA5, 103, 202
+{ XScale 3.39285714 YScale 3.39285714 Offset 51, 200
+ Patch "PATCHES/adrianpresent/0-4.png", 0, 0 {}
+}
+Sprite ADRPA6, 107, 201
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 199
+ Patch "PATCHES/adrianpresent/0-3.png", 0, 0 {}
+}
+Sprite ADRPA7, 117, 199
+{ XScale 3.39285714 YScale 3.39285714 Offset 58, 197
+ Patch "PATCHES/adrianpresent/0-2.png", 0, 0 {}
+}
+Sprite ADRPA8, 119, 197
+{ XScale 3.39285714 YScale 3.39285714 Offset 59, 195
+ Patch "PATCHES/adrianpresent/0-1.png", 0, 0 {}
+}
+Sprite ADRPB1, 101, 191
+{ XScale 3.39285714 YScale 3.39285714 Offset 50, 189
+ Patch "PATCHES/adrianpresent/1-0.png", 0, 0 {}
+}
+Sprite ADRPB2, 119, 193
+{ XScale 3.39285714 YScale 3.39285714 Offset 59, 191
+ Patch "PATCHES/adrianpresent/1-1.png", 0, 0 { FlipX }
+}
+Sprite ADRPB3, 116, 193
+{ XScale 3.39285714 YScale 3.39285714 Offset 58, 191
+ Patch "PATCHES/adrianpresent/1-2.png", 0, 0 { FlipX }
+}
+Sprite ADRPB4, 107, 195
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 193
+ Patch "PATCHES/adrianpresent/1-3.png", 0, 0 { FlipX }
+}
+Sprite ADRPB5, 102, 195
+{ XScale 3.39285714 YScale 3.39285714 Offset 51, 193
+ Patch "PATCHES/adrianpresent/1-4.png", 0, 0 {}
+}
+Sprite ADRPB6, 107, 195
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 193
+ Patch "PATCHES/adrianpresent/1-3.png", 0, 0 {}
+}
+Sprite ADRPB7, 116, 193
+{ XScale 3.39285714 YScale 3.39285714 Offset 58, 191
+ Patch "PATCHES/adrianpresent/1-2.png", 0, 0 {}
+}
+Sprite ADRPB8, 119, 193
+{ XScale 3.39285714 YScale 3.39285714 Offset 59, 191
+ Patch "PATCHES/adrianpresent/1-1.png", 0, 0 {}
+}
+Sprite ADRPC1, 101, 194
+{ XScale 3.39285714 YScale 3.39285714 Offset 50, 192
+ Patch "PATCHES/adrianpresent/2-0.png", 0, 0 {}
+}
+Sprite ADRPC2, 119, 195
+{ XScale 3.39285714 YScale 3.39285714 Offset 59, 193
+ Patch "PATCHES/adrianpresent/2-1.png", 0, 0 { FlipX }
+}
+Sprite ADRPC3, 114, 196
+{ XScale 3.39285714 YScale 3.39285714 Offset 57, 194
+ Patch "PATCHES/adrianpresent/2-2.png", 0, 0 { FlipX }
+}
+Sprite ADRPC4, 107, 197
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 195
+ Patch "PATCHES/adrianpresent/2-3.png", 0, 0 { FlipX }
+}
+Sprite ADRPC5, 102, 196
+{ XScale 3.39285714 YScale 3.39285714 Offset 51, 194
+ Patch "PATCHES/adrianpresent/2-4.png", 0, 0 {}
+}
+Sprite ADRPC6, 107, 197
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 195
+ Patch "PATCHES/adrianpresent/2-3.png", 0, 0 {}
+}
+Sprite ADRPC7, 114, 196
+{ XScale 3.39285714 YScale 3.39285714 Offset 57, 194
+ Patch "PATCHES/adrianpresent/2-2.png", 0, 0 {}
+}
+Sprite ADRPC8, 119, 195
+{ XScale 3.39285714 YScale 3.39285714 Offset 59, 193
+ Patch "PATCHES/adrianpresent/2-1.png", 0, 0 {}
+}
+Sprite ADRPD1, 101, 193
+{ XScale 3.39285714 YScale 3.39285714 Offset 50, 191
+ Patch "PATCHES/adrianpresent/3-0.png", 0, 0 {}
+}
+Sprite ADRPD2, 129, 194
+{ XScale 3.39285714 YScale 3.39285714 Offset 64, 192
+ Patch "PATCHES/adrianpresent/3-1.png", 0, 0 { FlipX }
+}
+Sprite ADRPD3, 113, 194
+{ XScale 3.39285714 YScale 3.39285714 Offset 56, 192
+ Patch "PATCHES/adrianpresent/3-2.png", 0, 0 { FlipX }
+}
+Sprite ADRPD4, 107, 196
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 194
+ Patch "PATCHES/adrianpresent/3-3.png", 0, 0 { FlipX }
+}
+Sprite ADRPD5, 103, 196
+{ XScale 3.39285714 YScale 3.39285714 Offset 51, 194
+ Patch "PATCHES/adrianpresent/3-4.png", 0, 0 {}
+}
+Sprite ADRPD6, 107, 196
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 194
+ Patch "PATCHES/adrianpresent/3-3.png", 0, 0 {}
+}
+Sprite ADRPD7, 113, 194
+{ XScale 3.39285714 YScale 3.39285714 Offset 56, 192
+ Patch "PATCHES/adrianpresent/3-2.png", 0, 0 {}
+}
+Sprite ADRPD8, 129, 194
+{ XScale 3.39285714 YScale 3.39285714 Offset 64, 192
+ Patch "PATCHES/adrianpresent/3-1.png", 0, 0 {}
+}
+Sprite ADRPE1, 105, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 52, 186
+ Patch "PATCHES/adrianpresent/5-0.png", 0, 0 {}
+}
+Sprite ADRPE2, 129, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 64, 188
+ Patch "PATCHES/adrianpresent/4-1.png", 0, 0 { FlipX }
+}
+Sprite ADRPE3, 135, 189
+{ XScale 3.39285714 YScale 3.39285714 Offset 67, 187
+ Patch "PATCHES/adrianpresent/4-2.png", 0, 0 { FlipX }
+}
+Sprite ADRPE4, 134, 192
+{ XScale 3.39285714 YScale 3.39285714 Offset 67, 190
+ Patch "PATCHES/adrianpresent/4-3.png", 0, 0 { FlipX }
+}
+Sprite ADRPE5, 107, 195
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 193
+ Patch "PATCHES/adrianpresent/4-4.png", 0, 0 {}
+}
+Sprite ADRPE6, 134, 192
+{ XScale 3.39285714 YScale 3.39285714 Offset 67, 190
+ Patch "PATCHES/adrianpresent/4-3.png", 0, 0 {}
+}
+Sprite ADRPE7, 135, 189
+{ XScale 3.39285714 YScale 3.39285714 Offset 67, 187
+ Patch "PATCHES/adrianpresent/4-2.png", 0, 0 {}
+}
+Sprite ADRPE8, 129, 190
+{ XScale 3.39285714 YScale 3.39285714 Offset 64, 188
+ Patch "PATCHES/adrianpresent/4-1.png", 0, 0 {}
+}
+Sprite ADRPF1, 104, 191
+{ XScale 3.39285714 YScale 3.39285714 Offset 52, 189
+ Patch "PATCHES/adrianpresent/4-0.png", 0, 0 {}
+}
+Sprite ADRPF2, 175, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 87, 186
+ Patch "PATCHES/adrianpresent/5-1.png", 0, 0 { FlipX }
+}
+Sprite ADRPF3, 188, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 94, 186
+ Patch "PATCHES/adrianpresent/5-2.png", 0, 0 { FlipX }
+}
+Sprite ADRPF4, 176, 189
+{ XScale 3.39285714 YScale 3.39285714 Offset 88, 187
+ Patch "PATCHES/adrianpresent/5-3.png", 0, 0 { FlipX }
+}
+Sprite ADRPF5, 107, 195
+{ XScale 3.39285714 YScale 3.39285714 Offset 53, 193
+ Patch "PATCHES/adrianpresent/4-4.png", 0, 0 {}
+}
+Sprite ADRPF6, 176, 189
+{ XScale 3.39285714 YScale 3.39285714 Offset 88, 187
+ Patch "PATCHES/adrianpresent/5-3.png", 0, 0 {}
+}
+Sprite ADRPF7, 188, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 94, 186
+ Patch "PATCHES/adrianpresent/5-2.png", 0, 0 {}
+}
+Sprite ADRPF8, 175, 188
+{ XScale 3.39285714 YScale 3.39285714 Offset 87, 186
+ Patch "PATCHES/adrianpresent/5-1.png", 0, 0 {}
+}
+Sprite ADRPG1, 101, 182
+{ XScale 3.39285714 YScale 3.39285714 Offset 50, 180
+ Patch "PATCHES/adrianpresent/6-0.png", 0, 0 {}
+}
+Sprite ADRPG2, 99, 181
+{ XScale 3.39285714 YScale 3.39285714 Offset 49, 179
+ Patch "PATCHES/adrianpresent/6-1.png", 0, 0 { FlipX }
+}
+Sprite ADRPG3, 99, 183
+{ XScale 3.39285714 YScale 3.39285714 Offset 49, 181
+ Patch "PATCHES/adrianpresent/6-2.png", 0, 0 { FlipX }
+}
+Sprite ADRPG4, 95, 184
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 182
+ Patch "PATCHES/adrianpresent/6-3.png", 0, 0 { FlipX }
+}
+Sprite ADRPG5, 98, 183
+{ XScale 3.39285714 YScale 3.39285714 Offset 49, 181
+ Patch "PATCHES/adrianpresent/6-4.png", 0, 0 {}
+}
+Sprite ADRPG6, 95, 184
+{ XScale 3.39285714 YScale 3.39285714 Offset 47, 182
+ Patch "PATCHES/adrianpresent/6-3.png", 0, 0 {}
+}
+Sprite ADRPG7, 99, 183
+{ XScale 3.39285714 YScale 3.39285714 Offset 49, 181
+ Patch "PATCHES/adrianpresent/6-2.png", 0, 0 {}
+}
+Sprite ADRPG8, 99, 181
+{ XScale 3.39285714 YScale 3.39285714 Offset 49, 179
+ Patch "PATCHES/adrianpresent/6-1.png", 0, 0 {}
+}
+Sprite ADRPI0, 135, 161
+{ XScale 3.39285714 YScale 3.39285714 Offset 67, 159
+ Patch "PATCHES/adrianpresent/7-0.png", 0, 0 {}
+}
+Sprite ADRPJ0, 163, 149
+{ XScale 3.39285714 YScale 3.39285714 Offset 81, 147
+ Patch "PATCHES/adrianpresent/7-1.png", 0, 0 {}
+}
+Sprite ADRPK0, 173, 133
+{ XScale 3.39285714 YScale 3.39285714 Offset 86, 131
+ Patch "PATCHES/adrianpresent/7-2.png", 0, 0 {}
+}
+Sprite ADRPL0, 182, 109
+{ XScale 3.39285714 YScale 3.39285714 Offset 91, 107
+ Patch "PATCHES/adrianpresent/7-3.png", 0, 0 {}
+}
+Sprite ADRPM0, 207, 90
+{ XScale 3.39285714 YScale 3.39285714 Offset 103, 88
+ Patch "PATCHES/adrianpresent/7-4.png", 0, 0 {}
+}
+Sprite ADRPN0, 207, 90
+{ XScale 3.39285714 YScale 3.39285714 Offset 103, 88
+ Patch "PATCHES/adrianpresent/7-4.png", 0, 0 {}
+}
+// End Present Adrian assets
