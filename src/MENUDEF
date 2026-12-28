@@ -78,6 +78,7 @@ OptionMenu "TuinRPGOptions"
 	Slider "Mythic chance (%)", "tuin_rarity_mythic_chance", 0.0, 100.0, 0.5, 1
 	Option "Rare+ ambient lighting", "tuin_rarity_glow_enabled", "OnOff"
 	Option "Rare+ colored particle auras", "tuin_rarity_aura_enabled", "OnOff"
+    Option "Rare+ silhouette outlines", "tuin_rarity_outline_enabled", "OnOff"
 	Slider "Rare glow radius", "tuin_rare_glow_radius", 16, 128, 8
 	Slider "Elite glow radius", "tuin_elite_glow_radius", 20, 192, 8
 	Slider "Legendary glow radius", "tuin_legendary_glow_radius", 24, 256, 8

@@ -8,6 +8,29 @@ class TuinCompanionChatter : Inventory
  String EventMap;
  int EventMask,EventKind,EventVariant,GapTicks,SeenSecrets;
  bool EventMessage;
+ int TypedTicks,VoiceWait,LastVoice,VoiceSerial;
+ bool VoiceOwned;
+ clearscope String MessageText(){return EventMessage?Reaction(EventKind,EventVariant):Line(LineIndex);}
+ clearscope int VisibleChars(double frac=0)
+ {return clamp(int(max(0.,TypedTicks+frac-7)*.85),0,MessageText().Length());}
+ void StopVoice()
+ {
+  if(Owner && VoiceOwned && Owner.PlayerNumber()==consoleplayer)Owner.A_StopSound(CHAN_7);
+  VoiceOwned=false;VoiceWait=0;
+ }
+ void BeginSpeech(){StopVoice();TypedTicks=0;}
+ void UpdateSpeech()
+ {
+  TypedTicks++;
+  if(VoiceWait>0)VoiceWait--;
+  if(TypedTicks<7 || VisibleChars()>=MessageText().Length() || VoiceWait>0)return;
+  int pick=Random[TuinCuteVoice](0,5);
+  if(VoiceSerial>0 && pick==LastVoice)pick=(pick+1)%6;
+  int durations[6]={39,39,42,42,46,60};
+  LastVoice=pick;VoiceSerial++;VoiceWait=durations[pick]+2;VoiceOwned=true;
+  if(Owner && Owner.PlayerNumber()==consoleplayer)
+   Owner.A_StartSound(Sound(String.Format("tuin/companion/babble%d",pick+1)),CHAN_7,CHANF_DEFAULT,.85,ATTN_NONE);
+ }
  clearscope static String Reaction(int kind,int variant)
  {
   String lines[24]={
@@ -42,6 +65,7 @@ class TuinCompanionChatter : Inventory
  {
   if(EventMap==level.MapName)return;
   EventMap=level.MapName;EventMask=0;Events.Clear();MessageTicks=GapTicks=0;EventMessage=false;
+  StopVoice();TypedTicks=0;
   SeenSecrets=level.found_secrets;
   // Enabling in an existing save does not replay old halfway/secret discoveries.
   if(level.total_monsters>0 && level.killed_monsters*2>=level.total_monsters)EventMask|=1<<5;
@@ -67,6 +91,7 @@ class TuinCompanionChatter : Inventory
  void SayEvent(int kind)
  {
   EventMessage=true;EventKind=kind;EventVariant=Random[TuinCuteChat](0,2);
+  BeginSpeech();
   MessageTicks=280;Remaining=Delay();
  }
  clearscope static String Line(int index)
@@ -113,21 +138,23 @@ class TuinCompanionChatter : Inventory
   int pick=Random[TuinCuteChat](0,Bag.Size()-1);
   if(Bag.Size()==30 && Started && Bag[pick]==LastLine)pick=(pick+1)%30;
   LineIndex=Bag[pick];Bag.Delete(pick);LastLine=LineIndex;Started=true;
+  BeginSpeech();
   MessageTicks=280;Remaining=Delay();
  }
  override void Tick()
  {
   Super.Tick();
   if(!Owner || !Owner.player || Owner.Health<=0 || !TuinRPGHandler.CVInt('tuin_companion',0))
-  {MessageTicks=0;return;}
+  {MessageTicks=0;StopVoice();return;}
   TuinHeartCompanion girl;let it=ThinkerIterator.Create('TuinHeartCompanion');TuinHeartCompanion candidate;
   while((candidate=TuinHeartCompanion(it.Next())))if(candidate.master==Owner){girl=candidate;break;}
-  if(!girl || !girl.bSHOOTABLE || girl.Health<=5){MessageTicks=0;return;}
+  if(!girl || !girl.bSHOOTABLE || girl.Health<=5){MessageTicks=GapTicks=0;StopVoice();return;}
   SyncMap();
   if(level.total_monsters>0 && level.killed_monsters*2>=level.total_monsters && level.killed_monsters<level.total_monsters)QueueEvent(5);
   if(SeenSecrets==0 && level.found_secrets>0 && level.found_secrets<level.total_secrets)QueueEvent(7);
   SeenSecrets=level.found_secrets;
-  if(MessageTicks>0){if(--MessageTicks==0)GapTicks=70;return;}
+  if(MessageTicks>0)
+  {UpdateSpeech();if(--MessageTicks==0){GapTicks=70;StopVoice();}return;}
   if(GapTicks>0){GapTicks--;return;}
   let handler=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
   int playerNumber=Owner.PlayerNumber();
@@ -160,8 +187,15 @@ class TuinCompanionChatter : Inventory
   Screen.DrawTexture(portrait,false,x+6*s,y+7*s,DTA_DestWidthF,94*s,DTA_DestHeightF,94*s,DTA_Alpha,alpha);
   Font font=Font.GetFont('TinyBaby');double scale=1.15*s;
   Screen.DrawText(font,Font.CR_PURPLE,x+106*s,y+13*s,"COMPANION",DTA_ScaleX,1.3*s,DTA_ScaleY,1.3*s,DTA_Alpha,alpha);
-  let text=font.BreakLines(chat.EventMessage?Reaction(chat.EventKind,chat.EventVariant):Line(chat.LineIndex),int((width-118*s)/scale));
-  for(int i=0;i<text.Count();i++)Screen.DrawText(font,Font.CR_WHITE,x+106*s,y+(35+i*14)*s,text.StringAt(i),DTA_ScaleX,scale,DTA_ScaleY,scale,DTA_Alpha,alpha);
+  // Wrap the complete sentence first so words never jump lines while typing.
+  let text=font.BreakLines(chat.MessageText(),int((width-118*s)/scale));
+  int characters=chat.VisibleChars(frac);
+  for(int i=0;i<text.Count();i++)
+  {
+   String row=text.StringAt(i);int count=clamp(characters,0,row.Length());
+   if(count>0)Screen.DrawText(font,Font.CR_WHITE,x+106*s,y+(35+i*14)*s,row.Left(count),DTA_ScaleX,scale,DTA_ScaleY,scale,DTA_Alpha,alpha);
+   characters-=row.Length()+1;
+  }
  }
  Default {Inventory.MaxAmount 1;+INVENTORY.UNDROPPABLE +INVENTORY.UNCLEARABLE +INVENTORY.KEEPDEPLETED}
 }

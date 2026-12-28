@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.2
+
+- Added optional rarity outlines for nearby Rare and higher monsters. Four stencil passes follow the current sprite or voxel and adjust for camera height and distance.
+
+- Raised companion voice gain from 0.65 to 0.85. Defeat now creates a pink flash, heart burst and pulsing heart marker with orbiting particles. She reforms after exactly 350 ticks (10 seconds), with full health, safe placement, inward hearts and a short fade-in. Speech stops immediately while down, and cosmetic effects clean up without changing map kill counts.
+
+- Added the six user-supplied gibberish voice clips to companion dialogue, played randomly while her text types in without repeating the previous clip. Clip timing prevents overlap; voice stops with the message or when the companion becomes inactive. Typewriter text retains stable wrapping and John/companion turn-taking.
+
+- Removed repeated combat popups for Hunter, Executioner and equivalent target-dependent power bonuses. Their damage and inspection descriptions are unchanged; stack/timed/low-health/emergency feedback remains. Existing saved notices are hidden too.
+
 ## 0.9.1
 
 - Added an optional heart-shooting companion under public TuinRPG settings, off by default. Uses the supplied character/portrait art and the original companion addon's follow/recovery code, with roaming and close-follow modes.

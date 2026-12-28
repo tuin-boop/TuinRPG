@@ -478,7 +478,7 @@ class TuinCombatHUD : DoomStatusBar
         int values[18];
         let feed=TuinBonusFeedback.Get(pawn);
         for(int n=0;feed && feed.Map==level.MapName && n<int(feed.Notices.Size());n++)
-            if(feed.Notices[n].ExpiresAt>level.time)values[n+6]=feed.Notices[n].Value;
+            if(feed.Notices[n].ExpiresAt>level.time && !TuinBonusFeedback.RoutineAttack(feed.Notices[n].Key,feed.Notices[n].Title))values[n+6]=feed.Notices[n].Value;
         values[0]=TuinWeaponTraits.Strength(data,13)?data.TraitMomentumStacks*2:0;
         values[1]=data.TraitWindTime;
         values[2]=TuinWeaponTraits.Strength(data,10)?data.TraitAvenger:0;

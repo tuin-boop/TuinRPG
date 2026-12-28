@@ -1,0 +1,2 @@
+GameInfo { AddEventHandlers = "TuinRarityOutlineRegression" }
+map OLTEST "Rarity outline comparison" {levelnum=1 nointermission}

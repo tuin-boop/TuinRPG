@@ -2,12 +2,20 @@
 
 <p align="center"><img src="src/graphics/TuinMenuTitle.png" alt="TuinRPG for Doom" width="720"></p>
 
-**v0.9.1 is the current main edition.** TuinRPG adds
+**v0.9.2 is the current main edition.** TuinRPG adds
 loot-driven RPG progression to Doom. Build around
 attributes, universal perks, permanent weapon specializations and weapon traits.
 
 [Download TuinRPG.pk3](https://github.com/tuin-boop/TuinRPG/releases/latest/download/TuinRPG.pk3)
 • [Quick Guide](QUICK_GUIDE.md) • [Older releases](https://github.com/tuin-boop/TuinRPG/releases)
+
+## New in v0.9.2
+
+Nearby monsters now have thin outlines in blue (Rare), orange (Elite), gold (Legendary), purple (Mythic) and red (Boss). Use `tuin_rarity_outline_enabled 0` to turn them off.
+
+The optional companion has six voice clips and typewriter dialogue. When defeated, she leaves a floating heart and returns at full health after 10 seconds. Hunter and Executioner still grant their bonuses without repeating a popup for each target.
+
+We tested standard sprites on Vulkan and VoxelDoom 2.4 on OpenGL in UZDoom 5.0.3. If Vulkan reports a device loss with VoxelDoom, try OpenGL. The error also occurred with outlines disabled.
 
 ## Installation
 

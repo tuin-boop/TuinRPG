@@ -1,1 +1,8 @@
 #include "CompanionSndInfo.txt"
+
+tuin/companion/babble1 "SOUNDS/HeartCompanion/voice1.mp3"
+tuin/companion/babble2 "SOUNDS/HeartCompanion/voice2.mp3"
+tuin/companion/babble3 "SOUNDS/HeartCompanion/voice3.mp3"
+tuin/companion/babble4 "SOUNDS/HeartCompanion/voice4.mp3"
+tuin/companion/babble5 "SOUNDS/HeartCompanion/voice5.mp3"
+tuin/companion/babble6 "SOUNDS/HeartCompanion/voice6.mp3"

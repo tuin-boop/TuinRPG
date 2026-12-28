@@ -1,0 +1,43 @@
+version "4.10"
+class TuinCompanionVoiceRegression : EventHandler
+{
+ int Checks,Failures;TuinCompanionChatter Chat;ui bool Drew;
+ void Check(String title,bool ok){Checks++;if(!ok)Failures++;Console.Printf("VOICE %s: %s",ok?"PASS":"FAIL",title);}
+ override void WorldTick()
+ {
+  Actor pawn=players[0].mo;if(!pawn)return;
+  let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+  if(level.time==35)
+  {
+   pawn.bINVULNERABLE=true;Chat=TuinCompanionChatter(pawn.FindInventory('TuinCompanionChatter'));Chat.SyncMap();
+   Chat.Events.Clear();Chat.GapTicks=0;h.JohnDialogueQueue.Clear();h.JohnCommentTics[0]=h.JohnDialogueGap[0]=0;
+   Chat.SayEvent(0);Check("new milestone starts with unrevealed text",Chat.TypedTicks==0 && Chat.VisibleChars()==0);
+   Chat.TypedTicks=6;Chat.UpdateSpeech();int first=Chat.LastVoice;
+   Check("voice chooses one of six clips",first>=0 && first<6 && Chat.VoiceOwned && Chat.VoiceSerial>0);
+   Check("clip actually starts on dedicated sound channel",pawn.IsActorPlayingSound(CHAN_7));
+   Chat.StopVoice();Chat.TypedTicks=6;Chat.UpdateSpeech();
+   Check("consecutive clips cannot repeat",Chat.LastVoice!=first);
+   Check("voice spacing matches clip durations",Chat.VoiceWait>=41 && Chat.VoiceWait<=62);
+   Chat.TypedTicks=25;Check("text reveals progressively",Chat.VisibleChars()>0 && Chat.VisibleChars()<Chat.MessageText().Length());
+   Chat.TypedTicks=1000;Chat.VoiceWait=0;int serial=Chat.VoiceSerial;Chat.UpdateSpeech();
+   Check("finished text never starts another voice clip",Chat.VisibleChars()==Chat.MessageText().Length() && Chat.VoiceSerial==serial);
+   Chat.StopVoice();Check("voice stops cleanly",!pawn.IsActorPlayingSound(CHAN_7) && !Chat.VoiceOwned);
+   Chat.Say();Check("ordinary line restarts typewriter",Chat.TypedTicks==0 && Chat.VisibleChars()==0);
+  }
+  if(level.time==43)
+  {h.StartJohnMilestoneComment(0,20,1);Check("John waits for voiced companion",h.JohnCommentTics[0]==0 && h.HasPendingJohn(0));Chat.MessageTicks=1;}
+  if(level.time==48)
+   Check("end of message stops audio before speaker handover",!Chat.VoiceOwned && !pawn.IsActorPlayingSound(CHAN_7));
+  if(level.time==125)
+  {
+   Check("John resumes after companion audio and gap",h.JohnCommentTics[0]>0 && !pawn.IsActorPlayingSound(CHAN_7));
+   Console.Printf("VOICE COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+  }
+ }
+ override void RenderOverlay(RenderEvent e)
+ {
+  if(Drew || level.time<39 || !players[0].mo)return;
+  TuinCompanionChatter.Draw(players[0].mo,e.FracTic);Drew=true;
+  Console.Printf("VOICE UI PASS: portrait and partially typed wrapped text draw safely");
+ }
+}

@@ -6,3 +6,7 @@ object TuinCompanionHeart
  frame THRTA { light TuinHeartGlow }
  frame THRTB { light TuinHeartGlow }
 }
+
+pointlight TuinHeartReformGlow { color 1.0 0.1 0.5 size 72 offset 0 0 0 }
+object TuinHeartRestMarker { frame THRTA { light TuinHeartReformGlow } }
+object TuinHeartHalo { frame THRTB { light TuinHeartReformGlow } }

@@ -1,0 +1,48 @@
+version "4.10"
+class TuinRarityOutlineRegression : EventHandler
+{
+ Actor Monsters[5];int Checks,Failures;bool Done;
+ void Check(String title,bool ok){Checks++;if(!ok)Failures++;Console.Printf("OUTLINE %s: %s",ok?"PASS":"FAIL",title);}
+ override void WorldTick()
+ {
+  Actor pawn=players[0].mo;if(!pawn)return;
+  let h=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
+  pawn.bNOTARGET=true;pawn.Angle=90;pawn.Pitch=0;
+  if(level.time==35)
+  {
+   pawn.bINVULNERABLE=true;
+   h.SetServerInt('tuin_director_enabled',0);h.SetServerInt('tuin_companion',0);
+   class<Actor> kinds[5]={'ZombieMan','DoomImp','Demon','BaronOfHell','Cacodemon'};
+   for(int i=0;i<5;i++)
+   {
+    Monsters[i]=Actor.Spawn(kinds[i],(-192+i*96,85,0),NO_REPLACE);Monsters[i].Angle=Monsters[i].AngleTo(pawn);
+    h.InitializeMonster(Monsters[i]);let data=h.GetMonsterData(Monsters[i]);data.MonsterRarity=i+2;data.MonsterLevel=1;data.AffixFlags=0;
+    Monsters[i].bDORMANT=false;Monsters[i].SetState(Monsters[i].SpawnState,true);Monsters[i].Tics=-1;
+   }
+  }
+  if(level.time==55)
+  {
+   Check("five rarities have four silhouette passes each",h.OutlinePassCount==20);
+   let d=h.GetMonsterData(Monsters[0]);let edge=d.OutlineEdges[0];
+   Check("passes follow sprite frame and rotation",edge && edge.sprite==Monsters[0].sprite && edge.frame==Monsters[0].frame && edge.Angle==Monsters[0].Angle);
+   Check("silhouettes cannot collide attack or count as monsters",edge && edge.bNOINTERACTION && !edge.bSOLID && !edge.bSHOOTABLE && !edge.bISMONSTER && !edge.bCOUNTKILL);
+   int total=level.total_monsters;d.MonsterRarity=1;d.UpdateOutline();Check("lower rarity immediately removes outline",!d.OutlineEdges[0] && h.OutlinePassCount==16);
+   d.MonsterRarity=2;d.UpdateOutline();Check("promotion restores correct rarity edge",d.OutlineEdges[0] is 'TuinRareEdge');
+   Monsters[0].bFRIENDLY=true;d.UpdateOutline();Check("friendly actors are excluded",!d.OutlineEdges[0]);Monsters[0].bFRIENDLY=false;
+   Monsters[0].bDORMANT=true;d.UpdateOutline();Check("dormant actors are excluded",!d.OutlineEdges[0]);Monsters[0].bDORMANT=false;
+   Monsters[0].bINVISIBLE=true;d.UpdateOutline();Check("invisible actors are excluded",!d.OutlineEdges[0]);Monsters[0].bINVISIBLE=false;d.UpdateOutline();
+   Check("visual copies leave map totals unchanged",level.total_monsters==total);
+   int old=h.OutlinePassCount;h.OutlinePassCount=192;d.ClearOutline();h.OutlinePassCount=192;d.UpdateOutline();
+   Check("global budget prevents extra passes",!d.OutlineEdges[0]);h.OutlinePassCount=old-4;d.UpdateOutline();
+   let farAway=Actor.Spawn('DoomImp',(0,1000,0),NO_REPLACE);Check("distant monsters are excluded",!TuinRarityEdge.Eligible(farAway,d));farAway.Destroy();
+   Console.Printf("OUTLINE COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);Done=true;
+  }
+  if(level.time>=56)
+   for(int i=0;i<5;i++){Monsters[i].SetOrigin((-192+i*96,85,0),false);Monsters[i].Vel=(0,0,0);Monsters[i].Angle=Monsters[i].AngleTo(pawn);Monsters[i].target=null;Monsters[i].bDORMANT=false;Monsters[i].SetState(Monsters[i].SpawnState,true);Monsters[i].Tics=-1;}
+ }
+ override void RenderOverlay(RenderEvent e)
+ {
+  if(!Done)return;double s=Screen.GetWidth()/1280.;
+  Screen.DrawText("TINYBABY",Font.CR_WHITE,500*s,185*s,"RARE / ELITE / LEGENDARY / MYTHIC / BOSS",DTA_ScaleX,1.5*s,DTA_ScaleY,1.5*s);
+ }
+}

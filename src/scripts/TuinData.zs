@@ -45,6 +45,28 @@ class TuinVolatileMarker : Actor
 
 class TuinMonsterData : Inventory
 {
+    TuinRarityEdge OutlineEdges[4];
+    int OutlineRarity;
+    void ClearOutline()
+    {for(int i=0;i<4;i++){if(OutlineEdges[i])OutlineEdges[i].Destroy();OutlineEdges[i]=null;}}
+    override void OnDestroy(){ClearOutline();Super.OnDestroy();}
+    void UpdateOutline()
+    {
+        bool show=TuinRarityEdge.Eligible(Owner,self);
+        if(!show || OutlineRarity!=MonsterRarity)ClearOutline();
+        OutlineRarity=MonsterRarity;
+        if(!show)return;
+        let handler=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));if(!handler)return;
+        int missing=0;for(int i=0;i<4;i++)if(!OutlineEdges[i])missing++;
+        if(handler.OutlinePassCount+missing>192)return;
+        class<TuinRarityEdge> kind=MonsterRarity==2?'TuinRareEdge':MonsterRarity==3?'TuinEliteEdge':
+            MonsterRarity==4?'TuinLegendaryEdge':MonsterRarity==5?'TuinMythicEdge':'TuinBossEdge';
+        for(int i=0;i<4;i++)if(!OutlineEdges[i])
+        {
+            let edge=TuinRarityEdge(Actor.Spawn(kind,Owner.Pos,NO_REPLACE));
+            if(edge){edge.target=Owner;edge.Corner=i;OutlineEdges[i]=edge;}
+        }
+    }
 	const AFFIX_SWIFT = 1;
 	const AFFIX_ARMORED = 2;
 	const AFFIX_REGENERATING = 4;
@@ -546,7 +568,8 @@ class TuinMonsterData : Inventory
 			DisplayHealth += (Owner.Health - DisplayHealth) * 0.28;
 			if (abs(Owner.Health - DisplayHealth) < 0.25) DisplayHealth = Owner.Health;
 		}
-		GlowClock++;
+        if((level.time+UniqueID)%5==0 || OutlineRarity!=MonsterRarity || Owner.Health<=0)UpdateOutline();
+        GlowClock++;
 		if (GlowClock >= 35 || AppliedGlowRarity != MonsterRarity || Owner.Health <= 0)
 		{
 			GlowClock = 0;

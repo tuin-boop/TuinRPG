@@ -1,5 +1,6 @@
 class TuinRPGHandler : EventHandler
 {
+    int OutlinePassCount;
     TuinLocatorHandler Locator;
     TuinRun Run;
     TuinAmmoWaves AmmoWaves;

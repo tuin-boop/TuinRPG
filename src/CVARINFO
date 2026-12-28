@@ -29,6 +29,7 @@ server float tuin_rarity_legendary_chance = 1.00;
 server float tuin_rarity_mythic_chance = 0.50;
 server bool tuin_rarity_glow_enabled = true;
 server bool tuin_rarity_aura_enabled = true;
+server bool tuin_rarity_outline_enabled = true;
 server int tuin_rare_glow_radius = 36;
 server int tuin_elite_glow_radius = 52;
 server int tuin_legendary_glow_radius = 72;

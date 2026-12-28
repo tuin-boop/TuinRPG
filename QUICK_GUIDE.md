@@ -1,4 +1,4 @@
-# TuinRPG v0.8.4 — Quick Guide
+# TuinRPG v0.9.2 — Quick Guide
 
 Build your marine through attributes, perks and powerful weapon loot.
 
@@ -111,7 +111,11 @@ Open **TuinRPG > Settings > Companion** and select **On**. It is off by default
 and needs no password or separate addon. One friendly companion follows the
 first living player, fights visible enemies and safely teleports nearby when
 left behind. Players and the companion cannot damage one another. When knocked
-down it uses the original addon's recovery behavior. Turning the option off dismisses it.
+down she dissolves into a pink heart burst and leaves a floating, pulsing heart
+with orbiting particles. After **10 seconds** she reforms near you with full
+health, an inward heart burst and a short fade-in. She cannot attack, be targeted
+or block movement while reforming. Turning the option off dismisses her and
+the remaining heart marker cleans itself up.
 The option works in existing games and saves; deathmatch disables the companion.
 The companion uses the supplied pink character and heart artwork. She retains
 the original addon's movement and recovery, but fires only hearts: **four-shot
@@ -123,7 +127,7 @@ or Romero voice lines. Do not load the separate Romero/Carmack companion addon
 alongside this integrated copy.
 **Companion Movement** chooses the original addon's roaming or close-follow
 mode. Close-follow is selected by default so the companion walks behind you
-even between fights. Both modes use the supplied actor's unchanged code.
+even between fights. Both modes retain the supplied actor's follow code.
 
 While active, she occasionally comments through a portrait card at the upper
 right, placed beside the minimap when needed. There are **30 original cute and
@@ -144,6 +148,15 @@ Her dialogue and John's milestone comments share the screen one speaker at a
 time, with a two-second handover pause. Waiting John comments preserve their
 quote and order; companion reactions wait until he finishes. Old saves with
 both portraits active move John's line into the waiting queue.
+
+Her dialogue types in letter by letter, using the supplied six gibberish voice
+clips in random sequence while the sentence appears. Consecutive clips never
+repeat, and clip lengths determine the spacing so they do not overlap. The full
+sentence keeps its final line wrapping and remains visible for reading. Voice
+stops when her card ends, she is knocked down, or the companion is disabled;
+John still waits until her turn and the handover pause are finished.
+Her voice gain is now 0.85 instead of 0.65. Being knocked down immediately
+stops both the voice clip and the dialogue card; no speech continues from the heart.
 
 Her projectiles have a pink glow, a short trail of tiny hearts and a six-heart
 impact burst. These particles are cosmetic and expire quickly; damage remains
@@ -169,6 +182,11 @@ and extra coins each have their own total. These update at most once per three
 seconds after the initial two-second batch; tiny gains can gather for five seconds.
 Routine resistance, reflection and slow notices have a six-second cooldown.
 Kill bonuses, stack gains, Aegis blocks and fatal-hit saves still announce promptly.
+Hunter and Executioner weapon traits, Hunter equipment and target-dependent
+First Blood/Executioner/Skull Crusher/Armor Render/Predator power damage bonuses
+stay in their inspection descriptions instead of repeatedly popping up on each
+enemy. Their damage effects are unchanged. Momentum, Duelist, timed kill/hurt
+boosts, low-health bonuses and emergency saves keep their combat feedback.
 
 Berserk pickups and the active-power display state their scope. Titan Fist and
 Steel Fist damage apply to **fists and chainsaw**; Hellfire applies to **fire attacks**;
@@ -332,6 +350,11 @@ Normal campaign play includes limited lives and revival. **Gambit has one life**
 death finishes the run. Check its local top-ten scoreboard from the hub.
 
 ## Settings and saves
+
+Nearby monsters have blue (Rare), orange (Elite), gold (Legendary), purple (Mythic)
+or red (Boss) outlines. Enter `tuin_rarity_outline_enabled 0` in the console to
+disable them or use `1` to restore them. Up to 48 monsters within 1,000 map units
+can have outlines at once.
 
 Normal-mode RPG difficulty asks for confirmation before changing. Advanced developer
 options are not needed to play. Back up saves before updates; start a fresh game when

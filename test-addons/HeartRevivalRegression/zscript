@@ -1,0 +1,46 @@
+version "4.10"
+class TuinHeartRevivalRegression : EventHandler
+{
+ int Checks,Failures,DownAt,Total,Kills;TuinHeartCompanion Girl;
+ void Check(String title,bool ok){Checks++;if(!ok)Failures++;Console.Printf("REVIVAL %s: %s",ok?"PASS":"FAIL",title);}
+ override void WorldTick()
+ {
+  Actor pawn=players[0].mo;if(!pawn)return;
+  if(level.time==35)
+  {
+   pawn.bINVULNERABLE=true;let it=ThinkerIterator.Create('TuinHeartCompanion');Girl=TuinHeartCompanion(it.Next());
+   Check("companion available",Girl!=null);if(!Girl)return;
+   Total=level.total_monsters;Kills=level.killed_monsters;
+   let chat=TuinCompanionChatter(pawn.FindInventory('TuinCompanionChatter'));chat.Say();chat.TypedTicks=6;chat.UpdateSpeech();
+   Girl.A_SetHealth(1);
+  }
+  if(level.time==38 && Girl)
+  {
+   Check("defeat enters invisible nonblocking heart rest",Girl.HeartResting && Girl.bINVISIBLE && !Girl.bSHOOTABLE && !Girl.bSOLID);
+   DownAt=Girl.RestUntil-350;
+   Check("rest schedules ten seconds",Girl.RestUntil-DownAt==350);
+   Check("pulsing heart marker exists",Girl.RestHeart && Girl.RestHeart.master==Girl);
+   let halo=ThinkerIterator.Create('TuinHeartHalo');Check("defeat emits expanding glow",halo.Next()!=null);
+   let chat=TuinCompanionChatter(pawn.FindInventory('TuinCompanionChatter'));
+   Check("defeat immediately stops speech and typing",chat.MessageTicks==0 && !chat.VoiceOwned);
+   int deadline=Girl.RestUntil;Girl.BeginHeartRest();int count=0;let it=ThinkerIterator.Create('TuinHeartRestMarker');while(it.Next())count++;
+   Check("repeat defeat cannot duplicate marker or restart clock",count==1 && Girl.RestUntil==deadline);
+  }
+  if(DownAt>0 && level.time==DownAt+349)Check("still down immediately before ten second deadline",Girl.HeartResting);
+  if(DownAt>0 && level.time==DownAt+352)
+  {
+   Check("revives after exactly three hundred fifty ticks",!Girl.HeartResting && Girl.LastReviveAt-DownAt==350);
+   Check("returns visible and shootable with full health",!Girl.bINVISIBLE && Girl.bSHOOTABLE && Girl.Health==Girl.default.Health);
+   Check("return has a safe nearby position",Girl.TestMobjLocation() && Girl.Distance3D(pawn)<200);
+   let it=ThinkerIterator.Create('TuinHeartRestMarker');Check("rest marker is removed on return",it.Next()==null);
+   it=ThinkerIterator.Create('TuinHeartHalo');Check("return emits a second glow",it.Next()!=null);
+   Check("companion rest does not change map kill counts",Total==level.total_monsters && Kills==level.killed_monsters);
+  }
+  if(DownAt>0 && level.time==DownAt+390)
+  {
+   Check("revival fade reaches normal opacity",Girl.Alpha==1.);
+   let it=ThinkerIterator.Create('TuinHeartHalo');Check("revival effects clean up",it.Next()==null);
+   Console.Printf("REVIVAL COMPLETE: %d CHECKS, %d FAILURES",Checks,Failures);
+  }
+ }
+}

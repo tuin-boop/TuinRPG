@@ -12,8 +12,17 @@ class TuinBonusFeedback : Inventory
     String Map;
     clearscope static TuinBonusFeedback Get(Actor pawn)
     {return pawn?TuinBonusFeedback(pawn.FindInventory('TuinBonusFeedback')):null;}
+    clearscope static bool RoutineAttack(String key,String title)
+    {
+        // Per-target conditions already belong in inspection. Reserve combat
+        // lettering for changing stacks, timed boosts and important activations.
+        if(key=="trait_hunter" || key=="gear_hunt" || key=="trait_execution")return true;
+        return key=="power_damage" && (title=="FIRST BLOOD" || title=="EXECUTIONER" ||
+            title=="SKULL CRUSHER" || title=="ARMOR RENDER" || title=="PREDATOR");
+    }
     static void Show(Actor pawn,String key,String title,int amount,String unit,int duration=70,bool pulse=false,bool add=false,String detail="")
     {
+        if(RoutineAttack(key,title))return;
         if(!pawn || !pawn.player || pawn.Health<=0 || amount<=0)return;
         let feed=Get(pawn);if(!feed)feed=TuinBonusFeedback(pawn.GiveInventoryType('TuinBonusFeedback'));
         if(!feed)return;
@@ -70,6 +79,7 @@ class TuinBonusFeedback : Inventory
         if(Map!=level.MapName){Notices.Clear();self.Map=level.MapName;return;}
         for(int i=0;i<int(Notices.Size());i++)
         {
+            if(RoutineAttack(Notices[i].Key,Notices[i].Title)){Notices[i].ExpiresAt=0;continue;}
             let notice=Notices[i];if(notice.PendingValue<=0 || level.time<notice.NextBatch)continue;
             int minimum=notice.Unit=="COINS"?10:notice.Unit=="AMMO"?3:5;
             // Tiny passive ticks may gather for five seconds; larger gains batch
