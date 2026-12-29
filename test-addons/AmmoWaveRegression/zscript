@@ -1,7 +1,7 @@
 version "4.10"
 class TuinAmmoWaveRegression : EventHandler
 {
-    int LastWave,TotalBefore,KillsBefore;
+    int LastWave,TotalBefore,KillsBefore,LastBanner;
     void Check(String label,bool ok){Console.Printf("AMMO WAVE %s: %s",ok?"PASS":"FAIL",label);}
     override void WorldTick()
     {
@@ -47,8 +47,8 @@ class TuinAmmoWaveRegression : EventHandler
             waves.Checkpoint=4;waves.Pending.Push(2);waves.PendingOwners.Push(0);
             for(int i=0;i<64;i++)
             {
-                double angle=i*360./64;
-                waves.Trail[i]=(pawn.Pos.X+cos(angle)*400,pawn.Pos.Y+sin(angle)*400,pawn.Pos.Z);
+                // Every recorded position is too close to spawn on.
+                waves.Trail[i]=pawn.Pos;
                 waves.TrailOwner[i]=0;
             }
             waves.TrailCount=64;
@@ -56,6 +56,12 @@ class TuinAmmoWaveRegression : EventHandler
         }
         if(level.time<=35 || !h.AmmoWaves)return;
         let waves=h.AmmoWaves;
+        if(h.WaveBannerStart>LastBanner)
+        {
+            LastBanner=h.WaveBannerStart;
+            Check("warning has a real arrival despite unusable trail",waves.Members.Size()==1 && waves.Members[0] && waves.Members[0].Health>0);
+            Check("main group gets three seconds of warning",waves.StartAt==LastBanner+105);
+        }
         if(!waves.Spawning && waves.Wave>LastWave && waves.Members.Size()>0)
         {
             LastWave=waves.Wave;

@@ -1,4 +1,4 @@
-# TuinRPG v0.9.2 — Quick Guide
+# TuinRPG v0.9.3 — Quick Guide
 
 Build your marine through attributes, perks and powerful weapon loot.
 
@@ -284,9 +284,10 @@ kills. Each distinct full ammo pool used by an owned weapon adds one wave of abo
 10 enemies, capped at **three waves total per map**, shared across all three
 checkpoints. Shared ammo counts once. Old saves have excess queued waves trimmed
 while preserving the active fight. Clear
-each wave before the next arrives; an animated INCOMING WAVE warning precedes it.
-Enemies appear near your recent route only where they fit safely. Tight spaces
-may produce fewer enemies or skip a wave. Reinforcement kills do not advance these
+each wave before the next arrives. INCOMING WAVE appears with the first enemy.
+The rest follow three seconds later. If your recent route is blocked, the director
+tries nearby spots in sight. Tight spaces can reduce the group size. If nobody
+can spawn, the director skips the wave silently. Reinforcement kills do not advance these
 checkpoints. This follows the Adaptive Hell Director setting.
 
 ## Essential controls

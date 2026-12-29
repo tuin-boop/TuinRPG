@@ -2,14 +2,18 @@
 
 <p align="center"><img src="src/graphics/TuinMenuTitle.png" alt="TuinRPG for Doom" width="720"></p>
 
-**v0.9.2 is the current main edition.** TuinRPG adds
+**v0.9.3 is the current main edition.** TuinRPG adds
 loot-driven RPG progression to Doom. Build around
 attributes, universal perks, permanent weapon specializations and weapon traits.
 
 [Download TuinRPG.pk3](https://github.com/tuin-boop/TuinRPG/releases/latest/download/TuinRPG.pk3)
 • [Quick Guide](QUICK_GUIDE.md) • [Older releases](https://github.com/tuin-boop/TuinRPG/releases)
 
-## New in v0.9.2
+## New in v0.9.3
+
+**INCOMING WAVE** now appears when the first enemy arrives. The rest of the group follows three seconds later. If your recent route is blocked, the director tries nearby spots in sight and skips the warning if nobody can spawn.
+
+## Also in v0.9.2
 
 Nearby monsters now have thin outlines in blue (Rare), orange (Elite), gold (Legendary), purple (Mythic) and red (Boss). Use `tuin_rarity_outline_enabled 0` to turn them off.
 

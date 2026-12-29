@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.3
+
+- Fixed false INCOMING WAVE warnings. The first enemy now triggers the warning, with the main group following three seconds later. The director retries nearby locations if the player's trail is blocked and skips the wave silently if no enemy can spawn.
+
 ## 0.9.2
 
 - Added optional rarity outlines for nearby Rare and higher monsters. Four stencil passes follow the current sprite or voxel and adjust for camera height and distance.

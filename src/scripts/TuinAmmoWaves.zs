@@ -59,21 +59,26 @@ class TuinAmmoWaves : Object play
         }
         return min(5,int(counted.Size()));
     }
-    void Announce(TuinRPGHandler h)
+    void PrepareWave()
     {
-        h.WaveBannerStart=h.NextBannerSlot();
-        h.WaveBannerDetail=String.Format("WAVE %d / %d - CLEAR THE WAVE TO ADVANCE",Wave,WaveCount);
-        StartAt=max(level.time+105,h.WaveBannerStart+105);
+        StartAt=level.time;
         Attempts=0;Spawning=true;Members.Clear();
     }
     bool SpawnMember(TuinRPGHandler h,Actor pawn)
     {
-        if(TrailCount==0)return false;
-        int index=Random[TuinAmmoWave](0,TrailCount-1);
-        if(TrailOwner[index]!=Owner)return false;
-        Vector3 pos=Trail[index];
-        double angle=Random[TuinAmmoWave](0,359),radius=Random[TuinAmmoWave](0,96);
+        Vector3 pos=pawn.Pos;
+        bool useTrail=TrailCount>0 && Attempts%4!=0;
+        if(useTrail)
+        {
+            int index=Random[TuinAmmoWave](0,TrailCount-1);
+            double dist=(Trail[index]-pawn.Pos).Length();
+            useTrail=TrailOwner[index]==Owner && dist>=160 && dist<=1296;
+            if(useTrail)pos=Trail[index];
+        }
+        double angle=Random[TuinAmmoWave](0,359);
+        double radius=useTrail?Random[TuinAmmoWave](0,96):Random[TuinAmmoWave](280,560);
         pos.X+=cos(angle)*radius;pos.Y+=sin(angle)*radius;
+        if((pos-pawn.Pos).Length()<256)return false;
         class<Actor> kinds[6]={'ZombieMan','ShotgunGuy','DoomImp','Demon','Spectre','Cacodemon'};
         Actor monster=Actor.Spawn(kinds[Random[TuinAmmoWave](0,5)],pos,ALLOW_REPLACE);
         if(!monster)return false;
@@ -131,22 +136,41 @@ class TuinAmmoWaves : Object play
         {
             if(Pending.Size()==0)return;
             WaveCount=Pending[0];Owner=PendingOwners[0];Pending.Delete(0);PendingOwners.Delete(0);
-            Wave=1;Announce(h);return;
+            Wave=1;PrepareWave();return;
         }
         Actor pawn=playerInGame[Owner]?players[Owner].mo:null;
         if(!pawn || pawn.Health<=0)return;
         if(level.time<StartAt)return;
         if(Spawning)
         {
+            // Wait for a free banner slot. Only promise a wave once a real
+            // enemy has landed, then give three seconds before the main group.
+            if(Members.Size()==0)
+            {
+                if(h.NextBannerSlot()>level.time+1)return;
+                for(int n=0;n<4;n++)
+                {
+                    Attempts++;
+                    if(!SpawnMember(h,pawn))continue;
+                    h.WaveBannerStart=level.time+1;
+                    h.WaveBannerDetail=String.Format("WAVE %d / %d - CLEAR THE WAVE TO ADVANCE",Wave,WaveCount);
+                    StartAt=h.WaveBannerStart+105;
+                    Attempts=0;
+                    return;
+                }
+                // Retry in small batches as the player moves through tight rooms.
+                if(Attempts>=240){Spawning=false;WaveCount=0;return;}
+                StartAt=level.time+18;
+                return;
+            }
             // Bounded work per tick; never force a spawn into a blocked room.
             for(int n=0;n<4 && Members.Size()<10 && Attempts<160;n++)
             {Attempts++;SpawnMember(h,pawn);}
             if(Members.Size()<10 && Attempts<160)return;
             Spawning=false;
-            if(Members.Size()==0){WaveCount=0;return;}
         }
         for(int i=0;i<int(Members.Size());i++)if(Members[i] && Members[i].Health>0)return;
         if(Wave>=WaveCount){WaveCount=0;Members.Clear();return;}
-        Wave++;Announce(h);
+        Wave++;PrepareWave();
     }
 }
