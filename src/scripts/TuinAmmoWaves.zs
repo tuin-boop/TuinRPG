@@ -6,6 +6,15 @@ class TuinAmmoWaves : Object play
     int WavesCommitted;
     Array<int> Pending,PendingOwners;
     Array<Actor> Members;
+    int ClearStart;
+    String ClearDetail;
+    clearscope int LivingCount() const
+    {
+        int living=0;
+        for(int i=0;i<int(Members.Size());i++)
+            if(Members[i] && Members[i].Health>0)living++;
+        return living;
+    }
     Vector3 Trail[64];
     int TrailOwner[64],TrailCount,TrailHead;
 
@@ -169,7 +178,12 @@ class TuinAmmoWaves : Object play
             if(Members.Size()<10 && Attempts<160)return;
             Spawning=false;
         }
-        for(int i=0;i<int(Members.Size());i++)if(Members[i] && Members[i].Health>0)return;
+        if(LivingCount()>0)return;
+        if(Members.Size()>0)
+        {
+            ClearStart=h.NextBannerSlot();
+            ClearDetail=String.Format("WAVE %d / %d  -  %d DEFEATED",Wave,WaveCount,Members.Size());
+        }
         if(Wave>=WaveCount){WaveCount=0;Members.Clear();return;}
         Wave++;PrepareWave();
     }

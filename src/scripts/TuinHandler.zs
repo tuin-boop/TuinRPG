@@ -305,6 +305,7 @@ class TuinRPGHandler : EventHandler
 		if (BossArrivalBannerStart > 0) start = max(start, BossArrivalBannerStart + 168);
 		if (PromotionBannerStart > 0) start = max(start, PromotionBannerStart + 168);
 		if (WaveBannerStart > 0) start = max(start, WaveBannerStart + 168);
+		if (AmmoWaves && AmmoWaves.ClearStart>0) start=max(start,AmmoWaves.ClearStart+84);
 		if (MarineBannerStart > 0) start = max(start, MarineBannerStart + 168);
 		for (int i = 0; i < TUIN_MAX_PLAYERS; i++)
 			if (HeavyBannerStart[i] > 0) start = max(start, HeavyBannerStart[i] + 168);

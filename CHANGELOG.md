@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.4
+
+- Added a live enemy count and progress bar above the health panel during ammo waves. The counter shows INBOUND until the group finishes spawning.
+- Added an animated gold WAVE CLEARED banner showing the wave number and total defeated before the next wave begins.
+
 ## 0.9.3
 
 - Fixed false INCOMING WAVE warnings. The first enemy now triggers the warning, with the main group following three seconds later. The director retries nearby locations if the player's trail is blocked and skips the wave silently if no enemy can spawn.

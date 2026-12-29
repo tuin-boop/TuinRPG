@@ -405,23 +405,36 @@ class TuinCombatHUD : DoomStatusBar
         if(!TuinRPGHandler.CVInt('tuin_combat_bonus_hud',1)) return;
         let handler=TuinRPGHandler(EventHandler.Find('TuinRPGHandler'));
         if(!handler) return;
-        for(int event=0;event<11;event++)
+        let waves=handler.AmmoWaves;
+        if(waves && waves.WaveCount>0 && waves.Members.Size()>0)
         {
+            int alive=waves.LivingCount();
+            double x=14*s,y=Screen.GetHeight()-146*s;
+            double a=clamp((level.Time+ticFrac-handler.WaveBannerStart+1)/8.,0.,1.);
+            Screen.Dim(Color(3,10,19),.9*a,int(x),int(y),int(254*s),int(32*s));
+            Text(String.Format("WAVE %d/%d",waves.Wave,waves.WaveCount),Font.CR_CYAN,x+9*s,y+7*s,1.65*s,a);
+            Text(String.Format(waves.Spawning?"%d HERE":"%d LEFT",alive),Font.CR_GOLD,x+100*s,y+7*s,1.65*s,a);
+            if(waves.Spawning)Text("INBOUND",Font.CR_WHITE,x+178*s,y+8*s,1.35*s,a);
+            Meter(x+9*s,y+24*s,236*s,3*s,double(alive)/waves.Members.Size(),Color(66,196,255),a);
+        }
+        for(int event=0;event<12;event++)
+        {
+            if(event==11 && !waves)continue;
             int viewer=CPlayer.mo.PlayerNumber();
-            int start=event==10?handler.MarineBannerStart:event==9?handler.WaveBannerStart:event==0?handler.BossBannerStart:event==1?handler.JohnBannerStart:
+            int start=event==11?waves.ClearStart:event==10?handler.MarineBannerStart:event==9?handler.WaveBannerStart:event==0?handler.BossBannerStart:event==1?handler.JohnBannerStart:
                 event==2?handler.BossArrivalBannerStart:event==3?handler.PromotionBannerStart:
                 event==4?(viewer>=0 && viewer<8?handler.HeavyBannerStart[viewer]:0):
                 event<8?handler.CompletionBannerStart[event-5]:
                 viewer>=0 && viewer<8?handler.CoinBannerStart[viewer]:0;
             double age=(level.Time+ticFrac-(start-1))/35.;
-            double duration=event>=2?4.8:3.2;
+            double duration=event==11?2.4:event>=2?4.8:3.2;
             if(start<=0 || age<0 || age>=duration) continue;
             double entrance=clamp(age/.4,0.,1.);
             double exit=clamp((age-(duration-.7))/.7,0.,1.);
             double ease=1-(1-entrance)*(1-entrance)*(1-entrance);
             double fade=exit*exit*(3-2*exit);
             double alpha=ease*(1-fade);
-            string title=event==10?"ROGUE MARINES INBOUND":event==9?"INCOMING WAVE":event==0?"BOSS DEFEATED":event==1?handler.MerchantName().." HAS ARRIVED":
+            string title=event==11?"WAVE CLEARED":event==10?"ROGUE MARINES INBOUND":event==9?"INCOMING WAVE":event==0?"BOSS DEFEATED":event==1?handler.MerchantName().." HAS ARRIVED":
                 event==2?"BOSS HAS ARRIVED":event==3?handler.PromotionBannerTitle:event==4?"HELL SENDS ITS HEAVYWEIGHTS":
                 event==5?"HELL HAS BEEN SILENCED":event==6?"NOTHING LEFT BEHIND":event==7?"NO SECRET STAYS HIDDEN":
                 String.Format("%d COINS COLLECTED",handler.CoinBannerAmount[viewer]);
@@ -460,7 +473,7 @@ class TuinCombatHUD : DoomStatusBar
             }
             else if(event>=3)
             {
-                string detail=event==10?handler.MarineBannerDetail:event==9?handler.WaveBannerDetail:event==3?handler.PromotionBannerDetail:
+                string detail=event==11?waves.ClearDetail:event==10?handler.MarineBannerDetail:event==9?handler.WaveBannerDetail:event==3?handler.PromotionBannerDetail:
                     event==4?"LEVEL 15 - STRONGER MONSTERS NOW TAKE PROMOTION PRIORITY":
                     event==5?"100% KILLS - ALL MONSTERS DEFEATED":event==6?"100% ITEMS - EVERY PICKUP FOUND":
                     event==7?"100% SECRETS - EVERY HIDDEN PLACE UNCOVERED":"YOUR FORTUNE GROWS";

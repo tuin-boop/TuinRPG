@@ -65,6 +65,7 @@ class TuinAmmoWaveRegression : EventHandler
         if(!waves.Spawning && waves.Wave>LastWave && waves.Members.Size()>0)
         {
             LastWave=waves.Wave;
+            Check("live count starts full",waves.LivingCount()==int(waves.Members.Size()));
             Check("spawns up to ten legal monsters",waves.Members.Size()>0 && waves.Members.Size()<=10);
             Check("reinforcements excluded from map total",level.total_monsters==TotalBefore);
             Console.Printf("AMMO WAVE: wave=%d members=%d",waves.Wave,waves.Members.Size());
@@ -74,10 +75,12 @@ class TuinAmmoWaveRegression : EventHandler
                 // have walked toward the player by the time the wave fills.
                 Check("hostile living wave member",!waves.Members[i].bFRIENDLY && waves.Members[i].Health>0);
                 waves.Members[i].A_Die();
+                Check("live count decreases on death",waves.LivingCount()==int(waves.Members.Size())-i-1);
             }
             Check("reinforcement kills excluded from checkpoint count",level.killed_monsters==KillsBefore);
         }
         if(LastWave==2 && waves.WaveCount==0)
-        {Check("two waves complete and stop",true);LastWave=3;}
+        {Check("two waves complete and stop",true);
+         Check("final clear notice queued",waves.ClearStart>LastBanner && waves.ClearDetail.IndexOf("WAVE 2 / 2")==0);LastWave=3;}
     }
 }

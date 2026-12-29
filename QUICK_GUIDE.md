@@ -1,4 +1,4 @@
-# TuinRPG v0.9.3 — Quick Guide
+# TuinRPG v0.9.4 — Quick Guide
 
 Build your marine through attributes, perks and powerful weapon loot.
 
@@ -285,7 +285,10 @@ kills. Each distinct full ammo pool used by an owned weapon adds one wave of abo
 checkpoints. Shared ammo counts once. Old saves have excess queued waves trimmed
 while preserving the active fight. Clear
 each wave before the next arrives. INCOMING WAVE appears with the first enemy.
-The rest follow three seconds later. If your recent route is blocked, the director
+The rest follow three seconds later. Above your health panel, HERE counts live
+enemies already on the map while more are INBOUND. LEFT counts the survivors
+once spawning ends. WAVE CLEARED shows the wave number and total defeated.
+If your recent route is blocked, the director
 tries nearby spots in sight. Tight spaces can reduce the group size. If nobody
 can spawn, the director skips the wave silently. Reinforcement kills do not advance these
 checkpoints. This follows the Adaptive Hell Director setting.
